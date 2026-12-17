@@ -95,3 +95,12 @@
 #site-top:focus:not(:focus-visible) {
   outline: none;
 }
+
+.switch [data-theme] {
+  display: inline-grid;
+  place-items: center;
+}
+
+.theme-icon {
+  display: block;
+}

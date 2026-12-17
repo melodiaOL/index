@@ -66,7 +66,7 @@ section[id]{scroll-margin-top:18px}.section-title{display:flex;gap:16px;justify-
 .hero .urban-backdrop::after{transform:translate3d(0,var(--grid-shift,0px),0)}
 @media(max-width:640px){.hero{min-height:auto;padding-block:42px 57px;gap:20px}.portrait-frame{width:min(78%,265px)}.hero + section,.work,.about{padding-block:48px}.masthead .nav{width:100%}}
 @media(prefers-reduced-motion:reduce){.hero .city-traces,.hero .buildings,.hero .urban-backdrop::after{transform:none}}
-.urban-backdrop{background:#e7e7dc url('home-background.jpg') center 53% / cover no-repeat;mask-image:linear-gradient(#000 72%,transparent)}
+.urban-backdrop{background:#e7e7dc url('assets/img/site/home-background.jpg') center 53% / cover no-repeat;mask-image:linear-gradient(#000 72%,transparent)}
 .urban-backdrop::before{background:linear-gradient(90deg,#f7f2eadb 0%,#f8f3ecc4 29%,#f0ece241 74%,#dfd4ed32 100%);opacity:1}
 [data-mode=night] .urban-backdrop::before{background:linear-gradient(90deg,#201729ed 0%,#221b2ee0 30%,#29263b7a 78%,#31234371 100%);opacity:1}
 .urban-backdrop::after{opacity:.12}
@@ -141,8 +141,8 @@ body{font-family:'Noto Sans TC',sans-serif}
 .scene-banner .section-title{display:block;margin:0;max-width:36rem}
 .scene-banner .section-title h2{color:#fff5ff;text-shadow:0 2px 18px #171021aa}
 .scene-caption{margin-top:9px;color:#f1e5fb;font-size:14px;text-shadow:0 1px 8px #141124}
-#skills{--scene-image:url('coastal-city.jpg');--scene-position:center 53%;--scene-base:#30213a;--scene-edge:#9a7495;--scene-fade:#281832c9}
-#testing{--scene-image:url('research-city.png');--scene-position:66% 67%;--scene-base:#211f32;--scene-edge:#7d6e92;--scene-fade:#19172cd9}
+#skills{--scene-image:url('assets/img/site/coastal-city.jpg');--scene-position:center 53%;--scene-base:#30213a;--scene-edge:#9a7495;--scene-fade:#281832c9}
+#testing{--scene-image:url('assets/img/site/research-city.png');--scene-position:66% 67%;--scene-base:#211f32;--scene-edge:#7d6e92;--scene-fade:#19172cd9}
 
 #testing .scene-art::after{background:linear-gradient(90deg,var(--scene-fade),#201b2f46 37%,transparent 62%),linear-gradient(0deg,#18152656,transparent 42%)}
 @media(max-width:650px){
@@ -171,15 +171,15 @@ body{font-family:'Noto Sans TC',sans-serif}
 #skills .skill-controls button{padding:8px 15px;font-size:14px}
 @keyframes skill-open{from{opacity:0;transform:translateY(8px) scale(.975)}to{opacity:1;transform:none}}
 @media(max-width:650px){#skills .scene-banner{min-height:225px}#skills .skill-controls button{padding:7px 11px;min-height:44px}}
-#about{--scene-image:url('section-village.png');--scene-position:center 58%;--scene-base:#314934;--scene-edge:color-mix(in srgb,#314934,var(--edge) 54%);--scene-fade:#192522b5}
+#about{--scene-image:url('assets/img/site/section-village.png');--scene-position:center 58%;--scene-base:#314934;--scene-edge:color-mix(in srgb,#314934,var(--edge) 54%);--scene-fade:#192522b5}
 @media(max-width:650px){#about{--scene-position:center 58%}}
-#featured-projects{--scene-image:url('section-snow-road.png');--scene-position:center 54%;--scene-base:#513a45;--scene-edge:color-mix(in srgb,#513a45,var(--edge) 54%);--scene-fade:#292133c2}
+#featured-projects{--scene-image:url('assets/img/site/section-snow-road.png');--scene-position:center 54%;--scene-base:#513a45;--scene-edge:color-mix(in srgb,#513a45,var(--edge) 54%);--scene-fade:#292133c2}
 @media(max-width:650px){#featured-projects{--scene-position:36% 58%}}
-#digital-garden{--scene-image:url('section-neon-journal.png');--scene-position:center 70%;--scene-base:#4b2645;--scene-edge:color-mix(in srgb,#4b2645,var(--edge) 54%);--scene-fade:#171522ce}
+#digital-garden{--scene-image:url('assets/img/site/section-neon-journal.png');--scene-position:center 70%;--scene-base:#4b2645;--scene-edge:color-mix(in srgb,#4b2645,var(--edge) 54%);--scene-fade:#171522ce}
 @media(max-width:650px){#digital-garden{--scene-position:74% 69%}}
-#research{--scene-image:url('section-river-thoughts.png');--scene-position:center 62%;--scene-base:#3d465a;--scene-edge:color-mix(in srgb,#3d465a,var(--edge) 54%);--scene-fade:#202638c6}
+#research{--scene-image:url('assets/img/site/section-river-thoughts.png');--scene-position:center 62%;--scene-base:#3d465a;--scene-edge:color-mix(in srgb,#3d465a,var(--edge) 54%);--scene-fade:#202638c6}
 @media(max-width:650px){#research{--scene-position:35% 65%}}
-#contact{--scene-image:url('section-harbor.png');--scene-position:center 57%;--scene-base:#5a463c;--scene-edge:color-mix(in srgb,#5a463c,var(--edge) 54%);--scene-fade:#291f25ca}
+#contact{--scene-image:url('assets/img/site/section-harbor.png');--scene-position:center 57%;--scene-base:#5a463c;--scene-edge:color-mix(in srgb,#5a463c,var(--edge) 54%);--scene-fade:#291f25ca}
 @media(max-width:650px){#contact{--scene-position:62% 59%}}
 
 .section-lead-links{display:flex;justify-content:flex-end;margin:0 0 13px;font-size:14px;font-weight:700}
@@ -281,7 +281,7 @@ body{font-family:'Noto Sans TC',sans-serif}
 <button class="nav-toggle" type="button" aria-label="選單" aria-expanded="false" aria-controls="site-nav" hidden><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
 <nav class="nav" id="site-nav" aria-label="主導覽">
 <a href="#about">Buff</a><a href="#featured-projects">Personal Projects</a><a href="#digital-garden">Digital Journal</a><a href="#research">Psychology &amp; Thoughts</a><a href="#contact">Say Hi</a>
-<div class="switch" aria-label="日夜模式" role="group"><button type="button" data-theme="day" aria-label="日間模式" title="日間模式" aria-pressed="true"><span aria-hidden="true">☀</span></button><button type="button" data-theme="night" aria-label="夜間模式" title="夜間模式" aria-pressed="false"><span aria-hidden="true">☾</span></button></div>
+<div class="switch" aria-label="日夜模式" role="group"><button type="button" data-theme="day" aria-label="日間模式" title="日間模式" aria-pressed="true"><svg class="theme-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42"/></svg></button><button type="button" data-theme="night" aria-label="夜間模式" title="夜間模式" aria-pressed="false"><svg class="theme-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.9 13.35a9 9 0 0 1-10.25-10.25 9 9 0 1 0 10.25 10.25Z"/></svg></button></div>
 </nav>
 </header>
 <main class="wrap" id="top">
@@ -295,7 +295,7 @@ body{font-family:'Noto Sans TC',sans-serif}
 <div class="building" style="--h:43%;--building:#a2819d"></div><div class="building" style="--h:68%;--building:#967499"></div><div class="building" style="--h:55%;--building:#aa849f"></div><div class="building" style="--h:80%;--w:.75;--building:#816592"></div><div class="building" style="--h:45%;--building:#a384a3"></div><div class="building" style="--h:62%;--w:1.22;--building:#876a94"></div><div class="building" style="--h:46%;--building:#b3899f"></div><div class="building" style="--h:55%;--building:#9e7595"></div><div class="building" style="--h:39%;--building:#a8819e"></div>
 </div>
 </div>
-<figure class="portrait-frame"><img src="portrait.jpg" alt="悠揚 Melodia 的個人照片" width="320" height="356" fetchpriority="high"></figure>
+<figure class="portrait-frame"><img src="assets/img/site/portrait.jpg" alt="悠揚 Melodia 的個人照片" width="320" height="356" fetchpriority="high"></figure>
 </section>
 <section class="site-section" id="about"><div class="scene-banner"><div class="scene-art" aria-hidden="true"></div><div class="section-title"><h2>生存 Buff</h2><p class="scene-caption">我的日常、學習背景與常用工具。</p></div></div>
 <div class="about-content">
@@ -347,17 +347,17 @@ body{font-family:'Noto Sans TC',sans-serif}
 <article class="card project-card"><h3>個人專案籌備中</h3><p>從想法到實作，探索軟體開發與系統整合。</p><a href="#testing">前往研究與實測 ↗</a></article></section><section class="site-section" id="digital-garden">
 <div class="scene-banner"><div class="scene-art" aria-hidden="true"></div><div class="section-title"><h2>Digital Journal</h2><p class="scene-caption">技術學習、課堂筆記與 Sky 生活紀錄。</p></div></div><div class="section-lead-links"></div>
 <div class="journal-rail" tabindex="0" role="region" aria-label="所有筆記，可左右滑動"><article class="card journal-card">
-<img src="journal-images/note-2.jpg" alt="" width="400" height="200" loading="lazy">
+<img src="assets/img/journal/note-2.jpg" alt="" width="400" height="200" loading="lazy">
 <div><p class="eyebrow">2024/07/27 · TGC SKY</p><h3><a href="way-back-home.html" data-preview-link>Way Back Home</a></h3></div></article><article class="card journal-card">
-<img src="journal-images/note-1.jpg" alt="" width="300" height="160" loading="lazy">
+<img src="assets/img/journal/note-1.jpg" alt="" width="300" height="160" loading="lazy">
 <div><p class="eyebrow">2024/01/23 · 學習筆記</p><h3><a href="note-calculus-ch3.html" data-preview-link>微積分 Ch3</a></h3></div></article><article class="card journal-card">
-<img src="journal-images/note-3.jpg" alt="" width="300" height="160" loading="lazy">
+<img src="assets/img/journal/note-3.jpg" alt="" width="300" height="160" loading="lazy">
 <div><p class="eyebrow">2024/07/25 · 學習筆記</p><h3><a href="note-la.html" data-preview-link>線性代數-全</a></h3></div></article><article class="card journal-card">
-<img src="journal-images/note-4.jpg" alt="" width="300" height="160" loading="lazy">
+<img src="assets/img/journal/note-4.jpg" alt="" width="300" height="160" loading="lazy">
 <div><p class="eyebrow">2025/01/21 · 學習筆記</p><h3><a href="note-ds.html" data-preview-link>資料結構</a></h3></div></article><article class="card journal-card">
-<img src="journal-images/note-5.jpg" alt="" width="300" height="160" loading="lazy">
+<img src="assets/img/journal/note-5.jpg" alt="" width="300" height="160" loading="lazy">
 <div><p class="eyebrow">2025/03/13 · 學習筆記</p><h3><a href="note-eng-math.html" data-preview-link>工程數學</a></h3></div></article><article class="card journal-card">
-<img src="journal-images/note-6.jpg" alt="" width="300" height="160" loading="lazy">
+<img src="assets/img/journal/note-6.jpg" alt="" width="300" height="160" loading="lazy">
 <div><p class="eyebrow">2025/03/13 · 學習筆記</p><h3><a href="note-civics-law.html" data-preview-link>民主憲政與法治</a></h3></div></article></div>
 </section>
 <section class="site-section" id="research"><div class="scene-banner"><div class="scene-art" aria-hidden="true"></div><div class="section-title"><h2>Psychology &amp; Thoughts</h2><p class="scene-caption">心理學閱讀、自我觀察與生活反思。</p></div></div><div class="section-lead-links"></div>
