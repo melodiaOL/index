@@ -1,0 +1,27 @@
+:root{color-scheme:light;--paper:#f8f4ed;--card:#fffaf7;--text:#272136;--muted:#62596c;--purple:#623bb3;--edge:#ded2e6;--soft:#f0e8f6;--gradient:linear-gradient(90deg,#4f46e5,#c026d3)}
+[data-mode=night]{color-scheme:dark;--paper:#1c1925;--card:#252132;--text:#f4ecfa;--muted:#c4b8ce;--purple:#d5bbff;--edge:#4a3e59;--soft:#302741;--gradient:linear-gradient(90deg,#a5b4fc,#e879f9)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--text);font:16px/1.65 'Noto Sans TC',system-ui,sans-serif;transition:background-color .3s,color .3s}
+.wrap{width:min(1140px,calc(100% - 64px));margin:auto}a{color:var(--purple);text-underline-offset:4px}h1,h2,h3,p{margin:0}p+p{margin-top:10px}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
+.masthead{min-height:75px;display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--edge)}
+.wordmark{font:24px/1.6 Pacifico,cursive;text-decoration:none;background:var(--gradient);background-clip:text;-webkit-background-clip:text;color:transparent}
+.nav{display:flex;align-items:center;gap:23px;flex-wrap:wrap}.nav a{color:var(--text);font-size:14px;font-weight:700;text-decoration:none}.nav a:hover{text-decoration:underline}
+.switch{display:inline-flex;align-items:center;padding:3px;border:1px solid var(--edge);border-radius:100px;background:var(--card);gap:2px}
+.switch button{font:inherit;border:0;border-radius:inherit;width:34px;height:32px;padding:0;color:var(--muted);background:transparent;cursor:pointer}.switch button span{font:20px/1 system-ui,sans-serif}.switch button[aria-pressed=true]{color:var(--purple);background:var(--soft)}
+.page{padding:28px 0 48px}.back{display:inline-block;margin-bottom:16px;font-size:14px;font-weight:700}
+.page-banner{isolation:isolate;position:relative;min-height:clamp(200px,27vw,345px);display:flex;align-items:flex-end;overflow:hidden;border:1px solid var(--edge);border-radius:21px;background:#251e35 var(--image) var(--focus,center) / cover no-repeat;padding:clamp(18px,4vw,40px);margin-bottom:20px;color:#fff5ff}
+.page-banner::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#1d172de0,#21183474 64%,#24183420),linear-gradient(0deg,#24182e8c,transparent 67%)}
+.page-banner h1{font-size:clamp(27px,6vw,55px);line-height:1.23;margin:4px 0 7px}.page-banner p{max-width:45rem;color:#f6e9f9}
+.meta{font:600 13px 'Fira Code','Noto Sans TC',sans-serif;color:var(--purple)}
+.page-banner .meta{color:#f2d9fa}.page-banner .story-title{font-family:Pacifico,cursive;line-height:1.5;font-weight:400}
+.card,.panel,.summary{padding:clamp(14px,3vw,22px);background:var(--card);border:1px solid var(--edge);border-radius:17px;margin-bottom:16px;overflow:hidden}
+.card h2,.panel h2,.summary h2{font-size:21px;margin-bottom:7px}.card h3{font-size:19px;margin-bottom:7px}.card p,.panel p{color:var(--muted)}
+.embed{padding:7px}.embed iframe{display:block;border:0;border-radius:10px;background:var(--soft);width:100%;height:clamp(430px,75vh,850px)}.embed.video iframe{height:auto;aspect-ratio:16/9}
+.doc-link{display:inline-block;margin-top:9px;font-size:14px;font-weight:700}.doc-meta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:7px}.doc-meta span{background:var(--soft);color:var(--purple);border-radius:7px;padding:3px 8px;font-size:13px}
+.summary{background:var(--soft)}.report .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.report .grid strong{display:block;color:var(--purple);font:600 clamp(16px,3vw,25px) 'Fira Code',monospace}.table{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:7px 9px;border-bottom:1px solid var(--edge)}thead th{background:var(--soft)}.gain{color:var(--purple);font-weight:700}
+.bar{display:grid;grid-template-columns:6ch 1fr 8ch;gap:8px;align-items:center;font-size:14px}.track{border-radius:4px;overflow:hidden;background:var(--soft)}.fill{height:10px;background:var(--muted)}.fill.amx{background:var(--purple)}summary{cursor:pointer;margin-top:10px}
+.foot{border-top:1px solid var(--edge);padding:16px 0 24px;display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:14px}
+@media(max-width:680px){.wrap{width:calc(100% - 36px)}.masthead{padding:12px 0;flex-wrap:wrap;gap:8px}.nav{gap:8px 10px}.nav a{font-size:11px}.page{padding-top:16px}.page-banner{min-height:180px}.report .grid{grid-template-columns:1fr;gap:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{@page{margin:10mm}.masthead,.foot,.back{display:none}.wrap{width:100%}.page{padding:0}.page-banner,.card,.panel{break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+.foot.site-credit{display:grid;text-align:center;justify-content:center;gap:4px;padding:22px 0 26px;font-family:'Fira Code','Noto Sans TC',monospace;font-size:12px}.foot.site-credit p+p{margin:0}

@@ -1,18 +1,10 @@
 <!doctype html>
-<html lang="zh-Hant">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PQC-AMX｜MacBook 實測報告</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#edf2f5;color:#172c3d;font:16px/1.55 system-ui,sans-serif}main{max-width:980px;margin:auto;padding:24px}header{background:#183549;color:#fff;padding:24px;border-radius:14px}h1,h2,p{margin:0}h1{font-size:clamp(25px,4vw,38px);line-height:1.2;margin:8px 0}h2{font-size:19px;margin-bottom:9px}small{color:#c4e1ee}section,footer{margin-top:16px}.summary{background:#dcefeb;border-left:5px solid #126558;padding:11px 15px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.card,.panel{background:white;border:1px solid #d5e0e7;border-radius:10px;padding:13px}.card strong{display:block;color:#126558;font-size:27px;font-variant-numeric:tabular-nums}.table{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:7px 9px;border-bottom:1px solid #d5e0e7}th{background:#eaf0f4}td:nth-child(n+2){font-variant-numeric:tabular-nums;white-space:nowrap}.gain{color:#126558;font-weight:700}.bars{display:grid;gap:5px}.bar{display:grid;grid-template-columns:7ch 1fr 8ch;align-items:center;gap:8px;font-size:14px}.track{background:#eaf0f4;border-radius:3px;overflow:hidden}.fill{height:10px;background:#557588}.amx{background:#17806f}footer{font-size:13px}a{color:#075e84}details{margin-top:8px}summary{cursor:pointer}@media(max-width:540px){main{padding:12px}.grid{grid-template-columns:1fr}.card strong{display:inline;margin-right:8px}}@media print{@page{size:A4;margin:12mm}body{background:#fff;font-size:13px;print-color-adjust:exact;-webkit-print-color-adjust:exact}main{padding:0}section,footer{margin-top:10px}header,.panel,.card{break-inside:avoid}}
-</style>
-<main>
-<header>
-<small>實機測試 · Apple M2 Pro · 2026-12-18</small>
-<h1>PQC-AMX 效能與正確性</h1>
-<p>在同一台 MacBook 比較 Apple AMX 與 ARM NEON 的密碼運算耗時。</p>
-</header>
-<section class="summary"><h2>結論</h2><p>FrodoKEM-640-AES 的封裝與解封裝在四筆批次時受益最明顯。Saber 的 AMX 矩陣法縮短了金鑰生成時間，封裝與解封裝則接近 NEON。</p></section>
+<html lang="zh-Hant" data-mode="day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PQC-AMX 效能與正確性｜Melodia.L</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&amp;family=Noto+Sans+TC:wght@300;500;700&amp;family=Pacifico&amp;display=swap">
+<link rel="stylesheet" href="../../preview-pages.css"><script src="../../preview-theme.js"></script><link rel="stylesheet" href="../../preview-nav.css"></head>
+<body><header class="wrap masthead" id="site-top" tabindex="-1"><a class="wordmark" href="../../index.html" data-preview-link>Melodia.L</a><button class="nav-toggle" type="button" aria-label="選單" aria-expanded="false" aria-controls="site-nav" hidden><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+<nav class="nav" id="site-nav" aria-label="主導覽"><a href="../../index.html#about" data-preview-link>Buff</a><a href="../../index.html#featured-projects" data-preview-link>Personal Projects</a><a href="../../index.html#digital-garden" data-preview-link>Digital Journal</a><a href="../../index.html#research" data-preview-link>Psychology &amp; Thoughts</a><a href="../../index.html#contact" data-preview-link>Say Hi</a><div class="switch" aria-label="日夜模式" role="group"><button type="button" data-theme="day" aria-label="日間模式" title="日間模式" aria-pressed="true"><span aria-hidden="true">☀</span></button><button type="button" data-theme="night" aria-label="夜間模式" title="夜間模式" aria-pressed="false"><span aria-hidden="true">☾</span></button></div></nav></header>
+<main class="wrap page report"><a class="back" href="../index.html" data-preview-link>← 研究與實測報告</a><header class="page-banner" style="--image:url('../../research-city.png')"><div><p class="meta">實機測試 · Apple M2 Pro · 2026-12-18</p><h1>PQC-AMX 效能與正確性</h1><p>在同一台 MacBook 比較 Apple AMX 與 ARM NEON 的密碼運算耗時。</p></div></header><section class="summary"><h2>結論</h2><p>FrodoKEM-640-AES 的封裝與解封裝在四筆批次時受益最明顯。Saber 的 AMX 矩陣法縮短了金鑰生成時間，封裝與解封裝則接近 NEON。</p></section>
 <section class="grid" aria-label="重點數字">
 <div class="card"><strong>1,065／1,065</strong>專案測試通過，含 66 項 KAT</div>
 <div class="card"><strong>1.08–1.14×</strong>FrodoKEM 單筆操作加速</div>
@@ -36,10 +28,10 @@
 <div class="bar"><span>AMX</span><div class="track" aria-hidden="true"><div class="fill amx" style="width:58.10%"></div></div><strong>290.5 μs</strong></div>
 </div>
 </section>
-<footer>
+<section class="card">
 <p><strong>論文與測試來源</strong>　測試來自 PQC-AMX 儲存庫，由 CTest 執行，涵蓋運算子、共享秘密一致性及已知答案測試（KAT）。 論文作者為 Décio Luiz Gazzoni Filho、Guilherme Brandão、Gora Adj、Arwa Alblooshi、Isaac A. Canales-Martínez、José Chávez-Saab、Julio López。</p>
 <p><strong>量測條件與限制</strong>　PQC-AMX <code>18cce3b</code>，macOS 26.3.1 (a)。每個目標取三次正式量測的中位數。採單調時鐘，論文 M1／M3 的硬體週期數與取樣時間尚未重測。</p>
 <details><summary>測試方法與原始證據</summary><p><a href="pqc-amx-report.md">完整報告與重跑指令</a> · <a href="ctest.txt">CTest 紀錄</a> · <a href="timing.txt">效能紀錄</a> · <a href="https://opencryptology.org/2024/195">原始論文</a></p></details>
-</footer>
-</main>
-</html>
+</section></main>
+<footer class="wrap foot site-credit"><p>© 2026 MELODIA.L</p><p>THANK YOU FOR STOPPING BY. LET'S KEEP LEARNING, BUILDING, AND MOVING FORWARD.</p></footer>
+<a class="back-to-top" href="#site-top" aria-label="回到網頁最上方" title="回到頂端"><span aria-hidden="true">↑</span></a></body></html>

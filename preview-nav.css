@@ -1,0 +1,97 @@
+.nav-toggle {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .masthead:has(.nav-toggle:not([hidden])) {
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .masthead .nav-toggle:not([hidden]) {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--edge);
+    border-radius: 10px;
+    background: var(--card);
+    color: var(--purple);
+    cursor: pointer;
+  }
+
+  .nav-toggle span {
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+  }
+
+  .nav-toggle[aria-expanded="true"] {
+    background: var(--soft);
+  }
+
+  .masthead .nav-toggle:not([hidden]) + .nav {
+    display: none;
+  }
+
+  .masthead .nav-toggle[aria-expanded="true"] + .nav {
+    display: flex;
+    flex: 0 0 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 6px 10px 10px;
+    border: 1px solid var(--edge);
+    border-radius: 12px;
+    background: var(--card);
+  }
+
+  .masthead .nav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 6px;
+    font-size: 14px;
+  }
+
+  .masthead .nav .switch {
+    align-self: flex-start;
+    margin-top: 6px;
+  }
+
+  .masthead .nav .switch button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+.back-to-top {
+  position: fixed;
+  z-index: 5;
+  inset-inline-end: max(16px, env(safe-area-inset-right));
+  inset-block-end: max(16px, env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--edge);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--purple);
+  box-shadow: 0 5px 18px #19122930;
+  font-size: 24px;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.back-to-top:hover {
+  background: var(--soft);
+}
+
+#site-top:focus:not(:focus-visible) {
+  outline: none;
+}
