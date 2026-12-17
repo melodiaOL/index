@@ -152,8 +152,9 @@ body{font-family:'Noto Sans TC',sans-serif}
 #skills .skill-controls button{background:var(--card);border-color:var(--edge);color:var(--text)}
 #skills .skill-controls button:hover,#skills .skill-controls button[aria-expanded=true]{background:var(--soft);border-color:var(--purple);color:var(--purple)}
 #skills .skill-controls button:focus-visible{outline-color:var(--purple)}
-#testing .research-toolbar{display:flex;justify-content:flex-end;margin:0 0 13px}
+.research-toolbar{display:flex;justify-content:flex-end;margin:0 0 13px}
 .research-toolbar a{font-size:14px;font-weight:700}
+.research-toolbar .thought-trigger{margin:0}
 #testing .feature-grid{grid-template-columns:minmax(0,1fr)}
 #testing .research-card{border-color:color-mix(in srgb,var(--purple),var(--edge) 64%);background:linear-gradient(136deg,color-mix(in srgb,var(--soft),transparent 54%),transparent 68%),var(--card)}
 #testing .research-card::before{content:'';position:absolute;top:0;left:22px;right:22px;height:2px;background:linear-gradient(90deg,#4b9caf,var(--purple) 56%,#b4569b)}
@@ -359,7 +360,7 @@ body{font-family:'Noto Sans TC',sans-serif}
 <img src="assets/img/journal/note-6.jpg" alt="" width="300" height="160" loading="lazy">
 <div><p class="eyebrow">2025/03/13 · 學習筆記</p><h3><a href="note-civics-law.html" data-preview-link>民主憲政與法治</a></h3></div></article></div>
 </section>
-<section class="site-section" id="research"><div class="scene-banner"><div class="scene-art" aria-hidden="true"></div><div class="section-title"><h2>Psychology &amp; Thoughts</h2><p class="scene-caption">心理學閱讀、自我觀察與生活反思。</p></div></div><div class="section-lead-links"></div>
+<section class="site-section" id="research"><div class="scene-banner"><div class="scene-art" aria-hidden="true"></div><div class="section-title"><h2>Psychology &amp; Thoughts</h2><p class="scene-caption">心理學閱讀、自我觀察與生活反思。</p></div></div><div class="research-toolbar"><button type="button" class="thought-trigger" id="thought-open" data-dialog-trigger aria-haspopup="dialog" aria-controls="thought-dialog">查看更多 <svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></button></div>
 <div class="grid thought-preview"><article class="card thought-card" data-tone="violet">
 <p class="thought-date"><time datetime="2026-04-16">2026.04.16</time></p>
 <h3>完美，有時候其實會拖慢事情</h3><p>我曾經卡在「還不夠好」很久。後來才慢慢接受，完成本身也是一種進步。</p><span class="thought-tag">#Reflection</span>
@@ -369,7 +370,6 @@ body{font-family:'Noto Sans TC',sans-serif}
 <h3>穩定，比偶爾做好更重要</h3><p>我還在學怎麼分配力氣。但在我負責的範圍內，我希望品質是可以被信任的。</p><span class="thought-tag">#Consistency</span>
 </article>
 </div>
-<button type="button" class="thought-trigger" id="thought-open" data-dialog-trigger aria-haspopup="dialog" aria-controls="thought-dialog">查看更多 <svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></button>
 <dialog class="thought-dialog" id="thought-dialog" aria-labelledby="thought-title">
 <div class="thought-head"><h3 id="thought-title">Memory Library</h3><button type="button" class="thought-trigger" id="thought-close" data-dialog-close>關閉 <svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
 <div class="thought-library"><article class="card thought-card" data-tone="violet">
