@@ -167,8 +167,8 @@ def metadata(page, text, journals, reports):
     return '\n'.join([
         f'<meta name="description" content="{esc(description)}">',
         f'<link rel="canonical" href="{esc(url)}">',
-        f'<link rel="icon" type="image/png" sizes="64x64" href="{esc(relative("assets/img/favicon.png", page))}?v=wolf-1">',
-        f'<link rel="icon" type="image/svg+xml" href="{esc(favicon)}?v=wolf-1">',
+        f'<link rel="icon" type="image/png" sizes="64x64" href="{esc(relative("assets/img/favicon.png", page))}?v=wolf-purple-1">',
+        f'<link rel="icon" type="image/svg+xml" href="{esc(favicon)}?v=wolf-purple-1">',
         '<meta property="og:type" content="website">',
         f'<meta property="og:title" content="{esc(title)}">',
         f'<meta property="og:description" content="{esc(description)}">',
