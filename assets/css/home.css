@@ -299,23 +299,17 @@ body{font-family:'Noto Sans TC',sans-serif}
   to { opacity: 1; transform: none; }
 }
 @keyframes portrait-in {
-  from { opacity: .25; transform: translateY(20px) scale(.90); }
+  from { opacity: 1; transform: translateY(12px) scale(.96); }
   to { opacity: 1; transform: none; }
 }
 
-.scene-banner.entering {
-  animation: scene-reveal .66s cubic-bezier(.18,.75,.25,1) backwards;
+/* The photo stays opaque and stationary. Only its foreground text enters. */
+.scene-banner.entering .section-title {
+  animation: scene-title-in .60s cubic-bezier(.18,.75,.25,1) backwards;
 }
-.scene-banner.entering .scene-art img {
-  animation: scene-pan .85s cubic-bezier(.16,1,.3,1) backwards;
-}
-@keyframes scene-reveal {
-  from { opacity: .38; transform: translateY(12px); }
+@keyframes scene-title-in {
+  from { opacity: .45; transform: translateY(16px); }
   to { opacity: 1; transform: none; }
-}
-@keyframes scene-pan {
-  from { transform: scale(1.045); }
-  to { transform: scale(1); }
 }
 
 /* Buff: blocks settle in short, staggered steps. */
@@ -395,6 +389,10 @@ body{font-family:'Noto Sans TC',sans-serif}
 }
 
 .project-card.entering { animation: project-arrival .62s var(--enter-delay,0ms) cubic-bezier(.16,1,.3,1) backwards; }
+.project-card:has(.project-cover).entering { animation: none; }
+.project-card:has(.project-cover).entering > :not(.project-cover) {
+  animation: journal-arrival .58s cubic-bezier(.16,1,.3,1) backwards;
+}
 @keyframes project-arrival {
   from { opacity: .16; transform: translateY(26px) scale(.96); }
   to { opacity: 1; transform: none; }
@@ -402,12 +400,13 @@ body{font-family:'Noto Sans TC',sans-serif}
 
 /* Journal: cards move into the horizontal rail without changing its scroll position. */
 .journal-rail { scroll-behavior: smooth; }
-.journal-rail .journal-card.entering {
-  animation: journal-arrival .65s var(--enter-delay,0ms) cubic-bezier(.16,1,.3,1) backwards;
+/* Keep the cover and its card surface visible while the label slides in. */
+.journal-rail .journal-card.entering > div {
+  animation: journal-arrival .58s var(--enter-delay,0ms) cubic-bezier(.16,1,.3,1) backwards;
 }
 @keyframes journal-arrival {
-  from { opacity: .15; translate: 24px 0; scale: .94; }
-  to { opacity: 1; translate: none; scale: 1; }
+  from { opacity: .5; transform: translateX(12px); }
+  to { opacity: 1; transform: none; }
 }
 .journal-rail .journal-card img { transition: filter .25s ease; }
 @media (hover:hover) {
