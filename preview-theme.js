@@ -22,7 +22,7 @@ function fallbackSiteImage(image) {
     const menuButton = document.querySelector('.nav-toggle');
     if (menuButton) {
       const menu = document.getElementById(menuButton.getAttribute('aria-controls'));
-      const mobile = matchMedia('(max-width: 760px)');
+      const mobile = matchMedia('(max-width: 1080px)');
       const setOpen = open => menuButton.setAttribute('aria-expanded', String(open));
       menuButton.hidden = false;
       menuButton.addEventListener('click', () => setOpen(menuButton.getAttribute('aria-expanded') === 'false'));
