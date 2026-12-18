@@ -1,3 +1,14 @@
+function fallbackSiteImage(image) {
+  if (image.hasAttribute('srcset')) {
+    image.removeAttribute('srcset');
+    return;
+  }
+  image.onerror = null;
+  const preview = getComputedStyle(image).getPropertyValue('--placeholder').trim();
+  const dataUrl = preview.match(/^url\("?([^"\)]+)"?\)$/);
+  if (dataUrl) image.src = dataUrl[1];
+}
+
 (() => {
   const root = document.documentElement;
   const key = 'melodia-city-mode';
