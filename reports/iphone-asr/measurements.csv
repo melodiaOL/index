@@ -1,0 +1,13 @@
+condition,language,samples,scored_samples,model,edits,reference_units,median_transcription_seconds,success
+online,zh,10,10,Nano,52,741,1.08,10
+online,zh,10,10,Whisper Large v3,47,741,3.34,10
+online,en,10,10,Nano,34,612,2.25,10
+online,en,10,10,Whisper Large v3,36,612,4.03,10
+paired_online,zh,5,4,Nano,17,279,1.13,5
+paired_offline,zh,5,4,Nano,17,279,1.03,5
+paired_online,zh,5,4,Whisper Large v3,11,279,3.34,5
+paired_offline,zh,5,4,Whisper Large v3,11,279,3.09,5
+paired_online,en,5,5,Nano,20,253,1.99,5
+paired_offline,en,5,5,Nano,20,253,1.18,5
+paired_online,en,5,5,Whisper Large v3,13,253,3.26,5
+paired_offline,en,5,5,Whisper Large v3,13,253,3.33,5

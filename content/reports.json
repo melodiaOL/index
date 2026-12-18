@@ -1,6 +1,32 @@
 [
   {
     "date": "2026-12-18",
+    "topic": "語音辨識",
+    "platform": "iPhone 16 Pro Max",
+    "title": "iPhone 中英文語音轉錄與離線測試",
+    "href": "reports/iphone-asr/index.html",
+    "summary": "Nano 在 20 段短音檔上逐段較快；兩款模型飛航斷網皆成功轉錄 10 段，文字與連網結果一致。",
+    "metrics": [
+      {
+        "value": "10／10",
+        "label": "各模型斷網轉錄成功"
+      }
+    ],
+    "comparison": [
+      {
+        "label": "Nano",
+        "value": "1.90 秒",
+        "description": "連網轉錄耗時中位數"
+      },
+      {
+        "label": "Whisper",
+        "value": "3.52 秒",
+        "description": "連網轉錄耗時中位數"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-18",
     "topic": "後量子密碼學",
     "platform": "Apple M2 Pro",
     "title": "cuPQC 前置實驗｜MacBook CPU 基準",
