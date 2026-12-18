@@ -8,7 +8,7 @@
 .switch{display:inline-flex;align-items:center;padding:3px;border:1px solid var(--edge);border-radius:100px;background:var(--card);gap:2px}
 .switch button{font:inherit;border:0;border-radius:inherit;width:34px;height:32px;padding:0;color:var(--muted);background:transparent;cursor:pointer}.switch button span{font:20px/1 system-ui,sans-serif}.switch button[aria-pressed=true]{color:var(--purple);background:var(--soft)}
 .page{padding:28px 0 48px}.back{display:inline-block;margin-bottom:16px;font-size:14px;font-weight:700}
-.page-banner{isolation:isolate;position:relative;min-height:clamp(200px,27vw,345px);display:flex;align-items:flex-end;overflow:hidden;border:1px solid var(--edge);border-radius:21px;background:#251e35 var(--image) var(--focus,center) / cover no-repeat;padding:clamp(18px,4vw,40px);margin-bottom:20px;color:#fff5ff}
+.page-banner{isolation:isolate;position:relative;min-height:clamp(200px,27vw,345px);display:flex;align-items:flex-end;overflow:hidden;border:1px solid var(--edge);border-radius:21px;background:#251e35;padding:clamp(18px,4vw,40px);margin-bottom:20px;color:#fff5ff}
 .page-banner::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#1d172de0,#21183474 64%,#24183420),linear-gradient(0deg,#24182e8c,transparent 67%)}
 .page-banner h1{font-size:clamp(27px,6vw,55px);line-height:1.23;margin:4px 0 7px}.page-banner p{max-width:45rem;color:#f6e9f9}
 .meta{font:600 13px 'Fira Code','Noto Sans TC',sans-serif;color:var(--purple)}
@@ -26,5 +26,5 @@
 
 .foot.site-credit{display:grid;text-align:center;justify-content:center;gap:4px;padding:22px 0 26px;font-family:'Fira Code','Noto Sans TC',monospace;font-size:12px}.foot.site-credit p+p{margin:0}
 
-.page-banner{background-image:var(--image-wide,var(--image))}
-@media(max-width:650px){.page-banner{background-image:var(--image-mobile,var(--image))}}
+
+.page-banner-image{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:var(--focus,center)}
