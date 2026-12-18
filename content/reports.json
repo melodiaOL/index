@@ -1,0 +1,30 @@
+[
+  {
+    "date": "2026-12-18",
+    "topic": "後量子密碼學",
+    "platform": "Apple M2 Pro",
+    "title": "PQC-AMX 在 Apple M2 Pro 的實測",
+    "href": "reports/pqc-amx/index.html",
+    "summary": "1,065 項專案正確性測試全數通過，FrodoKEM 四筆批次封裝與解封裝約加速 1.61 倍。",
+    "description": "在同一台 MacBook 上比較 Apple AMX 和 ARM NEON。",
+    "metrics": [
+      {
+        "value": "1,065／1,065",
+        "label": "專案正確性測試通過"
+      }
+    ],
+    "comparison": [
+      {
+        "label": "單筆",
+        "value": "1.08–1.14×",
+        "description": "FrodoKEM 單筆金鑰生成、封裝、解封裝加速"
+      },
+      {
+        "label": "四筆批次",
+        "value": "1.61×",
+        "description": "FrodoKEM 四筆批次封裝、解封裝加速"
+      }
+    ],
+    "selected_comparison": 1
+  }
+]

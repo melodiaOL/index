@@ -1,0 +1,56 @@
+[
+  {
+    "date": "2024-07-27",
+    "title": "Way Back Home",
+    "category": "TGC SKY",
+    "href": "way-back-home.html",
+    "image": "assets/img/journal/note-2.jpg",
+    "preview": "assets/img/journal/note-2-preview.jpg",
+    "srcset": "assets/img/journal/note-2-480.jpg 480w, assets/img/journal/note-2-960.jpg 960w"
+  },
+  {
+    "date": "2024-01-23",
+    "title": "微積分 Ch3",
+    "category": "學習筆記",
+    "href": "note-calculus-ch3.html",
+    "image": "assets/img/journal/note-1.jpg",
+    "preview": "assets/img/journal/note-1-preview.jpg",
+    "srcset": "assets/img/journal/note-1-480.jpg 480w, assets/img/journal/note-1-960.jpg 960w"
+  },
+  {
+    "date": "2024-07-25",
+    "title": "線性代數-全",
+    "category": "學習筆記",
+    "href": "note-la.html",
+    "image": "assets/img/journal/note-3.jpg",
+    "preview": "assets/img/journal/note-3-preview.jpg",
+    "srcset": "assets/img/journal/note-3-480.jpg 480w, assets/img/journal/note-3-960.jpg 960w"
+  },
+  {
+    "date": "2025-01-21",
+    "title": "資料結構",
+    "category": "學習筆記",
+    "href": "note-ds.html",
+    "image": "assets/img/journal/note-4.jpg",
+    "preview": "assets/img/journal/note-4-preview.jpg",
+    "srcset": "assets/img/journal/note-4-480.jpg 480w, assets/img/journal/note-4-960.jpg 960w"
+  },
+  {
+    "date": "2025-03-13",
+    "title": "工程數學",
+    "category": "學習筆記",
+    "href": "note-eng-math.html",
+    "image": "assets/img/journal/note-5.jpg",
+    "preview": "assets/img/journal/note-5-preview.jpg",
+    "srcset": "assets/img/journal/note-5-480.jpg 480w, assets/img/journal/note-5-960.jpg 960w"
+  },
+  {
+    "date": "2025-03-13",
+    "title": "民主憲政與法治",
+    "category": "學習筆記",
+    "href": "note-civics-law.html",
+    "image": "assets/img/journal/note-6.jpg",
+    "preview": "assets/img/journal/note-6-preview.jpg",
+    "srcset": "assets/img/journal/note-6-480.jpg 480w, assets/img/journal/note-6-960.jpg 960w"
+  }
+]
