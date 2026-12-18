@@ -17,6 +17,15 @@ NAVIGATION = [
 ]
 ARROW = '<svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg>'
 
+CARD_ICONS = {
+    'pulse': '<svg class="card-line-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M6 12h3l2-5 3 10 2-5h2"/></svg>',
+    'book': '<svg class="card-line-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6C8 3 5 4 3 5v14c3-1 6-2 9 0 3-2 6-1 9 0V5c-2-1-5-2-9 1v13"/></svg>',
+    'folder': '<svg class="card-line-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/><path d="M8 12h8m-8 4h5"/></svg>',
+    'calendar': '<svg class="card-line-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/></svg>',
+    'music': '<svg class="card-line-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 18V5l10-2v13M10 9l10-2"/><ellipse cx="7" cy="18" rx="3" ry="2"/><ellipse cx="17" cy="16" rx="3" ry="2"/></svg>',
+    'note': '<svg class="card-line-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6m-6 4h6m-6 4h4"/></svg>',
+}
+
 def esc(value):
     return escape(str(value), quote=True)
 
@@ -69,9 +78,12 @@ def journal_section(items):
     filters = filter_select('category', '筆記分類', sorted({item['category'] for item in items}))
     cards = []
     for item in items:
+        category_icon = CARD_ICONS['music'] if item['category'] == 'TGC SKY' else CARD_ICONS['note']
         cards.append(f'''<article class="card journal-card" data-entry data-category="{esc(item['category'])}">
-{image_tag(item)}
-<div><p class="eyebrow">{time(item)} · {esc(item['category'])}</p><h3><a href="{esc(item['href'])}" data-preview-link>{esc(item['title'])}</a></h3></div></article>''')
+<a class="journal-entry" href="{esc(item['href'])}" data-preview-link>
+<div class="journal-frame">{image_tag(item)}</div>
+<div class="journal-info"><div class="journal-meta"><span class="journal-date">{CARD_ICONS['calendar']}{time(item)}</span><span class="journal-category">{category_icon}{esc(item['category'])}</span></div><h3>{esc(item['title'])}<span class="journal-open">{ARROW}</span></h3></div>
+</a></article>''')
     return f'''<div class="catalog" data-catalog>
 <div class="catalog-toolbar">{filters}<span class="catalog-count" data-count role="status">{len(items)} 則筆記</span></div>
 <div class="journal-rail" tabindex="0" role="region" aria-label="所有筆記，可左右滑動">{''.join(cards)}</div>
@@ -104,8 +116,10 @@ def home_report(item):
         results = f'<ul class="report-highlights" aria-label="閱讀重點">{points}</ul>'
 
     action = '查看完整報告與證據' if metrics else '查看完整報告'
-    return f'''<article class="card research-card" data-enter>
-<div class="report-header"><p class="kicker">{esc(item['topic'])} · {time(item)}</p><span class="report-platform">{esc(item['platform'])}</span></div>
+    icon = CARD_ICONS['pulse'] if metrics else CARD_ICONS['book']
+    kind = 'measurement' if metrics else 'reading'
+    return f'''<article class="card research-card report-{kind}" data-enter>
+<div class="report-header"><div class="report-identity"><span class="report-emblem">{icon}</span><p class="kicker">{esc(item['topic'])}<br>{time(item)}</p></div><span class="report-platform">{esc(item['platform'])}</span></div>
 <h3>{esc(item['title'])}</h3><p class="report-summary">{esc(summary)}</p>
 {results}
 <div class="report-footer"><a class="report-action" href="{esc(item['href'])}" data-preview-link>{action} {ARROW}</a>
@@ -135,17 +149,26 @@ def reports_index(items, page):
 <div class="report-list">{''.join(cards)}</div><p class="catalog-empty" data-empty hidden>沒有符合條件的研究報告。</p></div>'''
 
 def projects_section(items):
+    emblem = CARD_ICONS['folder']
     if not items:
-        return f'<article class="card project-card" data-enter><h3>個人專案籌備中</h3><p>從想法到實作，探索軟體開發與系統整合。</p><a href="#testing">前往研究與實測 {ARROW}</a></article>'
+        return f'''<article class="card project-card mission-card" data-enter>
+<div class="mission-emblem">{emblem}</div>
+<div class="mission-content"><div class="mission-heading"><h3>個人專案</h3><span class="mission-status">籌備中</span></div>
+<p>從想法到實作，探索軟體開發與系統整合。</p><a class="mission-action" href="#testing">前往研究與實測 {ARROW}</a></div>
+</article>'''
     cards = []
     for item in items:
-        cover = image_tag(item, 'project-cover') if item.get('image') else ''
+        cover = image_tag(item, 'project-cover') if item.get('image') else f'<div class="mission-emblem">{emblem}</div>'
         tags = ''.join(f'<li>{esc(tag)}</li>' for tag in item.get('tags', []))
-        link = f'<a href="{esc(item["href"])}">查看專案 {ARROW}</a>' if item.get('href') else ''
+        link = f'<a class="mission-action" href="{esc(item["href"])}">查看專案 {ARROW}</a>' if item.get('href') else ''
         result = f'<p class="project-result">{esc(item["result"])}</p>' if item.get('result') else ''
-        cards.append(f'''<article class="card project-card" data-enter>{cover}<h3>{esc(item["title"])}</h3>
-<p>{esc(item["description"])}</p>{result}<ul class="tags" aria-label="使用技術">{tags}</ul>{link}</article>''')
+        status = f'<span class="mission-status">{esc(item["status"])}</span>' if item.get('status') else ''
+        cards.append(f'''<article class="card project-card mission-card" data-enter>{cover}
+<div class="mission-content"><div class="mission-heading"><h3>{esc(item["title"])}</h3>{status}</div>
+<p>{esc(item["description"])}</p>{result}<ul class="tags" aria-label="使用技術">{tags}</ul>{link}</div>
+</article>''')
     return '<div class="grid project-grid">'+''.join(cards)+'</div>'
+
 
 def navigation(page):
     prefix = '' if page == ROOT / 'index.html' else relative('index.html',page)
