@@ -25,6 +25,7 @@
 <div class="card"><strong>1.08–1.14×</strong>FrodoKEM 單筆操作加速</div>
 <div class="card"><strong>1.61×</strong>FrodoKEM 四筆批次加速</div>
 </section>
+<section class="panel"><h2>實測範圍</h2><p>本實驗比較同一台 Apple M2 Pro 上的格密碼 KEM 實作。Saber（BHK Saber）及 FrodoKEM-640-AES 的 AMX 矩陣運算與 NEON 實作耗時以三次量測中位數呈現。這可驗證論文的加速方向與程式功能，ML-KEM、TLS 握手與 cuPQC 尚待獨立實測。</p><p><a href="../pqc-basics/index.html" data-preview-link>閱讀 PQC 基礎知識與通訊協定</a></p></section>
 <section class="panel"><h2>差異總覽</h2>
 <div class="table"><table>
 <thead><tr><th scope="col">測項</th><th scope="col">NEON（μs）</th><th scope="col">AMX（μs）</th><th scope="col">加速比</th></tr></thead>
@@ -44,7 +45,7 @@
 </div>
 </section>
 <section class="card">
-<p><strong>論文與測試來源</strong>　測試來自 PQC-AMX 儲存庫，由 CTest 執行，涵蓋運算子、共享秘密一致性及已知答案測試（KAT）。 論文作者為 Décio Luiz Gazzoni Filho、Guilherme Brandão、Gora Adj、Arwa Alblooshi、Isaac A. Canales-Martínez、José Chávez-Saab、Julio López。</p>
+<p><strong>論文與測試來源</strong>　測試來自 PQC-AMX 儲存庫，由 CTest 執行，涵蓋運算子、共享秘密一致性及已知答案測試（KAT）。 論文作者為 Décio Luiz Gazzoni Filho、Guilherme Brandão、Gora Adj、Arwa Alblooshi、Isaac A. Canales-Martínez、Jorge Chávez-Saab、Julio López。</p>
 <p><strong>量測條件與限制</strong>　PQC-AMX <code>18cce3b</code>，macOS 26.3.1 (a)。每個目標取三次正式量測的中位數。採單調時鐘，論文 M1／M3 的硬體週期數與取樣時間尚未重測。</p>
 <details><summary>測試方法與原始證據</summary><p><a href="pqc-amx-report.md">完整報告與重跑指令</a> · <a href="ctest.txt">CTest 紀錄</a> · <a href="timing.txt">效能紀錄</a> · <a href="https://opencryptology.org/2024/195">原始論文</a></p></details>
 </section></main>

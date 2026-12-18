@@ -94,10 +94,13 @@ def home_report(item):
             f'<button type="button" data-bench="{index}" data-value="{esc(c["value"])}" data-description="{esc(c["description"])}" aria-pressed="{str(index == selected).lower()}">{esc(c["label"])}</button>'
             for index,c in enumerate(comparison)) + '</div>'
         metrics += metric(comparison[selected]['value'], comparison[selected]['description'], True)
+    related = item.get('related')
+    related_link = f'<p><a href="{esc(related["href"])}" data-preview-link>{esc(related["title"])} {ARROW}</a></p>' if related else ''
     return f'''<article class="card research-card" data-enter>
 <div class="report-header"><p class="kicker">{esc(item['topic'])} · {time(item)}</p>{options}</div>
 <h3>{esc(item['title'])}</h3><p>{esc(item.get('description', item['summary']))}</p>
 <div class="metrics">{metrics}</div>
+{related_link}
 <a class="report-action" href="{esc(item['href'])}" data-preview-link>查看完整報告與證據 {ARROW}</a>
 </article>'''
 

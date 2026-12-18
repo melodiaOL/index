@@ -78,4 +78,4 @@ python3 pqc-amx-wall-clock.py amx-build "wall-clock-$(date +%Y%m%d-%H%M%S)"
 
 在符合論文硬體條件並具管理員權限的機器上，可依作者 README 從一份新的隔離 checkout 執行 `sudo caffeinate ./run_benchmarks.sh`，保存腳本的原始輸出和各結果檔，再按晶片、參數、AES／SHAKE、配置方式與批次對照論文表格。腳本會重建 checkout 裡的 `build` 目錄，且可能提示覆寫既有結果，請使用新的 checkout。[作者 benchmark 說明](https://github.com/dgazzoni/PQC-AMX/tree/18cce3b4cd17bca25f8b80f00efbd71afb1b0042#running-benchmarks)
 
-**論文與測試來源**　測試來自 PQC-AMX 儲存庫，由 CTest 執行，涵蓋運算子、共享秘密一致性及已知答案測試（KAT）。 論文作者為 Décio Luiz Gazzoni Filho、Guilherme Brandão、Gora Adj、Arwa Alblooshi、Isaac A. Canales-Martínez、José Chávez-Saab、Julio López。[論文作者與來源](https://opencryptology.org/2024/195)
+**論文與測試來源**　測試來自 PQC-AMX 儲存庫，由 CTest 執行，涵蓋運算子、共享秘密一致性及已知答案測試（KAT）。 論文作者為 Décio Luiz Gazzoni Filho、Guilherme Brandão、Gora Adj、Arwa Alblooshi、Isaac A. Canales-Martínez、Jorge Chávez-Saab、Julio López。[論文作者與來源](https://opencryptology.org/2024/195)

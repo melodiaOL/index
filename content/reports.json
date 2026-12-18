@@ -25,6 +25,19 @@
         "description": "FrodoKEM 四筆批次封裝、解封裝加速"
       }
     ],
-    "selected_comparison": 1
+    "selected_comparison": 1,
+    "related": {
+      "title": "PQC 基礎知識與通訊協定",
+      "href": "reports/pqc-basics/index.html"
+    }
+  },
+  {
+    "date": "2026-12-18",
+    "topic": "後量子密碼學",
+    "platform": "文件研讀",
+    "title": "PQC 基礎知識與通訊協定",
+    "href": "reports/pqc-basics/index.html",
+    "summary": "理解 KEM、數位簽章、NIST PQC 標準與 TLS 1.3 混合式金鑰交換，並串接 PQC-AMX 實測。",
+    "description": "後量子密碼學的基本機制、通訊協定與後續測試方向。"
   }
 ]
