@@ -40,7 +40,7 @@
   }
 
   // Stagger only cards belonging to the same row or carousel.
-  for (const group of document.querySelectorAll('.skill-controls, .journal-rail, .thought-preview, .contact-grid, .project-grid')) {
+  for (const group of document.querySelectorAll('.skill-controls, .journal-rail, .research-rail, .thought-preview, .contact-grid, .project-grid')) {
     Array.from(group.children).forEach((node, index) => {
       node.style.setProperty('--enter-delay', Math.min(index, 3) * 70 + 'ms');
     });
@@ -168,4 +168,38 @@ for (const card of document.querySelectorAll('.research-card')) {
       }
     });
   }
+}
+
+const reportRail = document.getElementById('research-rail');
+const reportNavigation = document.querySelector('.report-navigation');
+if (reportRail && reportNavigation) {
+  const buttons = Array.from(reportNavigation.querySelectorAll('[data-report-step]'));
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  function updateReportNavigation() {
+    const maxScroll = reportRail.scrollWidth - reportRail.clientWidth;
+    reportNavigation.hidden = maxScroll <= 3;
+    for (const button of buttons) {
+      const direction = Number(button.dataset.reportStep);
+      button.disabled = direction < 0 ? reportRail.scrollLeft <= 3 : reportRail.scrollLeft >= maxScroll - 3;
+    }
+  }
+  function scrollReports(direction) {
+    const card = reportRail.querySelector('.research-card');
+    if (!card) return;
+    const gap = Number.parseFloat(getComputedStyle(reportRail).columnGap) || 0;
+    reportRail.scrollBy({
+      left: direction * (card.getBoundingClientRect().width + gap),
+      behavior: motion.matches ? 'instant' : 'smooth'
+    });
+  }
+  buttons.forEach(button => button.addEventListener('click', () => scrollReports(Number(button.dataset.reportStep))));
+  reportRail.addEventListener('scroll', updateReportNavigation, {passive: true});
+  reportRail.addEventListener('keydown', event => {
+    if (event.target !== reportRail || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    scrollReports(event.key === 'ArrowRight' ? 1 : -1);
+  });
+  if ('ResizeObserver' in window) new ResizeObserver(updateReportNavigation).observe(reportRail);
+  addEventListener('resize', updateReportNavigation, {passive: true});
+  updateReportNavigation();
 }

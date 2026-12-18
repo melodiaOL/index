@@ -87,7 +87,7 @@ def metric(value, label, live=False):
 def home_report(item):
     comparison = item.get('comparison', [])
     options = ''
-    metrics = ''.join(metric(m['value'], m['label']) for m in item.get('metrics', []))
+    metrics = ''.join(metric(m['value'], m['label']) for m in item.get('metrics', [])[:1 if comparison else 2])
     if comparison:
         selected = item.get('selected_comparison', 0)
         options = '<div class="segments" role="group" aria-label="測試條件">' + ''.join(
@@ -95,14 +95,29 @@ def home_report(item):
             for index,c in enumerate(comparison)) + '</div>'
         metrics += metric(comparison[selected]['value'], comparison[selected]['description'], True)
     related = item.get('related')
-    related_link = f'<p><a href="{esc(related["href"])}" data-preview-link>{esc(related["title"])} {ARROW}</a></p>' if related else ''
+    related_link = f'<a class="report-related" href="{esc(related["href"])}" data-preview-link>相關報告：{esc(related["title"])} {ARROW}</a>' if related else ''
+    summary = item.get('description', item['summary']) if metrics else item['summary']
+    highlights = item.get('highlights', [])[:4]
+    points = ''.join(f'<li><strong>{esc(point["label"])}</strong><span>{esc(point["description"])}</span></li>' for point in highlights)
+    results = f'<div class="report-results">{options}<div class="metrics">{metrics}</div></div>' if metrics else ''
+    if points and not metrics:
+        results = f'<ul class="report-highlights" aria-label="閱讀重點">{points}</ul>'
+
+    action = '查看完整報告與證據' if metrics else '查看完整報告'
     return f'''<article class="card research-card" data-enter>
-<div class="report-header"><p class="kicker">{esc(item['topic'])} · {time(item)}</p>{options}</div>
-<h3>{esc(item['title'])}</h3><p>{esc(item.get('description', item['summary']))}</p>
-<div class="metrics">{metrics}</div>
-{related_link}
-<a class="report-action" href="{esc(item['href'])}" data-preview-link>查看完整報告與證據 {ARROW}</a>
+<div class="report-header"><p class="kicker">{esc(item['topic'])} · {time(item)}</p><span class="report-platform">{esc(item['platform'])}</span></div>
+<h3>{esc(item['title'])}</h3><p class="report-summary">{esc(summary)}</p>
+{results}
+<div class="report-footer"><a class="report-action" href="{esc(item['href'])}" data-preview-link>{action} {ARROW}</a>
+{related_link}</div>
 </article>'''
+
+
+def home_reports(items):
+    return '\n'.join(home_report(item) for item in items) if items else '<p>研究報告籌備中。</p>'
+
+def home_report_count(items):
+    return f'<span class="research-count">共 {len(items)} 份研究報告</span>'
 
 def reports_index(items, page):
     filters = (
@@ -200,7 +215,7 @@ def main():
             text = replace_region(text, 'META', metadata(page,text,journals,reports))
         if page == ROOT / 'index.html':
             for name,content in (
-                ('HOME_REPORTS', home_report(reports[0]) if reports else '<p>研究報告籌備中。</p>'),
+                ('HOME_REPORT_COUNT', home_report_count(reports)), ('HOME_REPORTS', home_reports(reports)),
                 ('JOURNAL', journal_section(journals)), ('PROJECTS', projects_section(projects)),
                 ('THOUGHT_PREVIEW', '\n'.join(map(thought,thoughts[:2]))),
                 ('THOUGHT_LIBRARY', '\n'.join(map(thought,thoughts))),
