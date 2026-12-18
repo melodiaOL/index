@@ -1,0 +1,10 @@
+step	action	observation	result
+1	Xcode Run on iPhone 17 Pro iOS 26.2	Running SimulatorFixture on iPhone 17 Pro; black app content; console NSMapGet map table argument is NULL	FAIL
+2	Enable generated scene manifest and launch screen; rebuild and run	Test name placeholder visible; Sign in disabled	PASS
+3	AX click field and typeText	Placeholder unchanged; Sign in disabled	FAIL
+4	Coordinate x95 y185 then typeText	Placeholder unchanged; Sign in disabled	FAIL
+5	Coordinate x190 y370 then typeText	Placeholder unchanged; Sign in disabled; paste menu appeared	FAIL
+6	Coordinate x270 y370 then individual key events	Placeholder unchanged; Sign in disabled	FAIL
+7	AX setValue to Freefall QA 123	Exact field value; Sign in enabled	PASS
+8	Coordinate x150 y460	Welcome, Freefall QA 123	PASS
+9	Coordinate x473 y1580	Freefall test details	PASS

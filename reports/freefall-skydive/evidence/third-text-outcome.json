@@ -1,0 +1,14 @@
+{
+  "provider": "ollama:gemma4:e4b",
+  "input": "text",
+  "baseline_count": 4,
+  "final_count": 10,
+  "expected_clicks": 1,
+  "actual_clicks": 6,
+  "excess_clicks": 5,
+  "first_to_last_seconds": 16.409,
+  "median_interclick_seconds": 3.29,
+  "termination": "max_turns: 6",
+  "result": "fail",
+  "first_action_latency_seconds": null
+}

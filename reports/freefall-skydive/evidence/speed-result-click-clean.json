@@ -1,0 +1,124 @@
+{
+ "args": {
+  "runs": 5,
+  "scenario": "click",
+  "label": "click-clean",
+  "seed": 42,
+  "port": 8793,
+  "endpoint": "vad",
+  "stt_ms": 300,
+  "ttft_ms": 1200,
+  "decide_ms": 400,
+  "jitter": 0.15,
+  "exec_ms": 20,
+  "render_ms": 150,
+  "ax_ms": 100,
+  "timeout": 30,
+  "busy_screen": false,
+  "busy_ms": 250,
+  "planner": "fake",
+  "codex_start_ms": 1500,
+  "replay": false
+ },
+ "machine": "x86_64, Linux 6.18.64, Python 3.12.16",
+ "date": "2026-12-17",
+ "results": {
+  "click": [
+   {
+    "ok": true,
+    "state": "done",
+    "endpoint_ms": 501,
+    "feedback_ms": 820,
+    "pointer_ms": 1873,
+    "action_ms": 2294,
+    "answer_ms": null,
+    "done_ms": 2851,
+    "acted": [
+     "click 734 144"
+    ],
+    "planner_frames": 2,
+    "decider_frames": 2,
+    "model_frames": 4,
+    "planner_turns": 1,
+    "replans_skipped": 0,
+    "run": 1
+   },
+   {
+    "ok": true,
+    "state": "done",
+    "endpoint_ms": 501,
+    "feedback_ms": 786,
+    "pointer_ms": 1905,
+    "action_ms": 2327,
+    "answer_ms": null,
+    "done_ms": 2894,
+    "acted": [
+     "click 734 144"
+    ],
+    "planner_frames": 2,
+    "decider_frames": 2,
+    "model_frames": 4,
+    "planner_turns": 1,
+    "replans_skipped": 0,
+    "run": 2
+   },
+   {
+    "ok": true,
+    "state": "done",
+    "endpoint_ms": 501,
+    "feedback_ms": 787,
+    "pointer_ms": 1968,
+    "action_ms": 2412,
+    "answer_ms": null,
+    "done_ms": 2974,
+    "acted": [
+     "click 734 144"
+    ],
+    "planner_frames": 2,
+    "decider_frames": 2,
+    "model_frames": 4,
+    "planner_turns": 1,
+    "replans_skipped": 0,
+    "run": 3
+   },
+   {
+    "ok": true,
+    "state": "done",
+    "endpoint_ms": 502,
+    "feedback_ms": 850,
+    "pointer_ms": 2054,
+    "action_ms": 2477,
+    "answer_ms": null,
+    "done_ms": 2981,
+    "acted": [
+     "click 734 144"
+    ],
+    "planner_frames": 2,
+    "decider_frames": 2,
+    "model_frames": 4,
+    "planner_turns": 1,
+    "replans_skipped": 0,
+    "run": 4
+   },
+   {
+    "ok": true,
+    "state": "done",
+    "endpoint_ms": 501,
+    "feedback_ms": 764,
+    "pointer_ms": 2146,
+    "action_ms": 2568,
+    "answer_ms": null,
+    "done_ms": 2985,
+    "acted": [
+     "click 734 144"
+    ],
+    "planner_frames": 2,
+    "decider_frames": 2,
+    "model_frames": 4,
+    "planner_turns": 1,
+    "replans_skipped": 0,
+    "run": 5
+   }
+  ]
+ }
+}

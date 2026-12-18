@@ -1,0 +1,1 @@
+Text task 2: saved preferences model=gemma4:e4b; running brain continued requesting qwen2.5vl:7b (HTTP 404); fixture count remained 4.

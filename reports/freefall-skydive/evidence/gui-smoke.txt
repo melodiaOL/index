@@ -1,0 +1,8 @@
+Ollama native macOS GUI, new synthetic test chat
+Model selected: gemma4:e4b (cached local tag, not gemma4:cloud)
+Web search control displayed “Enable web search” at submission
+Prompt: 只輸出這個測試字串，不要加說明：FREEFALL-LOCAL-OK
+Observed assistant output: FREEFALL-LOCAL-OK
+Result: PASS (1/1, exact match; standalone local text inference)
+The app offered a newer model version; no update button was clicked.
+No Freefall request, image input, microphone capture or token/timing telemetry in this test.

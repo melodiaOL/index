@@ -1,0 +1,2 @@
+Follow-up: task 2 reached max_turns (6); fixture count remained 10; input modality, displayed transcript and target annotation were not present in the available log.
+User observed Freefall outlined the intended button; fixture count stayed 10. Target localization observed; no click and no independently captured transcript. Runtime reached 6 turns.

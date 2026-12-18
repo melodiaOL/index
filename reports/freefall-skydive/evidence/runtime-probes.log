@@ -1,0 +1,5 @@
+playwright True
+mcp False
+pytest True
+AF_UNIX PermissionError(1, 'Operation not permitted')
+AF_INET PermissionError(1, 'Operation not permitted')

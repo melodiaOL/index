@@ -106,5 +106,24 @@
         "description": "PQC-AMX 與 cuPQC"
       }
     ]
+  },
+  {
+    "date": "2026-12-17",
+    "topic": "AI 桌面代理",
+    "platform": "macOS / Ollama",
+    "title": "語音桌面代理實測｜Freefall × Skydive",
+    "href": "reports/freefall-skydive/index.html",
+    "summary": "真人中文語音成功點中按鈕，但未正常結束；30 組假模型配對首次派送加速 2.48 倍。Skydive 正式對照待測。",
+    "description": "Freefall 本機語音、MCP 與假模型效能實驗，以及 Skydive 日常操作對照規劃。",
+    "metrics": [
+      {
+        "value": "1 次",
+        "label": "真人語音有效點擊（任務未正常結束）"
+      },
+      {
+        "value": "2.48×",
+        "label": "模擬首次派送速度比中位數（30 對）"
+      }
+    ]
   }
 ]

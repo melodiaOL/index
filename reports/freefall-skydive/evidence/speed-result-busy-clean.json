@@ -1,0 +1,129 @@
+{
+ "args": {
+  "runs": 5,
+  "scenario": "search",
+  "label": "busy-clean",
+  "seed": 42,
+  "port": 8793,
+  "endpoint": "vad",
+  "stt_ms": 300,
+  "ttft_ms": 1200,
+  "decide_ms": 400,
+  "jitter": 0.15,
+  "exec_ms": 20,
+  "render_ms": 150,
+  "ax_ms": 100,
+  "timeout": 30,
+  "busy_screen": true,
+  "busy_ms": 250,
+  "planner": "fake",
+  "codex_start_ms": 1500,
+  "replay": false
+ },
+ "machine": "x86_64, Linux 6.18.64, Python 3.12.16",
+ "date": "2026-12-17",
+ "results": {
+  "search": [
+   {
+    "ok": true,
+    "state": "done",
+    "endpoint_ms": 521,
+    "feedback_ms": 840,
+    "pointer_ms": 1894,
+    "action_ms": 1922,
+    "answer_ms": null,
+    "done_ms": 2828,
+    "acted": [
+     "type #1 \"Jev\"",
+     "press #2"
+    ],
+    "planner_frames": 2,
+    "decider_frames": 3,
+    "model_frames": 5,
+    "planner_turns": 1,
+    "replans_skipped": 2,
+    "run": 1
+   },
+   {
+    "ok": true,
+    "state": "done",
+    "endpoint_ms": 521,
+    "feedback_ms": 866,
+    "pointer_ms": 2114,
+    "action_ms": 2136,
+    "answer_ms": null,
+    "done_ms": 3077,
+    "acted": [
+     "type #1 \"Jev\"",
+     "press #2"
+    ],
+    "planner_frames": 2,
+    "decider_frames": 3,
+    "model_frames": 5,
+    "planner_turns": 1,
+    "replans_skipped": 2,
+    "run": 2
+   },
+   {
+    "ok": true,
+    "state": "done",
+    "endpoint_ms": 521,
+    "feedback_ms": 805,
+    "pointer_ms": 2042,
+    "action_ms": 2065,
+    "answer_ms": null,
+    "done_ms": 3046,
+    "acted": [
+     "type #1 \"Jev\"",
+     "press #2"
+    ],
+    "planner_frames": 2,
+    "decider_frames": 3,
+    "model_frames": 5,
+    "planner_turns": 1,
+    "replans_skipped": 3,
+    "run": 3
+   },
+   {
+    "ok": true,
+    "state": "done",
+    "endpoint_ms": 521,
+    "feedback_ms": 846,
+    "pointer_ms": 2166,
+    "action_ms": 2187,
+    "answer_ms": null,
+    "done_ms": 3073,
+    "acted": [
+     "type #1 \"Jev\"",
+     "press #2"
+    ],
+    "planner_frames": 2,
+    "decider_frames": 3,
+    "model_frames": 5,
+    "planner_turns": 1,
+    "replans_skipped": 3,
+    "run": 4
+   },
+   {
+    "ok": true,
+    "state": "done",
+    "endpoint_ms": 522,
+    "feedback_ms": 847,
+    "pointer_ms": 2240,
+    "action_ms": 2260,
+    "answer_ms": null,
+    "done_ms": 3244,
+    "acted": [
+     "type #1 \"Jev\"",
+     "press #2"
+    ],
+    "planner_frames": 2,
+    "decider_frames": 4,
+    "model_frames": 6,
+    "planner_turns": 1,
+    "replans_skipped": 3,
+    "run": 5
+   }
+  ]
+ }
+}

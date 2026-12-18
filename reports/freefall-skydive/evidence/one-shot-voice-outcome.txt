@@ -1,0 +1,1 @@
+One-shot voice attempt: UI reported Cannot transcribe or start task; fixture count remained 0 and no task was recorded in resumed brain log. Active STT whisper-local expects a separate loopback server at 127.0.0.1:8178/v1. Listener probe returned no entry; this alone does not establish the exact exception.

@@ -1,0 +1,5 @@
+brain python: [bundle interpreter] (Python 3.13.18, bundled in Freefall.app)
+note: safety checker openai:gpt-6-luna has no key, using the offline 'local' checker
+note: spoken language: Chinese (zh)
+brain listening on ws://127.0.0.1:8765/v1/session (provider=ollama:gemma4:e4b decider=local)
+task 1 stuck: Stopped: skipped a third attempt at the same actions: click 94 48

@@ -1,0 +1,1 @@
+Text task 1 reached local Ollama. HTTP 404: model qwen2.5vl:7b not found. Fixture count still 4.

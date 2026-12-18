@@ -1,0 +1,7 @@
+﻿scenario,source,runs,success,frames_avg,feedback_ms_p50,feedback_ms_p95,action_ms_p50,action_ms_p95,answer_ms_p50,answer_ms_p95,done_ms_p50,done_ms_p95
+靜態搜尋,offline-pilot,5,5,4,844,862,2136,2246,,,3120,3243
+回答畫面文字,offline-pilot,5,5,2,838,858,,,2123,2233,2567,2678
+捲動,offline-pilot,5,5,0,840,851,862,872,,,863,873
+開啟搜尋欄,offline-pilot,5,5,3,785,820,2012,2100,,,3915,4005
+單次點擊（循序重測）,click-clean,5,5,4,787,844,2412,2550,,,2974,2984
+動態畫面搜尋,busy-clean,5,5,5.2,846,862,2136,2245,,,3073,3211

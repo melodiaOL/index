@@ -1,0 +1,4 @@
+xcrun swiftc -module-cache-path "$PWD/cache" preflight.swift -o preflight  3.59s user 1.27s system 90% cpu 5.385 total
+screenCapturePreflight=false
+accessibilityTrusted=false
+screenCaptureKitStreamClass=SCStream

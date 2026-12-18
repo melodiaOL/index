@@ -1,0 +1,6 @@
+brain python: [bundle interpreter] (Python 3.13.18, bundled in Freefall.app)
+note: safety checker openai:gpt-6-luna has no key, using the offline 'local' checker
+note: speech-to-text whisper-local at http://127.0.0.1:8178/v1: audio stays on this Mac
+brain listening on ws://127.0.0.1:8765/v1/session (provider=ollama:qwen2.5vl:7b decider=local)
+task 1 error: Task failed: ProviderError: HTTP 404 from localhost: model 'qwen2.5vl:7b' not found
+task 2 error: Task failed: ProviderError: HTTP 404 from localhost: model 'qwen2.5vl:7b' not found
