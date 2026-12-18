@@ -125,5 +125,43 @@
         "label": "模擬首次派送速度比中位數（30 對）"
       }
     ]
+  },
+  {
+    "date": "2026-08-25",
+    "topic": "智慧眼鏡",
+    "platform": "Meta Glasses / iOS",
+    "title": "Meta Glasses DAT 實機驗證與台灣地區限制",
+    "href": "reports/meta-dat-taiwan/index.html",
+    "summary": "驗證眼鏡連線、即時影像、App 內拍照與錄影，整理台灣使用情境及待驗證的限制。",
+    "label": "功能實測",
+    "metrics": [
+      {
+        "value": "360 × 640",
+        "label": "本次收到的影像 frame 尺寸"
+      },
+      {
+        "value": "15 fps",
+        "label": "原筆記記載的穩定串流設定"
+      }
+    ]
+  },
+  {
+    "date": "2026-07-24",
+    "topic": "智慧眼鏡",
+    "platform": "Even Hub / BLE",
+    "title": "Even G2 × R1 智慧眼鏡 SDK 研究",
+    "href": "reports/even-g2-r1/index.html",
+    "summary": "比較 Even Hub Web SDK 與原生 BLE 開發路線，整理 G2、R1 的能力與相容性驗證重點。",
+    "label": "SDK 研究",
+    "highlights": [
+      {
+        "label": "Even Hub",
+        "description": "官方 Web 開發路線"
+      },
+      {
+        "label": "BLE",
+        "description": "原生通訊研究方向"
+      }
+    ]
   }
 ]

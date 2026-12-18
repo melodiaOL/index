@@ -2,16 +2,18 @@
   for (const panel of document.querySelectorAll('[data-catalog]')) {
     const filters = Array.from(panel.querySelectorAll('[data-filter]'));
     const entries = Array.from(panel.querySelectorAll('[data-entry]'));
+    const search = panel.querySelector('[data-search]');
     const count = panel.querySelector('[data-count]');
     const empty = panel.querySelector('[data-empty]');
     const rail = panel.querySelector('.journal-rail');
     const unit = count.textContent.replace(/^\d+\s*/, '');
     function applyFilters() {
       let visible = 0;
+      const query = search?.value.trim().toLocaleLowerCase() || '';
       for (const entry of entries) {
         const matches = filters.every(filter =>
           !filter.value || entry.dataset[filter.dataset.filter] === filter.value
-        );
+        ) && (!query || entry.textContent.toLocaleLowerCase().includes(query));
         entry.hidden = !matches;
         if (matches) visible++;
       }
@@ -20,6 +22,7 @@
       if (rail) rail.scrollLeft = 0;
     }
     for (const filter of filters) filter.addEventListener('change', applyFilters);
+    search?.addEventListener('input', applyFilters);
     if (rail) {
       rail.addEventListener('keydown', event => {
         if (event.target !== rail || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;

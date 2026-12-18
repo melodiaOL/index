@@ -10,7 +10,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = 'https://melodiaol.github.io/'
-HOME_REPORT_LIMIT = 5
+HOME_REPORT_LIMIT = 7
 NAVIGATION = [
     ('about', '生存 Buff'), ('skills', '技術專長'), ('testing', '研究與實測'),
     ('featured-projects', 'Personal Projects'), ('digital-garden', 'Digital Journal'),
@@ -95,7 +95,7 @@ def home_report(item):
     measured = bool(item.get('metrics') or item.get('comparison'))
     icon = CARD_ICONS['pulse'] if measured else CARD_ICONS['book']
     kind = 'measurement' if measured else 'reading'
-    label = '效能實測' if measured else '研究筆記'
+    label = report_kind(item)
     return f'''<li class="card research-tile report-{kind}">
 <a class="research-tile-link" href="{esc(item['href'])}" data-preview-link>
 <div class="research-tile-head"><span class="research-tile-icon">{icon}</span><span class="research-tile-type">{label}</span><span class="research-tile-open">{ARROW}</span></div>
@@ -119,20 +119,35 @@ def home_report_count(items):
     return f'<span class="research-count">{label}</span>'
 
 
+def report_kind(item):
+    measured = bool(item.get('metrics') or item.get('comparison'))
+    return item.get('label', '效能實測' if measured else '研究筆記')
+
+
 def reports_index(items, page):
     filters = (
         filter_select('topic', '研究主題', sorted({item['topic'] for item in items})) +
-        filter_select('date', '測試日期', sorted({item['date'] for item in items}, reverse=True)) +
-        filter_select('platform', '測試平台', sorted({item['platform'] for item in items}))
+        filter_select('date', '報告日期', sorted({item['date'] for item in items}, reverse=True)) +
+        filter_select('platform', '研究平台', sorted({item['platform'] for item in items}))
     )
     cards = []
     for item in items:
-        cards.append(f'''<article class="card" data-entry data-topic="{esc(item['topic'])}" data-date="{esc(item['date'])}" data-platform="{esc(item['platform'])}">
-<p class="meta">{time(item)} · {esc(item['topic'])} · {esc(item['platform'])}</p>
-<h2><a href="{esc(relative(item['href'],page))}" data-preview-link>{esc(item['title'])}</a></h2><p>{esc(item['summary'])}</p>
-</article>''')
-    return f'''<div class="catalog" data-catalog><div class="catalog-toolbar">{filters}<span class="catalog-count" data-count role="status">{len(items)} 份報告</span></div>
+        measured = bool(item.get('metrics') or item.get('comparison'))
+        kind = 'measurement' if measured else 'reading'
+        icon = CARD_ICONS['pulse'] if measured else CARD_ICONS['book']
+        cards.append(f'''<article class="research-index-entry" data-entry data-topic="{esc(item['topic'])}" data-date="{esc(item['date'])}" data-platform="{esc(item['platform'])}">
+<a class="research-index-link" href="{esc(relative(item['href'],page))}" data-preview-link>
+<div class="research-index-content"><div class="research-index-type {kind}">{icon}{esc(report_kind(item))}<span>{esc(item['topic'])}</span></div>
+<h2>{esc(item['title'])}</h2><p>{esc(item['summary'])}</p></div>
+<div class="research-index-meta">{time(item)}<span>{esc(item['platform'])}</span></div><span class="research-index-arrow">{ARROW}</span>
+</a></article>''')
+    return f'''<div class="catalog research-catalog" data-catalog>
+<div class="research-filter-panel">
+<label class="research-search"><span>搜尋報告</span><input type="search" data-search placeholder="搜尋標題、研究主題或摘要"></label>
+<div class="catalog-toolbar">{filters}<span class="catalog-count" data-count role="status">{len(items)} 份報告</span></div>
+</div>
 <div class="report-list">{''.join(cards)}</div><p class="catalog-empty" data-empty hidden>沒有符合條件的研究報告。</p></div>'''
+
 
 def projects_section(items):
     emblem = CARD_ICONS['folder']
@@ -205,6 +220,51 @@ def metadata(page, text, journals, reports):
         '<meta name="twitter:card" content="summary_large_image">',
     ])
 
+
+def research_layout(page, text):
+    """Apply the readable research template to index and study pages."""
+    if page.relative_to(ROOT).parts[0] != 'reports':
+        return text
+    research_style = relative('assets/css/research.css', page)
+    if 'assets/css/research.css?' not in text:
+        text = text.replace('</head>', f'<link rel="stylesheet" href="{research_style}?v=1">\n</head>', 1)
+    if 'class="research-document"' not in text:
+        text = text.replace('<body ', '<body class="research-document" ', 1)
+    text = text.replace('Noto+Sans+TC:wght@300;500;700', 'Noto+Sans+TC:wght@300;400;500;600;700')
+    text = text.replace('catalog.js?v=3', 'catalog.js?v=4')
+    text = text.replace('pages.css?v=2', 'pages.css?v=3')
+    banner = re.search(r'<header class="page-banner"[^>]*>(.*?)</header>', text, re.S)
+    if banner:
+        content = re.sub(r'<img\b[^>]*>', '', banner.group(1))
+        if page == ROOT / 'reports/index.html':
+            content = re.sub(r'<p class="meta">.*?</p>', '', content, count=1, flags=re.S)
+        text = text[:banner.start()] + '<header class="research-heading">' + content + '</header>' + text[banner.end():]
+    if page == ROOT / 'reports/index.html':
+        return text
+
+    # Rebuild the section links from the actual report headings.
+    text = re.sub(r'\s*<nav class="report-sections"[^>]*>.*?</nav>\s*', '', text, flags=re.S)
+    sections = []
+    def anchor_section(match):
+        attrs, heading = match.group(1), match.group(2)
+        existing = re.search(r'\bid="([^"]+)"', attrs)
+        anchor = existing.group(1) if existing else f'report-section-{len(sections) + 1}'
+        if not existing:
+            attrs += f' id="{anchor}"'
+        sections.append((anchor, heading))
+        return f'<section{attrs}>{heading}'
+    text = re.sub(r'<section([^>]*)>(\s*<h2[^>]*>.*?</h2>)', anchor_section, text, flags=re.S)
+    links = ''.join(f'<a href="#{esc(anchor)}">{re.sub(r"<[^>]+>", "", heading).strip()}</a>' for anchor, heading in sections)
+    if links:
+        nav = f'<nav class="report-sections" aria-label="報告章節"><span>章節導覽</span><div>{links}</div></nav>'
+        # Keep the conclusion and key metrics immediately below the title.
+        metrics = re.search(r'<section class="grid"[^>]*>.*?</section>', text, re.S)
+        if metrics:
+            text = text[:metrics.end()] + '\n' + nav + text[metrics.end():]
+        else:
+            text = text.replace('</header>\n<section', '</header>\n' + nav + '\n<section', 1)
+    return text
+
 def main():
     thoughts, journals, reports, projects = map(collection, ('thoughts','journal','reports','projects'))
     pages = sorted(ROOT.rglob('*.html'))
@@ -232,6 +292,7 @@ def main():
                 text = replace_region(text,name,content)
         elif page == ROOT / 'reports/index.html':
             text = replace_region(text,'REPORT_INDEX',reports_index(reports,page))
+        text = research_layout(page, text)
         page.write_text(text)
     urls = '\n'.join(f'  <url><loc>{esc(canonical(p))}</loc></url>' for p in pages if '.git' not in p.parts)
     (ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls+'\n</urlset>\n')
