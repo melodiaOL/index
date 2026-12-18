@@ -1,22 +1,57 @@
 (() => {
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
   const hero = document.querySelector('.hero');
-  if (!preference.matches && 'IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        observer.unobserve(entry.target);
-        entry.target.classList.add('entering');
-        entry.target.addEventListener('animationend', () => {
-          entry.target.classList.remove('entering');
-        }, {once:true});
-      });
-    }, {threshold:.12});
-    document.querySelectorAll('[data-enter], .scene-banner, #about .about-content > .card, .thought-preview .thought-card').forEach((node,index) => {
-      node.style.setProperty('--enter-delay', (index % 2) * 65 + 'ms');
-      observer.observe(node);
+  const targets = Array.from(document.querySelectorAll([
+    '.hero-copy', '.portrait-frame', '.scene-banner', '#about .about-content > .card',
+    '#skills .skill-controls button', '.research-card', '.project-card',
+    '.journal-card', '.thought-preview .thought-card', '.contact-card'
+  ].join(',')));
+  const entered = new Set();
+  let observer;
+
+  // Keep the activation state until the element fully leaves the visible area.
+  // This allows deliberate replay while preventing repeated starts near the threshold.
+  if ('IntersectionObserver' in window) {
+    observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        const node = entry.target;
+        if (node === hero) {
+          hero.classList.toggle('is-offscreen', !entry.isIntersecting);
+          continue;
+        }
+        if (!entry.isIntersecting || entry.intersectionRatio === 0) {
+          entered.delete(node);
+          node.classList.remove('entering');
+          node.querySelectorAll('.metric-updated').forEach(metric => metric.classList.remove('metric-updated'));
+        } else if (entry.intersectionRatio >= 0.24 && !entered.has(node)) {
+          entered.add(node);
+          node.classList.add('entering');
+        }
+      }
+    }, {rootMargin: '-75px 0px 0px 0px', threshold: [0, 0.24]});
+  }
+
+  // Stagger only cards belonging to the same row or carousel.
+  for (const group of document.querySelectorAll('.skill-controls, .journal-rail, .thought-preview, .contact-grid, .project-grid')) {
+    Array.from(group.children).forEach((node, index) => {
+      node.style.setProperty('--enter-delay', Math.min(index, 3) * 70 + 'ms');
     });
   }
+
+  function syncMotion() {
+    observer?.disconnect();
+    entered.clear();
+    targets.forEach(node => node.classList.remove('entering'));
+    if (!preference.matches && observer) {
+      targets.forEach(node => observer.observe(node));
+      observer.observe(hero);
+    } else {
+      hero.classList.remove('is-offscreen');
+    }
+  }
+  preference.addEventListener('change', syncMotion);
+  syncMotion();
+
   function updateProgress() {
     const range = document.documentElement.scrollHeight - innerHeight;
     const progress = range > 0 ? Math.min(1, Math.max(0, scrollY / range)) : 0;
@@ -35,11 +70,9 @@
     queued = true;
     requestAnimationFrame(() => { queued = false; updateProgress(); });
   }
-  if (!preference.matches) {
-    addEventListener('scroll', queueProgress, {passive:true});
-    addEventListener('resize', queueProgress);
-    updateProgress();
-  }
+  addEventListener('scroll', queueProgress, {passive:true});
+  addEventListener('resize', queueProgress);
+  updateProgress();
 })();
 
 
@@ -110,7 +143,9 @@ for (const card of document.querySelectorAll('.research-card')) {
       buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
       value.classList.remove('metric-updated');
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        requestAnimationFrame(() => value.classList.add('metric-updated'));
+        // Flush only this small metric before replaying its animation.
+        void value.offsetWidth;
+        value.classList.add('metric-updated');
       }
     });
   }
