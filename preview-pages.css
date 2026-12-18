@@ -25,3 +25,6 @@
 @media print{@page{margin:10mm}.masthead,.foot,.back{display:none}.wrap{width:100%}.page{padding:0}.page-banner,.card,.panel{break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 
 .foot.site-credit{display:grid;text-align:center;justify-content:center;gap:4px;padding:22px 0 26px;font-family:'Fira Code','Noto Sans TC',monospace;font-size:12px}.foot.site-credit p+p{margin:0}
+
+.page-banner{background-image:var(--image-wide,var(--image))}
+@media(max-width:650px){.page-banner{background-image:var(--image-mobile,var(--image))}}
