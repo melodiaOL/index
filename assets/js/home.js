@@ -3,7 +3,7 @@
   const hero = document.querySelector('.hero');
   const targets = Array.from(document.querySelectorAll([
     '.hero-copy', '.portrait-frame', '.scene-banner', '#about .about-content > .card',
-    '#skills .skill-controls button', '.research-card', '.project-card',
+    '#skills .skill-controls button', '.research-tile', '.project-card',
     '.journal-card', '.thought-preview .thought-card', '.contact-card'
   ].join(',')));
   const entered = new Set();
@@ -40,7 +40,7 @@
   }
 
   // Stagger only cards belonging to the same row or carousel.
-  for (const group of document.querySelectorAll('.skill-controls, .journal-rail, .research-rail, .thought-preview, .contact-grid, .project-grid')) {
+  for (const group of document.querySelectorAll('.skill-controls, .journal-rail, .research-shelf, .thought-preview, .contact-grid, .project-grid')) {
     Array.from(group.children).forEach((node, index) => {
       node.style.setProperty('--enter-delay', Math.min(index, 3) * 70 + 'ms');
     });
@@ -148,58 +148,3 @@ document.querySelectorAll('[data-dialog-trigger]').forEach(trigger=>{
   dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
   dialog.addEventListener('close',()=>trigger.focus());
 });
-
-for (const card of document.querySelectorAll('.research-card')) {
-  const buttons = Array.from(card.querySelectorAll('[data-bench]'));
-  const value = card.querySelector('[data-benchmark-value]');
-  const label = card.querySelector('[data-benchmark-label]');
-  let metricFrame = 0;
-  for (const button of buttons) {
-    button.addEventListener('click', () => {
-      value.textContent = button.dataset.value;
-      label.textContent = button.dataset.description;
-      buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-      value.classList.remove('metric-updated');
-      cancelAnimationFrame(metricFrame);
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        metricFrame = requestAnimationFrame(() => {
-          metricFrame = requestAnimationFrame(() => value.classList.add('metric-updated'));
-        });
-      }
-    });
-  }
-}
-
-const reportRail = document.getElementById('research-rail');
-const reportNavigation = document.querySelector('.report-navigation');
-if (reportRail && reportNavigation) {
-  const buttons = Array.from(reportNavigation.querySelectorAll('[data-report-step]'));
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  function updateReportNavigation() {
-    const maxScroll = reportRail.scrollWidth - reportRail.clientWidth;
-    reportNavigation.hidden = maxScroll <= 3;
-    for (const button of buttons) {
-      const direction = Number(button.dataset.reportStep);
-      button.disabled = direction < 0 ? reportRail.scrollLeft <= 3 : reportRail.scrollLeft >= maxScroll - 3;
-    }
-  }
-  function scrollReports(direction) {
-    const card = reportRail.querySelector('.research-card');
-    if (!card) return;
-    const gap = Number.parseFloat(getComputedStyle(reportRail).columnGap) || 0;
-    reportRail.scrollBy({
-      left: direction * (card.getBoundingClientRect().width + gap),
-      behavior: motion.matches ? 'instant' : 'smooth'
-    });
-  }
-  buttons.forEach(button => button.addEventListener('click', () => scrollReports(Number(button.dataset.reportStep))));
-  reportRail.addEventListener('scroll', updateReportNavigation, {passive: true});
-  reportRail.addEventListener('keydown', event => {
-    if (event.target !== reportRail || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
-    event.preventDefault();
-    scrollReports(event.key === 'ArrowRight' ? 1 : -1);
-  });
-  if ('ResizeObserver' in window) new ResizeObserver(updateReportNavigation).observe(reportRail);
-  addEventListener('resize', updateReportNavigation, {passive: true});
-  updateReportNavigation();
-}

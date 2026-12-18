@@ -10,6 +10,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = 'https://melodiaol.github.io/'
+HOME_REPORT_LIMIT = 5
 NAVIGATION = [
     ('about', '生存 Buff'), ('skills', '技術專長'), ('testing', '研究與實測'),
     ('featured-projects', 'Personal Projects'), ('digital-garden', 'Digital Journal'),
@@ -90,48 +91,33 @@ def journal_section(items):
 <p class="catalog-empty" data-empty hidden>此分類目前沒有筆記。</p>
 </div>'''
 
-def metric(value, label, live=False):
-    attrs = ' aria-live="polite"' if live else ''
-    value_attrs = ' data-benchmark-value' if live else ''
-    label_attrs = ' data-benchmark-label' if live else ''
-    return f'<div class="metric"{attrs}><strong{value_attrs}>{esc(value)}</strong><span{label_attrs}>{esc(label)}</span></div>'
-
 def home_report(item):
-    comparison = item.get('comparison', [])
-    options = ''
-    metrics = ''.join(metric(m['value'], m['label']) for m in item.get('metrics', [])[:1 if comparison else 2])
-    if comparison:
-        selected = item.get('selected_comparison', 0)
-        options = '<div class="segments" role="group" aria-label="測試條件">' + ''.join(
-            f'<button type="button" data-bench="{index}" data-value="{esc(c["value"])}" data-description="{esc(c["description"])}" aria-pressed="{str(index == selected).lower()}">{esc(c["label"])}</button>'
-            for index,c in enumerate(comparison)) + '</div>'
-        metrics += metric(comparison[selected]['value'], comparison[selected]['description'], True)
-    related = item.get('related')
-    related_link = f'<a class="report-related" href="{esc(related["href"])}" data-preview-link>相關報告：{esc(related["title"])} {ARROW}</a>' if related else ''
-    summary = item.get('description', item['summary']) if metrics else item['summary']
-    highlights = item.get('highlights', [])[:4]
-    points = ''.join(f'<li><strong>{esc(point["label"])}</strong><span>{esc(point["description"])}</span></li>' for point in highlights)
-    results = f'<div class="report-results">{options}<div class="metrics">{metrics}</div></div>' if metrics else ''
-    if points and not metrics:
-        results = f'<ul class="report-highlights" aria-label="閱讀重點">{points}</ul>'
-
-    action = '查看完整報告與證據' if metrics else '查看完整報告'
-    icon = CARD_ICONS['pulse'] if metrics else CARD_ICONS['book']
-    kind = 'measurement' if metrics else 'reading'
-    return f'''<article class="card research-card report-{kind}" data-enter>
-<div class="report-header"><div class="report-identity"><span class="report-emblem">{icon}</span><p class="kicker">{esc(item['topic'])}<br>{time(item)}</p></div><span class="report-platform">{esc(item['platform'])}</span></div>
-<h3>{esc(item['title'])}</h3><p class="report-summary">{esc(summary)}</p>
-{results}
-<div class="report-footer"><a class="report-action" href="{esc(item['href'])}" data-preview-link>{action} {ARROW}</a>
-{related_link}</div>
-</article>'''
+    measured = bool(item.get('metrics') or item.get('comparison'))
+    icon = CARD_ICONS['pulse'] if measured else CARD_ICONS['book']
+    kind = 'measurement' if measured else 'reading'
+    label = '效能實測' if measured else '研究筆記'
+    return f'''<li class="card research-tile report-{kind}">
+<a class="research-tile-link" href="{esc(item['href'])}" data-preview-link>
+<div class="research-tile-head"><span class="research-tile-icon">{icon}</span><span class="research-tile-type">{label}</span><span class="research-tile-open">{ARROW}</span></div>
+<div class="research-tile-copy">
+<h3>{esc(item['title'])}</h3>
+<p class="research-tile-summary">{esc(item['summary'])}</p>
+</div>
+<div class="research-tile-meta"><span>{time(item)}</span><span>{esc(item['platform'])}</span></div>
+</a></li>'''
 
 
 def home_reports(items):
-    return '\n'.join(home_report(item) for item in items) if items else '<p>研究報告籌備中。</p>'
+    if not items:
+        return '<li class="research-tile-empty">研究報告籌備中。</li>'
+    return '\n'.join(home_report(item) for item in items[:HOME_REPORT_LIMIT])
+
 
 def home_report_count(items):
-    return f'<span class="research-count">共 {len(items)} 份研究報告</span>'
+    total = len(items)
+    label = f'共 {total} 份研究報告' if total <= HOME_REPORT_LIMIT else f'最新 {HOME_REPORT_LIMIT} 份 · 共 {total} 份研究報告'
+    return f'<span class="research-count">{label}</span>'
+
 
 def reports_index(items, page):
     filters = (
