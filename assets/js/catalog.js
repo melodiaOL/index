@@ -52,11 +52,12 @@
     section: document.getElementById(new URL(link.href).hash.slice(1))
   })).filter(item => item.section);
 
+  let activeLink;
   function mark(link) {
-    for (const item of links) {
-      if (item === link) item.setAttribute('aria-current', 'location');
-      else item.removeAttribute('aria-current');
-    }
+    if (link === activeLink) return;
+    activeLink?.removeAttribute('aria-current');
+    link?.setAttribute('aria-current', 'location');
+    activeLink = link;
   }
 
   if (!sections.length) {

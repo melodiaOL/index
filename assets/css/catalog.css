@@ -5,6 +5,19 @@
   background: var(--paper);
 }
 
+/* Pacifico's final glyph extends past its measured advance width. */
+.masthead .wordmark {
+  display: inline-block;
+  flex: 0 0 auto;
+  padding-inline-end: .3em;
+  padding-inline-start: .16em;
+  margin-inline-start: -.16em;
+  padding-block: .05em;
+  overflow: visible;
+  white-space: nowrap;
+  line-height: 1.6;
+}
+
 .nav a[aria-current="location"] {
   color: var(--purple);
   text-decoration: underline;

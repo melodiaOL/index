@@ -8,9 +8,11 @@
   ].join(',')));
   const entered = new Set();
   let observer;
+  let exitObserver;
 
-  // Keep the activation state until the element fully leaves the visible area.
-  // This allows deliberate replay while preventing repeated starts near the threshold.
+  // Start when a meaningful portion is visible; re-arm only after it has
+  // cleared a small buffer outside the viewport, so entrance movement itself
+  // cannot restart the animation at a scroll boundary.
   if ('IntersectionObserver' in window) {
     observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
@@ -19,16 +21,22 @@
           hero.classList.toggle('is-offscreen', !entry.isIntersecting);
           continue;
         }
-        if (!entry.isIntersecting || entry.intersectionRatio === 0) {
-          entered.delete(node);
-          node.classList.remove('entering');
-          node.querySelectorAll('.metric-updated').forEach(metric => metric.classList.remove('metric-updated'));
-        } else if (entry.intersectionRatio >= 0.24 && !entered.has(node)) {
+        if (entry.intersectionRatio >= 0.24 && !entered.has(node)) {
           entered.add(node);
           node.classList.add('entering');
         }
       }
     }, {rootMargin: '-75px 0px 0px 0px', threshold: [0, 0.24]});
+
+    exitObserver = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) continue;
+        const node = entry.target;
+        entered.delete(node);
+        node.classList.remove('entering');
+        node.querySelectorAll('.metric-updated').forEach(metric => metric.classList.remove('metric-updated'));
+      }
+    }, {rootMargin: '32px 0px 32px 0px', threshold: 0});
   }
 
   // Stagger only cards belonging to the same row or carousel.
@@ -40,10 +48,14 @@
 
   function syncMotion() {
     observer?.disconnect();
+    exitObserver?.disconnect();
     entered.clear();
     targets.forEach(node => node.classList.remove('entering'));
     if (!preference.matches && observer) {
-      targets.forEach(node => observer.observe(node));
+      targets.forEach(node => {
+        observer.observe(node);
+        exitObserver.observe(node);
+      });
       observer.observe(hero);
     } else {
       hero.classList.remove('is-offscreen');
@@ -52,17 +64,22 @@
   preference.addEventListener('change', syncMotion);
   syncMotion();
 
+  const progressBar = document.querySelector('.read-progress');
+  let lastDistance = -1;
   function updateProgress() {
+    const position = Math.max(0, scrollY);
     const range = document.documentElement.scrollHeight - innerHeight;
-    const progress = range > 0 ? Math.min(1, Math.max(0, scrollY / range)) : 0;
-    document.documentElement.style.setProperty('--read', progress);
-    if (preference.matches) return;
-    const distance = Math.min(Math.max(0, scrollY), hero.offsetHeight);
+    const distance = Math.min(position, hero.offsetHeight);
+    const progress = range > 0 ? Math.min(1, position / range) : 0;
+    // Scope the progress variable to the bar and avoid changing the entire
+    // hero subtree on frames after the hero has left the viewport.
+    progressBar?.style.setProperty('--read', progress.toFixed(4));
+    if (preference.matches || distance === lastDistance) return;
+    lastDistance = distance;
     hero.style.setProperty('--landscape-shift', Math.min(10, distance * .02).toFixed(2) + 'px');
     hero.style.setProperty('--city-shift', Math.min(36, distance * .083).toFixed(2) + 'px');
     hero.style.setProperty('--trace-shift', Math.min(25, distance * .056).toFixed(2) + 'px');
     hero.style.setProperty('--grid-shift', Math.min(14, distance * .034).toFixed(2) + 'px');
-
   }
   let queued = false;
   function queueProgress() {
@@ -136,16 +153,18 @@ for (const card of document.querySelectorAll('.research-card')) {
   const buttons = Array.from(card.querySelectorAll('[data-bench]'));
   const value = card.querySelector('[data-benchmark-value]');
   const label = card.querySelector('[data-benchmark-label]');
+  let metricFrame = 0;
   for (const button of buttons) {
     button.addEventListener('click', () => {
       value.textContent = button.dataset.value;
       label.textContent = button.dataset.description;
       buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
       value.classList.remove('metric-updated');
+      cancelAnimationFrame(metricFrame);
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        // Flush only this small metric before replaying its animation.
-        void value.offsetWidth;
-        value.classList.add('metric-updated');
+        metricFrame = requestAnimationFrame(() => {
+          metricFrame = requestAnimationFrame(() => value.classList.add('metric-updated'));
+        });
       }
     });
   }
