@@ -1,0 +1,601 @@
++zsh:6> cd <WORKSPACE>/work/cupqc-mac-20261218-BrsnNd
++zsh:7> git clone --depth 1 --branch 0.17.0 https://github.com/open-quantum-safe/liboqs.git
+Cloning into 'liboqs'...
+Note: switching to '53cad902c0e2b9104de2497c0cf2c86d1f6a2b83'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+Updating files:  97% (6670/6851)
+Updating files:  98% (6714/6851)
+Updating files:  99% (6783/6851)
+Updating files: 100% (6851/6851)
+Updating files: 100% (6851/6851), done.
++zsh:8> cd liboqs
++zsh:9> git rev-parse HEAD
++zsh:9> test 53cad902c0e2b9104de2497c0cf2c86d1f6a2b83 '=' 53cad902c0e2b9104de2497c0cf2c86d1f6a2b83
++zsh:10> git rev-parse HEAD
+53cad902c0e2b9104de2497c0cf2c86d1f6a2b83
++zsh:11> <WORKSPACE>/work/pqc-amx-venv/bin/cmake -S . -B build -G Ninja '-DCMAKE_BUILD_TYPE=Release' '-DOQS_USE_OPENSSL=OFF' '-DOQS_DIST_BUILD=ON' '-DOQS_MINIMAL_BUILD=KEM_ml_kem_512;KEM_ml_kem_768;SIG_ml_dsa_44'
+-- The C compiler identification is AppleClang 17.0.0.17000604
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- The ASM compiler identification is AppleClang
+-- Found assembler: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/cc
+-- OQS Testing: Pytest parallel workers set to 'auto'
+-- CMAKE_BUILD_TYPE=Release
+-- Performing Test CC_SUPPORTS_WA_NOEXECSTACK
+-- Performing Test CC_SUPPORTS_WA_NOEXECSTACK - Success
+-- Performing Test LD_SUPPORTS_WL_Z_NOEXECSTACK
+-- Performing Test LD_SUPPORTS_WL_Z_NOEXECSTACK - Failed
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Algorithms filtered for KEM_ml_kem_512;KEM_ml_kem_768;SIG_ml_dsa_44
+-- Looking for getentropy
+-- Looking for getentropy - not found
+-- Looking for getentropy
+-- Looking for getentropy - found
+-- Looking for aligned_alloc
+-- Looking for aligned_alloc - found
+-- Looking for posix_memalign
+-- Looking for posix_memalign - found
+-- Looking for memalign
+-- Looking for memalign - not found
+-- Looking for explicit_bzero
+-- Looking for explicit_bzero - not found
+-- Looking for explicit_memset
+-- Looking for explicit_memset - not found
+-- Looking for memset_s
+-- Looking for memset_s - found
+-- Could NOT find Doxygen (missing: DOXYGEN_EXECUTABLE) 
+-- Configuring done (2.2s)
+-- Generating done (0.1s)
+-- Build files have been written to: <WORKSPACE>/work/cupqc-mac-20261218-BrsnNd/liboqs/build
++zsh:12> <WORKSPACE>/work/pqc-amx-venv/bin/cmake --build build --parallel 6
+[1/195] Building C object src/common/CMakeFiles/common.dir/aes/aes_impl.c.o
+[2/195] Building C object src/CMakeFiles/oqs.dir/kem/kem.c.o
+[3/195] Building C object src/CMakeFiles/oqs.dir/sig_stfl/sig_stfl.c.o
+[4/195] Building C object src/CMakeFiles/oqs.dir/sig/sig.c.o
+[5/195] Building C object src/common/CMakeFiles/common.dir/aes/aes128_armv8.c.o
+[6/195] Building C object src/common/CMakeFiles/common.dir/sha2/sha2_impl.c.o
+[7/195] Building C object src/common/CMakeFiles/common.dir/aes/aes.c.o
+[8/195] Building C object src/common/CMakeFiles/common.dir/aes/aes_c.c.o
+[9/195] Building C object src/common/CMakeFiles/common.dir/sha2/sha2.c.o
+[10/195] Building C object src/common/CMakeFiles/common.dir/aes/aes192_armv8.c.o
+[11/195] Building C object src/common/CMakeFiles/common.dir/aes/aes256_armv8.c.o
+[12/195] Building C object src/common/CMakeFiles/common.dir/sha3/sha3.c.o
+[13/195] Building C object src/common/CMakeFiles/common.dir/sha3/xkcp_sha3x4.c.o
+[14/195] Building C object src/common/CMakeFiles/common.dir/sha3/xkcp_sha3.c.o
+[15/195] Building C object src/common/CMakeFiles/common.dir/sha3/sha3x4.c.o
+[16/195] Building C object src/common/CMakeFiles/common.dir/sha2/sha2_armv8.c.o
+[17/195] Building C object src/common/CMakeFiles/common.dir/pqclean_shims/fips202.c.o
+[18/195] Building C object src/common/CMakeFiles/common.dir/pqclean_shims/fips202x4.c.o
+[19/195] Building C object src/common/CMakeFiles/common.dir/rand/rand.c.o
+[20/195] Building C object src/common/CMakeFiles/common.dir/common.c.o
+[21/195] Building C object src/common/CMakeFiles/internal.dir/aes/aes_impl.c.o
+[22/195] Building C object src/common/CMakeFiles/internal.dir/aes/aes.c.o
+[23/195] Building C object src/common/CMakeFiles/internal.dir/aes/aes128_armv8.c.o
+[24/195] Building C object src/common/CMakeFiles/internal.dir/aes/aes192_armv8.c.o
+[25/195] Building C object src/common/CMakeFiles/internal.dir/sha2/sha2_impl.c.o
+[26/195] Building C object src/common/CMakeFiles/internal.dir/aes/aes256_armv8.c.o
+[27/195] Building C object src/common/CMakeFiles/internal.dir/aes/aes_c.c.o
+[28/195] Building C object src/common/CMakeFiles/internal.dir/sha2/sha2.c.o
+[29/195] Building C object src/common/CMakeFiles/internal.dir/sha3/xkcp_sha3x4.c.o
+[30/195] Building C object src/common/CMakeFiles/internal.dir/sha3/xkcp_sha3.c.o
+[31/195] Building C object src/common/CMakeFiles/internal.dir/sha3/sha3.c.o
+[32/195] Building C object src/common/CMakeFiles/internal.dir/sha2/sha2_armv8.c.o
+[33/195] Building C object src/common/CMakeFiles/internal.dir/sha3/sha3x4.c.o
+[34/195] Building C object src/common/CMakeFiles/internal.dir/common.c.o
+[35/195] Building C object src/common/sha3/xkcp_low/CMakeFiles/xkcp_low_keccakp_1600times4_serial.dir/KeccakP-1600times4/serial/KeccakP-1600-times4-on1.c.o
+[36/195] Building C object src/common/CMakeFiles/internal.dir/rand/rand_nist.c.o
+[37/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_ref.dir/kem_ml_kem_512.c.o
+[38/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_ref.dir/mlkem-native_ml-kem-512_ref/integration/liboqs/kem_glue.c.o
+[39/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_ref.dir/mlkem-native_ml-kem-512_ref/mlkem/src/debug.c.o
+[40/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_ref.dir/mlkem-native_ml-kem-512_ref/mlkem/src/compress.c.o
+[41/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_ref.dir/mlkem-native_ml-kem-512_ref/mlkem/src/indcpa.c.o
+[42/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_ref.dir/mlkem-native_ml-kem-512_ref/mlkem/src/poly_k.c.o
+[43/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_ref.dir/mlkem-native_ml-kem-512_ref/mlkem/src/kem.c.o
+[44/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_ref.dir/mlkem-native_ml-kem-512_ref/mlkem/src/verify.c.o
+[45/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_aarch64.dir/mlkem-native_ml-kem-512_aarch64/integration/liboqs/kem_glue.c.o
+[46/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_ref.dir/mlkem-native_ml-kem-512_ref/mlkem/src/sampling.c.o
+[47/195] Building C object src/common/CMakeFiles/common.dir/sha2/sha2_c.c.o
+[48/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_aarch64.dir/mlkem-native_ml-kem-512_aarch64/mlkem/src/debug.c.o
+[49/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_ref.dir/mlkem-native_ml-kem-512_ref/mlkem/src/poly.c.o
+[50/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_aarch64.dir/mlkem-native_ml-kem-512_aarch64/mlkem/src/compress.c.o
+[51/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_aarch64.dir/mlkem-native_ml-kem-512_aarch64/mlkem/src/indcpa.c.o
+[52/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_aarch64.dir/mlkem-native_ml-kem-512_aarch64/mlkem/src/native/aarch64/src/aarch64_zetas.c.o
+[53/195] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_512_aarch64.dir/mlkem-native_ml-kem-512_aarch64/mlkem/src/native/aarch64/src/mlkem_intt_aarch64_asm.S.o
+[54/195] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_512_aarch64.dir/mlkem-native_ml-kem-512_aarch64/mlkem/src/native/aarch64/src/mlkem_ntt_aarch64_asm.S.o
+[55/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_aarch64.dir/mlkem-native_ml-kem-512_aarch64/mlkem/src/kem.c.o
+[56/195] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_512_aarch64.dir/mlkem-native_ml-kem-512_aarch64/mlkem/src/native/aarch64/src/mlkem_poly_mulcache_compute_aarch64_asm.S.o
+[57/195] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_512_aarch64.dir/mlkem-native_ml-kem-512_aarch64/mlkem/src/native/aarch64/src/mlkem_poly_tobytes_aarch64_asm.S.o
+[58/195] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_512_aarch64.dir/mlkem-native_ml-kem-512_aarch64/mlkem/src/native/aarch64/src/mlkem_poly_reduce_aarch64_asm.S.o
+[59/195] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_512_aarch64.dir/mlkem-native_ml-kem-512_aarch64/mlkem/src/native/aarch64/src/mlkem_polyvec_basemul_acc_montgomery_cached_k2_aarch64_asm.S.o
+[60/195] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_512_aarch64.dir/mlkem-native_ml-kem-512_aarch64/mlkem/src/native/aarch64/src/mlkem_poly_tomont_aarch64_asm.S.o
+[61/195] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_512_aarch64.dir/mlkem-native_ml-kem-512_aarch64/mlkem/src/native/aarch64/src/mlkem_polyvec_basemul_acc_montgomery_cached_k3_aarch64_asm.S.o
+[62/195] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_512_aarch64.dir/mlkem-native_ml-kem-512_aarch64/mlkem/src/native/aarch64/src/mlkem_polyvec_basemul_acc_montgomery_cached_k4_aarch64_asm.S.o
+[63/195] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_512_aarch64.dir/mlkem-native_ml-kem-512_aarch64/mlkem/src/native/aarch64/src/mlkem_rej_uniform_aarch64_asm.S.o
+[64/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_aarch64.dir/mlkem-native_ml-kem-512_aarch64/mlkem/src/native/aarch64/src/rej_uniform_table.c.o
+[65/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_aarch64.dir/mlkem-native_ml-kem-512_aarch64/mlkem/src/verify.c.o
+[66/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_aarch64.dir/mlkem-native_ml-kem-512_aarch64/mlkem/src/poly_k.c.o
+[67/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_aarch64.dir/mlkem-native_ml-kem-512_aarch64/mlkem/src/poly.c.o
+[68/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_aarch64.dir/mlkem-native_ml-kem-512_aarch64/mlkem/src/sampling.c.o
+[69/195] Building C object src/common/CMakeFiles/internal.dir/sha2/sha2_c.c.o
+[70/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_ref.dir/mlkem-native_ml-kem-768_ref/integration/liboqs/kem_glue.c.o
+[71/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_ref.dir/kem_ml_kem_768.c.o
+[72/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_ref.dir/mlkem-native_ml-kem-768_ref/mlkem/src/debug.c.o
+[73/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_ref.dir/mlkem-native_ml-kem-768_ref/mlkem/src/indcpa.c.o
+[74/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_ref.dir/mlkem-native_ml-kem-768_ref/mlkem/src/compress.c.o
+[75/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_ref.dir/mlkem-native_ml-kem-768_ref/mlkem/src/kem.c.o
+[76/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_ref.dir/mlkem-native_ml-kem-768_ref/mlkem/src/poly_k.c.o
+[77/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_ref.dir/mlkem-native_ml-kem-768_ref/mlkem/src/verify.c.o
+[78/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_aarch64.dir/mlkem-native_ml-kem-768_aarch64/integration/liboqs/kem_glue.c.o
+[79/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_ref.dir/mlkem-native_ml-kem-768_ref/mlkem/src/sampling.c.o
+[80/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_aarch64.dir/mlkem-native_ml-kem-768_aarch64/mlkem/src/debug.c.o
+[81/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_aarch64.dir/mlkem-native_ml-kem-768_aarch64/mlkem/src/indcpa.c.o
+[82/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_aarch64.dir/mlkem-native_ml-kem-768_aarch64/mlkem/src/native/aarch64/src/aarch64_zetas.c.o
+[83/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_aarch64.dir/mlkem-native_ml-kem-768_aarch64/mlkem/src/compress.c.o
+[84/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_aarch64.dir/mlkem-native_ml-kem-768_aarch64/mlkem/src/kem.c.o
+[85/195] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_768_aarch64.dir/mlkem-native_ml-kem-768_aarch64/mlkem/src/native/aarch64/src/mlkem_intt_aarch64_asm.S.o
+[86/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_ref.dir/mlkem-native_ml-kem-768_ref/mlkem/src/poly.c.o
+[87/195] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_768_aarch64.dir/mlkem-native_ml-kem-768_aarch64/mlkem/src/native/aarch64/src/mlkem_ntt_aarch64_asm.S.o
+[88/195] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_768_aarch64.dir/mlkem-native_ml-kem-768_aarch64/mlkem/src/native/aarch64/src/mlkem_poly_mulcache_compute_aarch64_asm.S.o
+[89/195] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_768_aarch64.dir/mlkem-native_ml-kem-768_aarch64/mlkem/src/native/aarch64/src/mlkem_poly_reduce_aarch64_asm.S.o
+[90/195] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_768_aarch64.dir/mlkem-native_ml-kem-768_aarch64/mlkem/src/native/aarch64/src/mlkem_poly_tobytes_aarch64_asm.S.o
+[91/195] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_768_aarch64.dir/mlkem-native_ml-kem-768_aarch64/mlkem/src/native/aarch64/src/mlkem_poly_tomont_aarch64_asm.S.o
+[92/195] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_768_aarch64.dir/mlkem-native_ml-kem-768_aarch64/mlkem/src/native/aarch64/src/mlkem_polyvec_basemul_acc_montgomery_cached_k2_aarch64_asm.S.o
+[93/195] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_768_aarch64.dir/mlkem-native_ml-kem-768_aarch64/mlkem/src/native/aarch64/src/mlkem_polyvec_basemul_acc_montgomery_cached_k3_aarch64_asm.S.o
+[94/195] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_768_aarch64.dir/mlkem-native_ml-kem-768_aarch64/mlkem/src/native/aarch64/src/mlkem_polyvec_basemul_acc_montgomery_cached_k4_aarch64_asm.S.o
+[95/195] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_768_aarch64.dir/mlkem-native_ml-kem-768_aarch64/mlkem/src/native/aarch64/src/mlkem_rej_uniform_aarch64_asm.S.o
+[96/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_aarch64.dir/mlkem-native_ml-kem-768_aarch64/mlkem/src/native/aarch64/src/rej_uniform_table.c.o
+[97/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_aarch64.dir/mlkem-native_ml-kem-768_aarch64/mlkem/src/poly.c.o
+[98/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_aarch64.dir/mlkem-native_ml-kem-768_aarch64/mlkem/src/poly_k.c.o
+[99/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_aarch64.dir/mlkem-native_ml-kem-768_aarch64/mlkem/src/verify.c.o
+[100/195] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_ref.dir/sig_ml_dsa_44.c.o
+[101/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_aarch64.dir/mlkem-native_ml-kem-768_aarch64/mlkem/src/sampling.c.o
+[102/195] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_ref.dir/mldsa-native_ml-dsa-44_ref/integration/liboqs/sig_glue.c.o
+[103/195] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_ref.dir/mldsa-native_ml-dsa-44_ref/mldsa/src/ct.c.o
+[104/195] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_ref.dir/mldsa-native_ml-dsa-44_ref/mldsa/src/debug.c.o
+[105/195] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_ref.dir/mldsa-native_ml-dsa-44_ref/mldsa/src/polyvec_lazy.c.o
+[106/195] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_ref.dir/mldsa-native_ml-dsa-44_ref/mldsa/src/packing.c.o
+[107/195] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_ref.dir/mldsa-native_ml-dsa-44_ref/mldsa/src/polyvec.c.o
+[108/195] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_ref.dir/mldsa-native_ml-dsa-44_ref/mldsa/src/poly_kl.c.o
+[109/195] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/ct.c.o
+[110/195] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/integration/liboqs/sig_glue.c.o
+[111/195] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/debug.c.o
+[112/195] Building ASM object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/native/aarch64/src/mldsa_intt_aarch64_asm.S.o
+[113/195] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/native/aarch64/src/aarch64_zetas.c.o
+[114/195] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_ref.dir/mldsa-native_ml-dsa-44_ref/mldsa/src/sign.c.o
+[115/195] Building ASM object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/native/aarch64/src/mldsa_ntt_aarch64_asm.S.o
+[116/195] Building ASM object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/native/aarch64/src/mldsa_pointwise_montgomery_aarch64_asm.S.o
+[117/195] Building ASM object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/native/aarch64/src/mldsa_poly_caddq_aarch64_asm.S.o
+[118/195] Building ASM object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/native/aarch64/src/mldsa_poly_chknorm_aarch64_asm.S.o
+[119/195] Building ASM object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/native/aarch64/src/mldsa_poly_decompose_32_aarch64_asm.S.o
+[120/195] Building ASM object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/native/aarch64/src/mldsa_poly_use_hint_32_aarch64_asm.S.o
+[121/195] Building ASM object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/native/aarch64/src/mldsa_poly_decompose_88_aarch64_asm.S.o
+[122/195] Building ASM object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/native/aarch64/src/mldsa_poly_use_hint_88_aarch64_asm.S.o
+[123/195] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_ref.dir/mldsa-native_ml-dsa-44_ref/mldsa/src/poly.c.o
+[124/195] Building ASM object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/native/aarch64/src/mldsa_polyvecl_pointwise_acc_montgomery_l4_aarch64_asm.S.o
+[125/195] Building ASM object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/native/aarch64/src/mldsa_polyvecl_pointwise_acc_montgomery_l5_aarch64_asm.S.o
+[126/195] Building ASM object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/native/aarch64/src/mldsa_polyz_unpack_17_aarch64_asm.S.o
+[127/195] Building ASM object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/native/aarch64/src/mldsa_polyvecl_pointwise_acc_montgomery_l7_aarch64_asm.S.o
+[128/195] Building ASM object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/native/aarch64/src/mldsa_polyz_unpack_19_aarch64_asm.S.o
+[129/195] Building ASM object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/native/aarch64/src/mldsa_rej_uniform_aarch64_asm.S.o
+[130/195] Building ASM object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/native/aarch64/src/mldsa_rej_uniform_eta4_aarch64_asm.S.o
+[131/195] Building ASM object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/native/aarch64/src/mldsa_rej_uniform_eta2_aarch64_asm.S.o
+[132/195] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/native/aarch64/src/polyz_unpack_table.c.o
+[133/195] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/native/aarch64/src/rej_uniform_eta_table.c.o
+[134/195] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/native/aarch64/src/rej_uniform_table.c.o
+[135/195] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/packing.c.o
+[136/195] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/polyvec.c.o
+[137/195] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/polyvec_lazy.c.o
+[138/195] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/poly_kl.c.o
+[139/195] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_extmu.dir/sig_ml_dsa_44_extmu.c.o
+[140/195] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/poly.c.o
+[141/195] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/sign.c.o
+[142/195] Building C object tests/CMakeFiles/test_hash.dir/test_hash.c.o
+[143/195] Building C object tests/CMakeFiles/example_kem.dir/example_kem.c.o
+[144/195] Building C object src/common/sha3/xkcp_low/CMakeFiles/xkcp_low_keccakp_1600_plain64.dir/KeccakP-1600/plain-64bits/KeccakP-1600-opt64.c.o
+[145/195] Building C object tests/CMakeFiles/kat_kem.dir/kat_kem.c.o
+[146/195] Building C object tests/CMakeFiles/test_aes.dir/test_aes.c.o
+[147/195] Building C object tests/CMakeFiles/kat_kem.dir/test_helpers.c.o
+[148/195] Linking C static library lib/liboqs.a
+[149/195] Linking C static library lib/liboqs-internal.a
+[150/195] Building C object tests/CMakeFiles/speed_common.dir/speed_common.c.o
+[151/195] Building C object tests/CMakeFiles/test_kem.dir/test_helpers.c.o
+[152/195] Building C object tests/CMakeFiles/test_kem_mem.dir/test_kem_mem.c.o
+[153/195] Building C object tests/CMakeFiles/test_kem.dir/test_kem.c.o
+[154/195] Building C object tests/CMakeFiles/test_kem_mem.dir/test_helpers.c.o
+[155/195] Building C object tests/CMakeFiles/speed_kem.dir/speed_kem.c.o
+[156/195] Building C object tests/CMakeFiles/example_sig.dir/example_sig.c.o
+[157/195] Building C object tests/CMakeFiles/example_sig_stfl.dir/example_sig_stfl.c.o
+[158/195] Building C object tests/CMakeFiles/kat_sig.dir/test_helpers.c.o
+[159/195] Building C object tests/CMakeFiles/kat_sig_stfl.dir/test_helpers.c.o
+[160/195] Building C object tests/CMakeFiles/kat_sig_stfl.dir/kat_sig_stfl.c.o
+[161/195] Building C object tests/CMakeFiles/kat_sig.dir/kat_sig.c.o
+[162/195] Building C object tests/CMakeFiles/test_sig.dir/test_sig.c.o
+[163/195] Building C object tests/CMakeFiles/test_sig.dir/test_helpers.c.o
+[164/195] Building C object tests/CMakeFiles/test_sig_mem.dir/test_sig_mem.c.o
+[165/195] Building C object tests/CMakeFiles/test_sig_stfl_lms_regressions.dir/test_sig_stfl_lms_regressions.c.o
+[166/195] Building C object tests/CMakeFiles/speed_sig.dir/speed_sig.c.o
+[167/195] Building C object tests/CMakeFiles/test_sig_stfl.dir/test_helpers.c.o
+[168/195] Building C object tests/CMakeFiles/dump_alg_info.dir/dump_alg_info.c.o
+[169/195] Building C object tests/CMakeFiles/speed_sig_stfl.dir/speed_sig_stfl.c.o
+[170/195] Building C object tests/CMakeFiles/test_sig_stfl.dir/test_sig_stfl.c.o
+[171/195] Building C object tests/CMakeFiles/test_sha3.dir/test_sha3.c.o
+[172/195] Linking C executable tests/test_aes
+[173/195] Building C object tests/CMakeFiles/vectors_kem.dir/vectors_kem.c.o
+[174/195] Linking C executable tests/speed_common
+[175/195] Linking C executable tests/test_hash
+[176/195] Building C object tests/CMakeFiles/vectors_sig.dir/vectors_sig.c.o
+[177/195] Linking C executable tests/test_sha3
+[178/195] Linking C executable tests/example_kem
+[179/195] Linking C executable tests/kat_kem
+[180/195] Linking C executable tests/example_sig
+[181/195] Linking C executable tests/speed_kem
+[182/195] Linking C executable tests/test_kem
+[183/195] Linking C executable tests/test_kem_mem
+[184/195] Linking C executable tests/example_sig_stfl
+[185/195] Linking C executable tests/test_sig
+[186/195] Linking C executable tests/kat_sig
+[187/195] Linking C executable tests/kat_sig_stfl
+[188/195] Linking C executable tests/test_sig_mem
+[189/195] Linking C executable tests/speed_sig
+[190/195] Linking C executable tests/test_sig_stfl
+[191/195] Linking C executable tests/speed_sig_stfl
+[192/195] Linking C executable tests/test_sig_stfl_lms_regressions
+[193/195] Linking C executable tests/vectors_sig
+[194/195] Linking C executable tests/dump_alg_info
+[195/195] Linking C executable tests/vectors_kem
++zsh:13> ./build/tests/speed_kem --algs
+BIKE-L1 (disabled)
+BIKE-L3 (disabled)
+BIKE-L5 (disabled)
+Classic-McEliece-348864 (disabled)
+Classic-McEliece-348864f (disabled)
+Classic-McEliece-460896 (disabled)
+Classic-McEliece-460896f (disabled)
+Classic-McEliece-6688128 (disabled)
+Classic-McEliece-6688128f (disabled)
+Classic-McEliece-6960119 (disabled)
+Classic-McEliece-6960119f (disabled)
+Classic-McEliece-8192128 (disabled)
+Classic-McEliece-8192128f (disabled)
+HQC-1 (disabled)
+HQC-3 (disabled)
+HQC-5 (disabled)
+Kyber512 (disabled)
+Kyber768 (disabled)
+Kyber1024 (disabled)
+ML-KEM-512
+ML-KEM-768
+ML-KEM-1024 (disabled)
+NTRU-HPS-2048-509 (disabled)
+NTRU-HPS-2048-677 (disabled)
+NTRU-HPS-4096-821 (disabled)
+NTRU-HPS-4096-1229 (disabled)
+NTRU-HRSS-701 (disabled)
+NTRU-HRSS-1373 (disabled)
+sntrup761 (disabled)
+FrodoKEM-640-AES (disabled)
+FrodoKEM-640-SHAKE (disabled)
+FrodoKEM-976-AES (disabled)
+FrodoKEM-976-SHAKE (disabled)
+FrodoKEM-1344-AES (disabled)
+FrodoKEM-1344-SHAKE (disabled)
+eFrodoKEM-640-AES (disabled)
+eFrodoKEM-640-SHAKE (disabled)
+eFrodoKEM-976-AES (disabled)
+eFrodoKEM-976-SHAKE (disabled)
+eFrodoKEM-1344-AES (disabled)
+eFrodoKEM-1344-SHAKE (disabled)
++zsh:14> ./build/tests/speed_sig --algs
+ML-DSA-44
+ML-DSA-65 (disabled)
+ML-DSA-87 (disabled)
+ML-DSA-44-extmu
+ML-DSA-65-extmu (disabled)
+ML-DSA-87-extmu (disabled)
+Falcon-512 (disabled)
+Falcon-1024 (disabled)
+Falcon-padded-512 (disabled)
+Falcon-padded-1024 (disabled)
+MAYO-1 (disabled)
+MAYO-2 (disabled)
+MAYO-3 (disabled)
+MAYO-5 (disabled)
+cross-rsdp-128-balanced (disabled)
+cross-rsdp-128-fast (disabled)
+cross-rsdp-128-small (disabled)
+cross-rsdp-192-balanced (disabled)
+cross-rsdp-192-fast (disabled)
+cross-rsdp-192-small (disabled)
+cross-rsdp-256-balanced (disabled)
+cross-rsdp-256-fast (disabled)
+cross-rsdp-256-small (disabled)
+cross-rsdpg-128-balanced (disabled)
+cross-rsdpg-128-fast (disabled)
+cross-rsdpg-128-small (disabled)
+cross-rsdpg-192-balanced (disabled)
+cross-rsdpg-192-fast (disabled)
+cross-rsdpg-192-small (disabled)
+cross-rsdpg-256-balanced (disabled)
+cross-rsdpg-256-fast (disabled)
+cross-rsdpg-256-small (disabled)
+QRUOV-1q7L10-aes (disabled)
+QRUOV-1q7L10-shake (disabled)
+QRUOV-1q31L3-aes (disabled)
+QRUOV-1q31L3-shake (disabled)
+QRUOV-1q31L10-aes (disabled)
+QRUOV-1q31L10-shake (disabled)
+QRUOV-1q127L3-aes (disabled)
+QRUOV-1q127L3-shake (disabled)
+QRUOV-1q127L10-aes (disabled)
+QRUOV-1q127L10-shake (disabled)
+QRUOV-3q7L10-aes (disabled)
+QRUOV-3q7L10-shake (disabled)
+QRUOV-3q31L3-aes (disabled)
+QRUOV-3q31L3-shake (disabled)
+QRUOV-3q31L10-aes (disabled)
+QRUOV-3q31L10-shake (disabled)
+QRUOV-3q127L3-aes (disabled)
+QRUOV-3q127L3-shake (disabled)
+QRUOV-3q127L10-aes (disabled)
+QRUOV-3q127L10-shake (disabled)
+QRUOV-5q7L10-aes (disabled)
+QRUOV-5q7L10-shake (disabled)
+QRUOV-5q31L3-aes (disabled)
+QRUOV-5q31L3-shake (disabled)
+QRUOV-5q31L10-aes (disabled)
+QRUOV-5q31L10-shake (disabled)
+QRUOV-5q127L3-aes (disabled)
+QRUOV-5q127L3-shake (disabled)
+QRUOV-5q127L10-aes (disabled)
+QRUOV-5q127L10-shake (disabled)
+OV-Is (disabled)
+OV-Ip (disabled)
+OV-III (disabled)
+OV-V (disabled)
+OV-Is-pkc (disabled)
+OV-Ip-pkc (disabled)
+OV-III-pkc (disabled)
+OV-V-pkc (disabled)
+OV-Is-pkc-skc (disabled)
+OV-Ip-pkc-skc (disabled)
+OV-III-pkc-skc (disabled)
+OV-V-pkc-skc (disabled)
+SNOVA_I_K (disabled)
+SNOVA_I_K_AES (disabled)
+SNOVA_I_B (disabled)
+SNOVA_I_B_AES (disabled)
+SNOVA_I_S (disabled)
+SNOVA_I_S_AES (disabled)
+SNOVA_III_K (disabled)
+SNOVA_III_K_AES (disabled)
+SNOVA_III_B (disabled)
+SNOVA_III_B_AES (disabled)
+SNOVA_III_S (disabled)
+SNOVA_III_S_AES (disabled)
+SNOVA_V_K (disabled)
+SNOVA_V_K_AES (disabled)
+SNOVA_V_B (disabled)
+SNOVA_V_B_AES (disabled)
+SNOVA_V_S (disabled)
+SNOVA_V_S_AES (disabled)
+mqom3_cat1_gf16_fast_ct (disabled)
+mqom3_cat1_gf16_fast_ot (disabled)
+mqom3_cat1_gf16_short_ct (disabled)
+mqom3_cat1_gf16_short_ot (disabled)
+mqom3_cat1_gf2_shorter_ct (disabled)
+mqom3_cat1_gf2_shorter_ot (disabled)
+mqom3_cat3_gf16_fast_ct (disabled)
+mqom3_cat3_gf16_fast_ot (disabled)
+mqom3_cat3_gf16_short_ct (disabled)
+mqom3_cat3_gf16_short_ot (disabled)
+mqom3_cat3_gf2_shorter_ct (disabled)
+mqom3_cat3_gf2_shorter_ot (disabled)
+mqom3_cat5_gf16_fast_ct (disabled)
+mqom3_cat5_gf16_fast_ot (disabled)
+mqom3_cat5_gf16_short_ct (disabled)
+mqom3_cat5_gf16_short_ot (disabled)
+mqom3_cat5_gf2_shorter_ct (disabled)
+mqom3_cat5_gf2_shorter_ot (disabled)
+SDitH3-L1-gf2-short (disabled)
+SDitH3-L1-gf2-short-cipherpow (disabled)
+SDitH3-L1-gf2-fast (disabled)
+SDitH3-L1-gf2-fast-cipherpow (disabled)
+SDitH3-L3-gf2-short (disabled)
+SDitH3-L3-gf2-short-cipherpow (disabled)
+SDitH3-L3-gf2-fast (disabled)
+SDitH3-L3-gf2-fast-cipherpow (disabled)
+SDitH3-L5-gf2-short (disabled)
+SDitH3-L5-gf2-short-cipherpow (disabled)
+SDitH3-L5-gf2-fast (disabled)
+SDitH3-L5-gf2-fast-cipherpow (disabled)
+SQIsign-p324-3 (disabled)
+SQIsign-p500-27 (disabled)
+SQIsign-p664-17 (disabled)
+FAEST-128S (disabled)
+FAEST-128F (disabled)
+FAEST-EM-128S (disabled)
+FAEST-EM-128F (disabled)
+FAEST-192S (disabled)
+FAEST-192F (disabled)
+FAEST-EM-192S (disabled)
+FAEST-EM-192F (disabled)
+FAEST-256S (disabled)
+FAEST-256F (disabled)
+FAEST-EM-256S (disabled)
+FAEST-EM-256F (disabled)
+SLH_DSA_PURE_SHA2_128S (disabled)
+SLH_DSA_PURE_SHA2_128F (disabled)
+SLH_DSA_PURE_SHA2_192S (disabled)
+SLH_DSA_PURE_SHA2_192F (disabled)
+SLH_DSA_PURE_SHA2_256S (disabled)
+SLH_DSA_PURE_SHA2_256F (disabled)
+SLH_DSA_PURE_SHAKE_128S (disabled)
+SLH_DSA_PURE_SHAKE_128F (disabled)
+SLH_DSA_PURE_SHAKE_192S (disabled)
+SLH_DSA_PURE_SHAKE_192F (disabled)
+SLH_DSA_PURE_SHAKE_256S (disabled)
+SLH_DSA_PURE_SHAKE_256F (disabled)
+SLH_DSA_SHA2_224_PREHASH_SHA2_128S (disabled)
+SLH_DSA_SHA2_224_PREHASH_SHA2_128F (disabled)
+SLH_DSA_SHA2_224_PREHASH_SHA2_192S (disabled)
+SLH_DSA_SHA2_224_PREHASH_SHA2_192F (disabled)
+SLH_DSA_SHA2_224_PREHASH_SHA2_256S (disabled)
+SLH_DSA_SHA2_224_PREHASH_SHA2_256F (disabled)
+SLH_DSA_SHA2_224_PREHASH_SHAKE_128S (disabled)
+SLH_DSA_SHA2_224_PREHASH_SHAKE_128F (disabled)
+SLH_DSA_SHA2_224_PREHASH_SHAKE_192S (disabled)
+SLH_DSA_SHA2_224_PREHASH_SHAKE_192F (disabled)
+SLH_DSA_SHA2_224_PREHASH_SHAKE_256S (disabled)
+SLH_DSA_SHA2_224_PREHASH_SHAKE_256F (disabled)
+SLH_DSA_SHA2_256_PREHASH_SHA2_128S (disabled)
+SLH_DSA_SHA2_256_PREHASH_SHA2_128F (disabled)
+SLH_DSA_SHA2_256_PREHASH_SHA2_192S (disabled)
+SLH_DSA_SHA2_256_PREHASH_SHA2_192F (disabled)
+SLH_DSA_SHA2_256_PREHASH_SHA2_256S (disabled)
+SLH_DSA_SHA2_256_PREHASH_SHA2_256F (disabled)
+SLH_DSA_SHA2_256_PREHASH_SHAKE_128S (disabled)
+SLH_DSA_SHA2_256_PREHASH_SHAKE_128F (disabled)
+SLH_DSA_SHA2_256_PREHASH_SHAKE_192S (disabled)
+SLH_DSA_SHA2_256_PREHASH_SHAKE_192F (disabled)
+SLH_DSA_SHA2_256_PREHASH_SHAKE_256S (disabled)
+SLH_DSA_SHA2_256_PREHASH_SHAKE_256F (disabled)
+SLH_DSA_SHA2_384_PREHASH_SHA2_128S (disabled)
+SLH_DSA_SHA2_384_PREHASH_SHA2_128F (disabled)
+SLH_DSA_SHA2_384_PREHASH_SHA2_192S (disabled)
+SLH_DSA_SHA2_384_PREHASH_SHA2_192F (disabled)
+SLH_DSA_SHA2_384_PREHASH_SHA2_256S (disabled)
+SLH_DSA_SHA2_384_PREHASH_SHA2_256F (disabled)
+SLH_DSA_SHA2_384_PREHASH_SHAKE_128S (disabled)
+SLH_DSA_SHA2_384_PREHASH_SHAKE_128F (disabled)
+SLH_DSA_SHA2_384_PREHASH_SHAKE_192S (disabled)
+SLH_DSA_SHA2_384_PREHASH_SHAKE_192F (disabled)
+SLH_DSA_SHA2_384_PREHASH_SHAKE_256S (disabled)
+SLH_DSA_SHA2_384_PREHASH_SHAKE_256F (disabled)
+SLH_DSA_SHA2_512_PREHASH_SHA2_128S (disabled)
+SLH_DSA_SHA2_512_PREHASH_SHA2_128F (disabled)
+SLH_DSA_SHA2_512_PREHASH_SHA2_192S (disabled)
+SLH_DSA_SHA2_512_PREHASH_SHA2_192F (disabled)
+SLH_DSA_SHA2_512_PREHASH_SHA2_256S (disabled)
+SLH_DSA_SHA2_512_PREHASH_SHA2_256F (disabled)
+SLH_DSA_SHA2_512_PREHASH_SHAKE_128S (disabled)
+SLH_DSA_SHA2_512_PREHASH_SHAKE_128F (disabled)
+SLH_DSA_SHA2_512_PREHASH_SHAKE_192S (disabled)
+SLH_DSA_SHA2_512_PREHASH_SHAKE_192F (disabled)
+SLH_DSA_SHA2_512_PREHASH_SHAKE_256S (disabled)
+SLH_DSA_SHA2_512_PREHASH_SHAKE_256F (disabled)
+SLH_DSA_SHA2_512_224_PREHASH_SHA2_128S (disabled)
+SLH_DSA_SHA2_512_224_PREHASH_SHA2_128F (disabled)
+SLH_DSA_SHA2_512_224_PREHASH_SHA2_192S (disabled)
+SLH_DSA_SHA2_512_224_PREHASH_SHA2_192F (disabled)
+SLH_DSA_SHA2_512_224_PREHASH_SHA2_256S (disabled)
+SLH_DSA_SHA2_512_224_PREHASH_SHA2_256F (disabled)
+SLH_DSA_SHA2_512_224_PREHASH_SHAKE_128S (disabled)
+SLH_DSA_SHA2_512_224_PREHASH_SHAKE_128F (disabled)
+SLH_DSA_SHA2_512_224_PREHASH_SHAKE_192S (disabled)
+SLH_DSA_SHA2_512_224_PREHASH_SHAKE_192F (disabled)
+SLH_DSA_SHA2_512_224_PREHASH_SHAKE_256S (disabled)
+SLH_DSA_SHA2_512_224_PREHASH_SHAKE_256F (disabled)
+SLH_DSA_SHA2_512_256_PREHASH_SHA2_128S (disabled)
+SLH_DSA_SHA2_512_256_PREHASH_SHA2_128F (disabled)
+SLH_DSA_SHA2_512_256_PREHASH_SHA2_192S (disabled)
+SLH_DSA_SHA2_512_256_PREHASH_SHA2_192F (disabled)
+SLH_DSA_SHA2_512_256_PREHASH_SHA2_256S (disabled)
+SLH_DSA_SHA2_512_256_PREHASH_SHA2_256F (disabled)
+SLH_DSA_SHA2_512_256_PREHASH_SHAKE_128S (disabled)
+SLH_DSA_SHA2_512_256_PREHASH_SHAKE_128F (disabled)
+SLH_DSA_SHA2_512_256_PREHASH_SHAKE_192S (disabled)
+SLH_DSA_SHA2_512_256_PREHASH_SHAKE_192F (disabled)
+SLH_DSA_SHA2_512_256_PREHASH_SHAKE_256S (disabled)
+SLH_DSA_SHA2_512_256_PREHASH_SHAKE_256F (disabled)
+SLH_DSA_SHA3_224_PREHASH_SHA2_128S (disabled)
+SLH_DSA_SHA3_224_PREHASH_SHA2_128F (disabled)
+SLH_DSA_SHA3_224_PREHASH_SHA2_192S (disabled)
+SLH_DSA_SHA3_224_PREHASH_SHA2_192F (disabled)
+SLH_DSA_SHA3_224_PREHASH_SHA2_256S (disabled)
+SLH_DSA_SHA3_224_PREHASH_SHA2_256F (disabled)
+SLH_DSA_SHA3_224_PREHASH_SHAKE_128S (disabled)
+SLH_DSA_SHA3_224_PREHASH_SHAKE_128F (disabled)
+SLH_DSA_SHA3_224_PREHASH_SHAKE_192S (disabled)
+SLH_DSA_SHA3_224_PREHASH_SHAKE_192F (disabled)
+SLH_DSA_SHA3_224_PREHASH_SHAKE_256S (disabled)
+SLH_DSA_SHA3_224_PREHASH_SHAKE_256F (disabled)
+SLH_DSA_SHA3_256_PREHASH_SHA2_128S (disabled)
+SLH_DSA_SHA3_256_PREHASH_SHA2_128F (disabled)
+SLH_DSA_SHA3_256_PREHASH_SHA2_192S (disabled)
+SLH_DSA_SHA3_256_PREHASH_SHA2_192F (disabled)
+SLH_DSA_SHA3_256_PREHASH_SHA2_256S (disabled)
+SLH_DSA_SHA3_256_PREHASH_SHA2_256F (disabled)
+SLH_DSA_SHA3_256_PREHASH_SHAKE_128S (disabled)
+SLH_DSA_SHA3_256_PREHASH_SHAKE_128F (disabled)
+SLH_DSA_SHA3_256_PREHASH_SHAKE_192S (disabled)
+SLH_DSA_SHA3_256_PREHASH_SHAKE_192F (disabled)
+SLH_DSA_SHA3_256_PREHASH_SHAKE_256S (disabled)
+SLH_DSA_SHA3_256_PREHASH_SHAKE_256F (disabled)
+SLH_DSA_SHA3_384_PREHASH_SHA2_128S (disabled)
+SLH_DSA_SHA3_384_PREHASH_SHA2_128F (disabled)
+SLH_DSA_SHA3_384_PREHASH_SHA2_192S (disabled)
+SLH_DSA_SHA3_384_PREHASH_SHA2_192F (disabled)
+SLH_DSA_SHA3_384_PREHASH_SHA2_256S (disabled)
+SLH_DSA_SHA3_384_PREHASH_SHA2_256F (disabled)
+SLH_DSA_SHA3_384_PREHASH_SHAKE_128S (disabled)
+SLH_DSA_SHA3_384_PREHASH_SHAKE_128F (disabled)
+SLH_DSA_SHA3_384_PREHASH_SHAKE_192S (disabled)
+SLH_DSA_SHA3_384_PREHASH_SHAKE_192F (disabled)
+SLH_DSA_SHA3_384_PREHASH_SHAKE_256S (disabled)
+SLH_DSA_SHA3_384_PREHASH_SHAKE_256F (disabled)
+SLH_DSA_SHA3_512_PREHASH_SHA2_128S (disabled)
+SLH_DSA_SHA3_512_PREHASH_SHA2_128F (disabled)
+SLH_DSA_SHA3_512_PREHASH_SHA2_192S (disabled)
+SLH_DSA_SHA3_512_PREHASH_SHA2_192F (disabled)
+SLH_DSA_SHA3_512_PREHASH_SHA2_256S (disabled)
+SLH_DSA_SHA3_512_PREHASH_SHA2_256F (disabled)
+SLH_DSA_SHA3_512_PREHASH_SHAKE_128S (disabled)
+SLH_DSA_SHA3_512_PREHASH_SHAKE_128F (disabled)
+SLH_DSA_SHA3_512_PREHASH_SHAKE_192S (disabled)
+SLH_DSA_SHA3_512_PREHASH_SHAKE_192F (disabled)
+SLH_DSA_SHA3_512_PREHASH_SHAKE_256S (disabled)
+SLH_DSA_SHA3_512_PREHASH_SHAKE_256F (disabled)
+SLH_DSA_SHAKE_128_PREHASH_SHA2_128S (disabled)
+SLH_DSA_SHAKE_128_PREHASH_SHA2_128F (disabled)
+SLH_DSA_SHAKE_128_PREHASH_SHA2_192S (disabled)
+SLH_DSA_SHAKE_128_PREHASH_SHA2_192F (disabled)
+SLH_DSA_SHAKE_128_PREHASH_SHA2_256S (disabled)
+SLH_DSA_SHAKE_128_PREHASH_SHA2_256F (disabled)
+SLH_DSA_SHAKE_128_PREHASH_SHAKE_128S (disabled)
+SLH_DSA_SHAKE_128_PREHASH_SHAKE_128F (disabled)
+SLH_DSA_SHAKE_128_PREHASH_SHAKE_192S (disabled)
+SLH_DSA_SHAKE_128_PREHASH_SHAKE_192F (disabled)
+SLH_DSA_SHAKE_128_PREHASH_SHAKE_256S (disabled)
+SLH_DSA_SHAKE_128_PREHASH_SHAKE_256F (disabled)
+SLH_DSA_SHAKE_256_PREHASH_SHA2_128S (disabled)
+SLH_DSA_SHAKE_256_PREHASH_SHA2_128F (disabled)
+SLH_DSA_SHAKE_256_PREHASH_SHA2_192S (disabled)
+SLH_DSA_SHAKE_256_PREHASH_SHA2_192F (disabled)
+SLH_DSA_SHAKE_256_PREHASH_SHA2_256S (disabled)
+SLH_DSA_SHAKE_256_PREHASH_SHA2_256F (disabled)
+SLH_DSA_SHAKE_256_PREHASH_SHAKE_128S (disabled)
+SLH_DSA_SHAKE_256_PREHASH_SHAKE_128F (disabled)
+SLH_DSA_SHAKE_256_PREHASH_SHAKE_192S (disabled)
+SLH_DSA_SHAKE_256_PREHASH_SHAKE_192F (disabled)
+SLH_DSA_SHAKE_256_PREHASH_SHAKE_256S (disabled)
+SLH_DSA_SHAKE_256_PREHASH_SHAKE_256F (disabled)

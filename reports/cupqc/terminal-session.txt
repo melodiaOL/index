@@ -1,0 +1,1189 @@
+===== 00-environment.txt =====
+Darwin arm64
+ProductName:		macOS
+ProductVersion:		26.3.1
+ProductVersionExtra:	(a)
+BuildVersion:		25D771280a
+      Chip: Apple M2 Pro
+      Total Number of Cores: 10 (6 Performance and 4 Efficiency)
+      Memory: 16 GB
+cmake version 3.31.10
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+1.12.1
+Apple clang version 17.0.0 (clang-1700.6.4.2)
+Target: arm64-apple-darwin25.3.0
+Thread model: posix
+InstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin
+git version 2.50.1 (Apple Git-155)
+2026-12-18T06:39:17Z
+
+
+===== 01-build-recheck.txt =====
+Recheck fixed commit: 53cad902c0e2b9104de2497c0cf2c86d1f6a2b83
+ninja: no work to do.
+ML-KEM-512
+ML-KEM-768
+ML-DSA-44
+Stage M1 recheck exit=0
+
+
+===== 01-build.txt =====
++zsh:6> cd <WORKSPACE>/work/cupqc-mac-20261218-BrsnNd
++zsh:7> git clone --depth 1 --branch 0.17.0 https://github.com/open-quantum-safe/liboqs.git
+Cloning into 'liboqs'...
+Note: switching to '53cad902c0e2b9104de2497c0cf2c86d1f6a2b83'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+Updating files:  97% (6670/6851)
+Updating files:  98% (6714/6851)
+Updating files:  99% (6783/6851)
+Updating files: 100% (6851/6851)
+Updating files: 100% (6851/6851), done.
++zsh:8> cd liboqs
++zsh:9> git rev-parse HEAD
++zsh:9> test 53cad902c0e2b9104de2497c0cf2c86d1f6a2b83 '=' 53cad902c0e2b9104de2497c0cf2c86d1f6a2b83
++zsh:10> git rev-parse HEAD
+53cad902c0e2b9104de2497c0cf2c86d1f6a2b83
++zsh:11> <WORKSPACE>/work/pqc-amx-venv/bin/cmake -S . -B build -G Ninja '-DCMAKE_BUILD_TYPE=Release' '-DOQS_USE_OPENSSL=OFF' '-DOQS_DIST_BUILD=ON' '-DOQS_MINIMAL_BUILD=KEM_ml_kem_512;KEM_ml_kem_768;SIG_ml_dsa_44'
+-- The C compiler identification is AppleClang 17.0.0.17000604
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- The ASM compiler identification is AppleClang
+-- Found assembler: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/cc
+-- OQS Testing: Pytest parallel workers set to 'auto'
+-- CMAKE_BUILD_TYPE=Release
+-- Performing Test CC_SUPPORTS_WA_NOEXECSTACK
+-- Performing Test CC_SUPPORTS_WA_NOEXECSTACK - Success
+-- Performing Test LD_SUPPORTS_WL_Z_NOEXECSTACK
+-- Performing Test LD_SUPPORTS_WL_Z_NOEXECSTACK - Failed
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Algorithms filtered for KEM_ml_kem_512;KEM_ml_kem_768;SIG_ml_dsa_44
+-- Looking for getentropy
+-- Looking for getentropy - not found
+-- Looking for getentropy
+-- Looking for getentropy - found
+-- Looking for aligned_alloc
+-- Looking for aligned_alloc - found
+-- Looking for posix_memalign
+-- Looking for posix_memalign - found
+-- Looking for memalign
+-- Looking for memalign - not found
+-- Looking for explicit_bzero
+-- Looking for explicit_bzero - not found
+-- Looking for explicit_memset
+-- Looking for explicit_memset - not found
+-- Looking for memset_s
+-- Looking for memset_s - found
+-- Could NOT find Doxygen (missing: DOXYGEN_EXECUTABLE) 
+-- Configuring done (2.2s)
+-- Generating done (0.1s)
+-- Build files have been written to: <WORKSPACE>/work/cupqc-mac-20261218-BrsnNd/liboqs/build
++zsh:12> <WORKSPACE>/work/pqc-amx-venv/bin/cmake --build build --parallel 6
+[1/195] Building C object src/common/CMakeFiles/common.dir/aes/aes_impl.c.o
+[2/195] Building C object src/CMakeFiles/oqs.dir/kem/kem.c.o
+[3/195] Building C object src/CMakeFiles/oqs.dir/sig_stfl/sig_stfl.c.o
+[4/195] Building C object src/CMakeFiles/oqs.dir/sig/sig.c.o
+[5/195] Building C object src/common/CMakeFiles/common.dir/aes/aes128_armv8.c.o
+[6/195] Building C object src/common/CMakeFiles/common.dir/sha2/sha2_impl.c.o
+[7/195] Building C object src/common/CMakeFiles/common.dir/aes/aes.c.o
+[8/195] Building C object src/common/CMakeFiles/common.dir/aes/aes_c.c.o
+[9/195] Building C object src/common/CMakeFiles/common.dir/sha2/sha2.c.o
+[10/195] Building C object src/common/CMakeFiles/common.dir/aes/aes192_armv8.c.o
+[11/195] Building C object src/common/CMakeFiles/common.dir/aes/aes256_armv8.c.o
+[12/195] Building C object src/common/CMakeFiles/common.dir/sha3/sha3.c.o
+[13/195] Building C object src/common/CMakeFiles/common.dir/sha3/xkcp_sha3x4.c.o
+[14/195] Building C object src/common/CMakeFiles/common.dir/sha3/xkcp_sha3.c.o
+[15/195] Building C object src/common/CMakeFiles/common.dir/sha3/sha3x4.c.o
+[16/195] Building C object src/common/CMakeFiles/common.dir/sha2/sha2_armv8.c.o
+[17/195] Building C object src/common/CMakeFiles/common.dir/pqclean_shims/fips202.c.o
+[18/195] Building C object src/common/CMakeFiles/common.dir/pqclean_shims/fips202x4.c.o
+[19/195] Building C object src/common/CMakeFiles/common.dir/rand/rand.c.o
+[20/195] Building C object src/common/CMakeFiles/common.dir/common.c.o
+[21/195] Building C object src/common/CMakeFiles/internal.dir/aes/aes_impl.c.o
+[22/195] Building C object src/common/CMakeFiles/internal.dir/aes/aes.c.o
+[23/195] Building C object src/common/CMakeFiles/internal.dir/aes/aes128_armv8.c.o
+[24/195] Building C object src/common/CMakeFiles/internal.dir/aes/aes192_armv8.c.o
+[25/195] Building C object src/common/CMakeFiles/internal.dir/sha2/sha2_impl.c.o
+[26/195] Building C object src/common/CMakeFiles/internal.dir/aes/aes256_armv8.c.o
+[27/195] Building C object src/common/CMakeFiles/internal.dir/aes/aes_c.c.o
+[28/195] Building C object src/common/CMakeFiles/internal.dir/sha2/sha2.c.o
+[29/195] Building C object src/common/CMakeFiles/internal.dir/sha3/xkcp_sha3x4.c.o
+[30/195] Building C object src/common/CMakeFiles/internal.dir/sha3/xkcp_sha3.c.o
+[31/195] Building C object src/common/CMakeFiles/internal.dir/sha3/sha3.c.o
+[32/195] Building C object src/common/CMakeFiles/internal.dir/sha2/sha2_armv8.c.o
+[33/195] Building C object src/common/CMakeFiles/internal.dir/sha3/sha3x4.c.o
+[34/195] Building C object src/common/CMakeFiles/internal.dir/common.c.o
+[35/195] Building C object src/common/sha3/xkcp_low/CMakeFiles/xkcp_low_keccakp_1600times4_serial.dir/KeccakP-1600times4/serial/KeccakP-1600-times4-on1.c.o
+[36/195] Building C object src/common/CMakeFiles/internal.dir/rand/rand_nist.c.o
+[37/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_ref.dir/kem_ml_kem_512.c.o
+[38/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_ref.dir/mlkem-native_ml-kem-512_ref/integration/liboqs/kem_glue.c.o
+[39/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_ref.dir/mlkem-native_ml-kem-512_ref/mlkem/src/debug.c.o
+[40/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_ref.dir/mlkem-native_ml-kem-512_ref/mlkem/src/compress.c.o
+[41/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_ref.dir/mlkem-native_ml-kem-512_ref/mlkem/src/indcpa.c.o
+[42/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_ref.dir/mlkem-native_ml-kem-512_ref/mlkem/src/poly_k.c.o
+[43/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_ref.dir/mlkem-native_ml-kem-512_ref/mlkem/src/kem.c.o
+[44/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_ref.dir/mlkem-native_ml-kem-512_ref/mlkem/src/verify.c.o
+[45/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_aarch64.dir/mlkem-native_ml-kem-512_aarch64/integration/liboqs/kem_glue.c.o
+[46/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_ref.dir/mlkem-native_ml-kem-512_ref/mlkem/src/sampling.c.o
+[47/195] Building C object src/common/CMakeFiles/common.dir/sha2/sha2_c.c.o
+[48/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_aarch64.dir/mlkem-native_ml-kem-512_aarch64/mlkem/src/debug.c.o
+[49/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_ref.dir/mlkem-native_ml-kem-512_ref/mlkem/src/poly.c.o
+[50/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_aarch64.dir/mlkem-native_ml-kem-512_aarch64/mlkem/src/compress.c.o
+[51/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_aarch64.dir/mlkem-native_ml-kem-512_aarch64/mlkem/src/indcpa.c.o
+[52/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_aarch64.dir/mlkem-native_ml-kem-512_aarch64/mlkem/src/native/aarch64/src/aarch64_zetas.c.o
+[53/195] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_512_aarch64.dir/mlkem-native_ml-kem-512_aarch64/mlkem/src/native/aarch64/src/mlkem_intt_aarch64_asm.S.o
+[54/195] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_512_aarch64.dir/mlkem-native_ml-kem-512_aarch64/mlkem/src/native/aarch64/src/mlkem_ntt_aarch64_asm.S.o
+[55/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_aarch64.dir/mlkem-native_ml-kem-512_aarch64/mlkem/src/kem.c.o
+[56/195] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_512_aarch64.dir/mlkem-native_ml-kem-512_aarch64/mlkem/src/native/aarch64/src/mlkem_poly_mulcache_compute_aarch64_asm.S.o
+[57/195] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_512_aarch64.dir/mlkem-native_ml-kem-512_aarch64/mlkem/src/native/aarch64/src/mlkem_poly_tobytes_aarch64_asm.S.o
+[58/195] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_512_aarch64.dir/mlkem-native_ml-kem-512_aarch64/mlkem/src/native/aarch64/src/mlkem_poly_reduce_aarch64_asm.S.o
+[59/195] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_512_aarch64.dir/mlkem-native_ml-kem-512_aarch64/mlkem/src/native/aarch64/src/mlkem_polyvec_basemul_acc_montgomery_cached_k2_aarch64_asm.S.o
+[60/195] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_512_aarch64.dir/mlkem-native_ml-kem-512_aarch64/mlkem/src/native/aarch64/src/mlkem_poly_tomont_aarch64_asm.S.o
+[61/195] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_512_aarch64.dir/mlkem-native_ml-kem-512_aarch64/mlkem/src/native/aarch64/src/mlkem_polyvec_basemul_acc_montgomery_cached_k3_aarch64_asm.S.o
+[62/195] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_512_aarch64.dir/mlkem-native_ml-kem-512_aarch64/mlkem/src/native/aarch64/src/mlkem_polyvec_basemul_acc_montgomery_cached_k4_aarch64_asm.S.o
+[63/195] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_512_aarch64.dir/mlkem-native_ml-kem-512_aarch64/mlkem/src/native/aarch64/src/mlkem_rej_uniform_aarch64_asm.S.o
+[64/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_aarch64.dir/mlkem-native_ml-kem-512_aarch64/mlkem/src/native/aarch64/src/rej_uniform_table.c.o
+[65/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_aarch64.dir/mlkem-native_ml-kem-512_aarch64/mlkem/src/verify.c.o
+[66/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_aarch64.dir/mlkem-native_ml-kem-512_aarch64/mlkem/src/poly_k.c.o
+[67/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_aarch64.dir/mlkem-native_ml-kem-512_aarch64/mlkem/src/poly.c.o
+[68/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_aarch64.dir/mlkem-native_ml-kem-512_aarch64/mlkem/src/sampling.c.o
+[69/195] Building C object src/common/CMakeFiles/internal.dir/sha2/sha2_c.c.o
+[70/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_ref.dir/mlkem-native_ml-kem-768_ref/integration/liboqs/kem_glue.c.o
+[71/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_ref.dir/kem_ml_kem_768.c.o
+[72/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_ref.dir/mlkem-native_ml-kem-768_ref/mlkem/src/debug.c.o
+[73/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_ref.dir/mlkem-native_ml-kem-768_ref/mlkem/src/indcpa.c.o
+[74/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_ref.dir/mlkem-native_ml-kem-768_ref/mlkem/src/compress.c.o
+[75/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_ref.dir/mlkem-native_ml-kem-768_ref/mlkem/src/kem.c.o
+[76/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_ref.dir/mlkem-native_ml-kem-768_ref/mlkem/src/poly_k.c.o
+[77/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_ref.dir/mlkem-native_ml-kem-768_ref/mlkem/src/verify.c.o
+[78/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_aarch64.dir/mlkem-native_ml-kem-768_aarch64/integration/liboqs/kem_glue.c.o
+[79/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_ref.dir/mlkem-native_ml-kem-768_ref/mlkem/src/sampling.c.o
+[80/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_aarch64.dir/mlkem-native_ml-kem-768_aarch64/mlkem/src/debug.c.o
+[81/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_aarch64.dir/mlkem-native_ml-kem-768_aarch64/mlkem/src/indcpa.c.o
+[82/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_aarch64.dir/mlkem-native_ml-kem-768_aarch64/mlkem/src/native/aarch64/src/aarch64_zetas.c.o
+[83/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_aarch64.dir/mlkem-native_ml-kem-768_aarch64/mlkem/src/compress.c.o
+[84/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_aarch64.dir/mlkem-native_ml-kem-768_aarch64/mlkem/src/kem.c.o
+[85/195] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_768_aarch64.dir/mlkem-native_ml-kem-768_aarch64/mlkem/src/native/aarch64/src/mlkem_intt_aarch64_asm.S.o
+[86/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_ref.dir/mlkem-native_ml-kem-768_ref/mlkem/src/poly.c.o
+[87/195] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_768_aarch64.dir/mlkem-native_ml-kem-768_aarch64/mlkem/src/native/aarch64/src/mlkem_ntt_aarch64_asm.S.o
+[88/195] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_768_aarch64.dir/mlkem-native_ml-kem-768_aarch64/mlkem/src/native/aarch64/src/mlkem_poly_mulcache_compute_aarch64_asm.S.o
+[89/195] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_768_aarch64.dir/mlkem-native_ml-kem-768_aarch64/mlkem/src/native/aarch64/src/mlkem_poly_reduce_aarch64_asm.S.o
+[90/195] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_768_aarch64.dir/mlkem-native_ml-kem-768_aarch64/mlkem/src/native/aarch64/src/mlkem_poly_tobytes_aarch64_asm.S.o
+[91/195] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_768_aarch64.dir/mlkem-native_ml-kem-768_aarch64/mlkem/src/native/aarch64/src/mlkem_poly_tomont_aarch64_asm.S.o
+[92/195] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_768_aarch64.dir/mlkem-native_ml-kem-768_aarch64/mlkem/src/native/aarch64/src/mlkem_polyvec_basemul_acc_montgomery_cached_k2_aarch64_asm.S.o
+[93/195] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_768_aarch64.dir/mlkem-native_ml-kem-768_aarch64/mlkem/src/native/aarch64/src/mlkem_polyvec_basemul_acc_montgomery_cached_k3_aarch64_asm.S.o
+[94/195] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_768_aarch64.dir/mlkem-native_ml-kem-768_aarch64/mlkem/src/native/aarch64/src/mlkem_polyvec_basemul_acc_montgomery_cached_k4_aarch64_asm.S.o
+[95/195] Building ASM object src/kem/ml_kem/CMakeFiles/ml_kem_768_aarch64.dir/mlkem-native_ml-kem-768_aarch64/mlkem/src/native/aarch64/src/mlkem_rej_uniform_aarch64_asm.S.o
+[96/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_aarch64.dir/mlkem-native_ml-kem-768_aarch64/mlkem/src/native/aarch64/src/rej_uniform_table.c.o
+[97/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_aarch64.dir/mlkem-native_ml-kem-768_aarch64/mlkem/src/poly.c.o
+[98/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_aarch64.dir/mlkem-native_ml-kem-768_aarch64/mlkem/src/poly_k.c.o
+[99/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_aarch64.dir/mlkem-native_ml-kem-768_aarch64/mlkem/src/verify.c.o
+[100/195] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_ref.dir/sig_ml_dsa_44.c.o
+[101/195] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_aarch64.dir/mlkem-native_ml-kem-768_aarch64/mlkem/src/sampling.c.o
+[102/195] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_ref.dir/mldsa-native_ml-dsa-44_ref/integration/liboqs/sig_glue.c.o
+[103/195] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_ref.dir/mldsa-native_ml-dsa-44_ref/mldsa/src/ct.c.o
+[104/195] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_ref.dir/mldsa-native_ml-dsa-44_ref/mldsa/src/debug.c.o
+[105/195] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_ref.dir/mldsa-native_ml-dsa-44_ref/mldsa/src/polyvec_lazy.c.o
+[106/195] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_ref.dir/mldsa-native_ml-dsa-44_ref/mldsa/src/packing.c.o
+[107/195] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_ref.dir/mldsa-native_ml-dsa-44_ref/mldsa/src/polyvec.c.o
+[108/195] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_ref.dir/mldsa-native_ml-dsa-44_ref/mldsa/src/poly_kl.c.o
+[109/195] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/ct.c.o
+[110/195] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/integration/liboqs/sig_glue.c.o
+[111/195] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/debug.c.o
+[112/195] Building ASM object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/native/aarch64/src/mldsa_intt_aarch64_asm.S.o
+[113/195] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/native/aarch64/src/aarch64_zetas.c.o
+[114/195] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_ref.dir/mldsa-native_ml-dsa-44_ref/mldsa/src/sign.c.o
+[115/195] Building ASM object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/native/aarch64/src/mldsa_ntt_aarch64_asm.S.o
+[116/195] Building ASM object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/native/aarch64/src/mldsa_pointwise_montgomery_aarch64_asm.S.o
+[117/195] Building ASM object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/native/aarch64/src/mldsa_poly_caddq_aarch64_asm.S.o
+[118/195] Building ASM object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/native/aarch64/src/mldsa_poly_chknorm_aarch64_asm.S.o
+[119/195] Building ASM object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/native/aarch64/src/mldsa_poly_decompose_32_aarch64_asm.S.o
+[120/195] Building ASM object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/native/aarch64/src/mldsa_poly_use_hint_32_aarch64_asm.S.o
+[121/195] Building ASM object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/native/aarch64/src/mldsa_poly_decompose_88_aarch64_asm.S.o
+[122/195] Building ASM object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/native/aarch64/src/mldsa_poly_use_hint_88_aarch64_asm.S.o
+[123/195] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_ref.dir/mldsa-native_ml-dsa-44_ref/mldsa/src/poly.c.o
+[124/195] Building ASM object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/native/aarch64/src/mldsa_polyvecl_pointwise_acc_montgomery_l4_aarch64_asm.S.o
+[125/195] Building ASM object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/native/aarch64/src/mldsa_polyvecl_pointwise_acc_montgomery_l5_aarch64_asm.S.o
+[126/195] Building ASM object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/native/aarch64/src/mldsa_polyz_unpack_17_aarch64_asm.S.o
+[127/195] Building ASM object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/native/aarch64/src/mldsa_polyvecl_pointwise_acc_montgomery_l7_aarch64_asm.S.o
+[128/195] Building ASM object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/native/aarch64/src/mldsa_polyz_unpack_19_aarch64_asm.S.o
+[129/195] Building ASM object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/native/aarch64/src/mldsa_rej_uniform_aarch64_asm.S.o
+[130/195] Building ASM object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/native/aarch64/src/mldsa_rej_uniform_eta4_aarch64_asm.S.o
+[131/195] Building ASM object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/native/aarch64/src/mldsa_rej_uniform_eta2_aarch64_asm.S.o
+[132/195] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/native/aarch64/src/polyz_unpack_table.c.o
+[133/195] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/native/aarch64/src/rej_uniform_eta_table.c.o
+[134/195] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/native/aarch64/src/rej_uniform_table.c.o
+[135/195] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/packing.c.o
+[136/195] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/polyvec.c.o
+[137/195] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/polyvec_lazy.c.o
+[138/195] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/poly_kl.c.o
+[139/195] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_extmu.dir/sig_ml_dsa_44_extmu.c.o
+[140/195] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/poly.c.o
+[141/195] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_aarch64.dir/mldsa-native_ml-dsa-44_aarch64/mldsa/src/sign.c.o
+[142/195] Building C object tests/CMakeFiles/test_hash.dir/test_hash.c.o
+[143/195] Building C object tests/CMakeFiles/example_kem.dir/example_kem.c.o
+[144/195] Building C object src/common/sha3/xkcp_low/CMakeFiles/xkcp_low_keccakp_1600_plain64.dir/KeccakP-1600/plain-64bits/KeccakP-1600-opt64.c.o
+[145/195] Building C object tests/CMakeFiles/kat_kem.dir/kat_kem.c.o
+[146/195] Building C object tests/CMakeFiles/test_aes.dir/test_aes.c.o
+[147/195] Building C object tests/CMakeFiles/kat_kem.dir/test_helpers.c.o
+[148/195] Linking C static library lib/liboqs.a
+[149/195] Linking C static library lib/liboqs-internal.a
+[150/195] Building C object tests/CMakeFiles/speed_common.dir/speed_common.c.o
+[151/195] Building C object tests/CMakeFiles/test_kem.dir/test_helpers.c.o
+[152/195] Building C object tests/CMakeFiles/test_kem_mem.dir/test_kem_mem.c.o
+[153/195] Building C object tests/CMakeFiles/test_kem.dir/test_kem.c.o
+[154/195] Building C object tests/CMakeFiles/test_kem_mem.dir/test_helpers.c.o
+[155/195] Building C object tests/CMakeFiles/speed_kem.dir/speed_kem.c.o
+[156/195] Building C object tests/CMakeFiles/example_sig.dir/example_sig.c.o
+[157/195] Building C object tests/CMakeFiles/example_sig_stfl.dir/example_sig_stfl.c.o
+[158/195] Building C object tests/CMakeFiles/kat_sig.dir/test_helpers.c.o
+[159/195] Building C object tests/CMakeFiles/kat_sig_stfl.dir/test_helpers.c.o
+[160/195] Building C object tests/CMakeFiles/kat_sig_stfl.dir/kat_sig_stfl.c.o
+[161/195] Building C object tests/CMakeFiles/kat_sig.dir/kat_sig.c.o
+[162/195] Building C object tests/CMakeFiles/test_sig.dir/test_sig.c.o
+[163/195] Building C object tests/CMakeFiles/test_sig.dir/test_helpers.c.o
+[164/195] Building C object tests/CMakeFiles/test_sig_mem.dir/test_sig_mem.c.o
+[165/195] Building C object tests/CMakeFiles/test_sig_stfl_lms_regressions.dir/test_sig_stfl_lms_regressions.c.o
+[166/195] Building C object tests/CMakeFiles/speed_sig.dir/speed_sig.c.o
+[167/195] Building C object tests/CMakeFiles/test_sig_stfl.dir/test_helpers.c.o
+[168/195] Building C object tests/CMakeFiles/dump_alg_info.dir/dump_alg_info.c.o
+[169/195] Building C object tests/CMakeFiles/speed_sig_stfl.dir/speed_sig_stfl.c.o
+[170/195] Building C object tests/CMakeFiles/test_sig_stfl.dir/test_sig_stfl.c.o
+[171/195] Building C object tests/CMakeFiles/test_sha3.dir/test_sha3.c.o
+[172/195] Linking C executable tests/test_aes
+[173/195] Building C object tests/CMakeFiles/vectors_kem.dir/vectors_kem.c.o
+[174/195] Linking C executable tests/speed_common
+[175/195] Linking C executable tests/test_hash
+[176/195] Building C object tests/CMakeFiles/vectors_sig.dir/vectors_sig.c.o
+[177/195] Linking C executable tests/test_sha3
+[178/195] Linking C executable tests/example_kem
+[179/195] Linking C executable tests/kat_kem
+[180/195] Linking C executable tests/example_sig
+[181/195] Linking C executable tests/speed_kem
+[182/195] Linking C executable tests/test_kem
+[183/195] Linking C executable tests/test_kem_mem
+[184/195] Linking C executable tests/example_sig_stfl
+[185/195] Linking C executable tests/test_sig
+[186/195] Linking C executable tests/kat_sig
+[187/195] Linking C executable tests/kat_sig_stfl
+[188/195] Linking C executable tests/test_sig_mem
+[189/195] Linking C executable tests/speed_sig
+[190/195] Linking C executable tests/test_sig_stfl
+[191/195] Linking C executable tests/speed_sig_stfl
+[192/195] Linking C executable tests/test_sig_stfl_lms_regressions
+[193/195] Linking C executable tests/vectors_sig
+[194/195] Linking C executable tests/dump_alg_info
+[195/195] Linking C executable tests/vectors_kem
++zsh:13> ./build/tests/speed_kem --algs
+BIKE-L1 (disabled)
+BIKE-L3 (disabled)
+BIKE-L5 (disabled)
+Classic-McEliece-348864 (disabled)
+Classic-McEliece-348864f (disabled)
+Classic-McEliece-460896 (disabled)
+Classic-McEliece-460896f (disabled)
+Classic-McEliece-6688128 (disabled)
+Classic-McEliece-6688128f (disabled)
+Classic-McEliece-6960119 (disabled)
+Classic-McEliece-6960119f (disabled)
+Classic-McEliece-8192128 (disabled)
+Classic-McEliece-8192128f (disabled)
+HQC-1 (disabled)
+HQC-3 (disabled)
+HQC-5 (disabled)
+Kyber512 (disabled)
+Kyber768 (disabled)
+Kyber1024 (disabled)
+ML-KEM-512
+ML-KEM-768
+ML-KEM-1024 (disabled)
+NTRU-HPS-2048-509 (disabled)
+NTRU-HPS-2048-677 (disabled)
+NTRU-HPS-4096-821 (disabled)
+NTRU-HPS-4096-1229 (disabled)
+NTRU-HRSS-701 (disabled)
+NTRU-HRSS-1373 (disabled)
+sntrup761 (disabled)
+FrodoKEM-640-AES (disabled)
+FrodoKEM-640-SHAKE (disabled)
+FrodoKEM-976-AES (disabled)
+FrodoKEM-976-SHAKE (disabled)
+FrodoKEM-1344-AES (disabled)
+FrodoKEM-1344-SHAKE (disabled)
+eFrodoKEM-640-AES (disabled)
+eFrodoKEM-640-SHAKE (disabled)
+eFrodoKEM-976-AES (disabled)
+eFrodoKEM-976-SHAKE (disabled)
+eFrodoKEM-1344-AES (disabled)
+eFrodoKEM-1344-SHAKE (disabled)
++zsh:14> ./build/tests/speed_sig --algs
+ML-DSA-44
+ML-DSA-65 (disabled)
+ML-DSA-87 (disabled)
+ML-DSA-44-extmu
+ML-DSA-65-extmu (disabled)
+ML-DSA-87-extmu (disabled)
+Falcon-512 (disabled)
+Falcon-1024 (disabled)
+Falcon-padded-512 (disabled)
+Falcon-padded-1024 (disabled)
+MAYO-1 (disabled)
+MAYO-2 (disabled)
+MAYO-3 (disabled)
+MAYO-5 (disabled)
+cross-rsdp-128-balanced (disabled)
+cross-rsdp-128-fast (disabled)
+cross-rsdp-128-small (disabled)
+cross-rsdp-192-balanced (disabled)
+cross-rsdp-192-fast (disabled)
+cross-rsdp-192-small (disabled)
+cross-rsdp-256-balanced (disabled)
+cross-rsdp-256-fast (disabled)
+cross-rsdp-256-small (disabled)
+cross-rsdpg-128-balanced (disabled)
+cross-rsdpg-128-fast (disabled)
+cross-rsdpg-128-small (disabled)
+cross-rsdpg-192-balanced (disabled)
+cross-rsdpg-192-fast (disabled)
+cross-rsdpg-192-small (disabled)
+cross-rsdpg-256-balanced (disabled)
+cross-rsdpg-256-fast (disabled)
+cross-rsdpg-256-small (disabled)
+QRUOV-1q7L10-aes (disabled)
+QRUOV-1q7L10-shake (disabled)
+QRUOV-1q31L3-aes (disabled)
+QRUOV-1q31L3-shake (disabled)
+QRUOV-1q31L10-aes (disabled)
+QRUOV-1q31L10-shake (disabled)
+QRUOV-1q127L3-aes (disabled)
+QRUOV-1q127L3-shake (disabled)
+QRUOV-1q127L10-aes (disabled)
+QRUOV-1q127L10-shake (disabled)
+QRUOV-3q7L10-aes (disabled)
+QRUOV-3q7L10-shake (disabled)
+QRUOV-3q31L3-aes (disabled)
+QRUOV-3q31L3-shake (disabled)
+QRUOV-3q31L10-aes (disabled)
+QRUOV-3q31L10-shake (disabled)
+QRUOV-3q127L3-aes (disabled)
+QRUOV-3q127L3-shake (disabled)
+QRUOV-3q127L10-aes (disabled)
+QRUOV-3q127L10-shake (disabled)
+QRUOV-5q7L10-aes (disabled)
+QRUOV-5q7L10-shake (disabled)
+QRUOV-5q31L3-aes (disabled)
+QRUOV-5q31L3-shake (disabled)
+QRUOV-5q31L10-aes (disabled)
+QRUOV-5q31L10-shake (disabled)
+QRUOV-5q127L3-aes (disabled)
+QRUOV-5q127L3-shake (disabled)
+QRUOV-5q127L10-aes (disabled)
+QRUOV-5q127L10-shake (disabled)
+OV-Is (disabled)
+OV-Ip (disabled)
+OV-III (disabled)
+OV-V (disabled)
+OV-Is-pkc (disabled)
+OV-Ip-pkc (disabled)
+OV-III-pkc (disabled)
+OV-V-pkc (disabled)
+OV-Is-pkc-skc (disabled)
+OV-Ip-pkc-skc (disabled)
+OV-III-pkc-skc (disabled)
+OV-V-pkc-skc (disabled)
+SNOVA_I_K (disabled)
+SNOVA_I_K_AES (disabled)
+SNOVA_I_B (disabled)
+SNOVA_I_B_AES (disabled)
+SNOVA_I_S (disabled)
+SNOVA_I_S_AES (disabled)
+SNOVA_III_K (disabled)
+SNOVA_III_K_AES (disabled)
+SNOVA_III_B (disabled)
+SNOVA_III_B_AES (disabled)
+SNOVA_III_S (disabled)
+SNOVA_III_S_AES (disabled)
+SNOVA_V_K (disabled)
+SNOVA_V_K_AES (disabled)
+SNOVA_V_B (disabled)
+SNOVA_V_B_AES (disabled)
+SNOVA_V_S (disabled)
+SNOVA_V_S_AES (disabled)
+mqom3_cat1_gf16_fast_ct (disabled)
+mqom3_cat1_gf16_fast_ot (disabled)
+mqom3_cat1_gf16_short_ct (disabled)
+mqom3_cat1_gf16_short_ot (disabled)
+mqom3_cat1_gf2_shorter_ct (disabled)
+mqom3_cat1_gf2_shorter_ot (disabled)
+mqom3_cat3_gf16_fast_ct (disabled)
+mqom3_cat3_gf16_fast_ot (disabled)
+mqom3_cat3_gf16_short_ct (disabled)
+mqom3_cat3_gf16_short_ot (disabled)
+mqom3_cat3_gf2_shorter_ct (disabled)
+mqom3_cat3_gf2_shorter_ot (disabled)
+mqom3_cat5_gf16_fast_ct (disabled)
+mqom3_cat5_gf16_fast_ot (disabled)
+mqom3_cat5_gf16_short_ct (disabled)
+mqom3_cat5_gf16_short_ot (disabled)
+mqom3_cat5_gf2_shorter_ct (disabled)
+mqom3_cat5_gf2_shorter_ot (disabled)
+SDitH3-L1-gf2-short (disabled)
+SDitH3-L1-gf2-short-cipherpow (disabled)
+SDitH3-L1-gf2-fast (disabled)
+SDitH3-L1-gf2-fast-cipherpow (disabled)
+SDitH3-L3-gf2-short (disabled)
+SDitH3-L3-gf2-short-cipherpow (disabled)
+SDitH3-L3-gf2-fast (disabled)
+SDitH3-L3-gf2-fast-cipherpow (disabled)
+SDitH3-L5-gf2-short (disabled)
+SDitH3-L5-gf2-short-cipherpow (disabled)
+SDitH3-L5-gf2-fast (disabled)
+SDitH3-L5-gf2-fast-cipherpow (disabled)
+SQIsign-p324-3 (disabled)
+SQIsign-p500-27 (disabled)
+SQIsign-p664-17 (disabled)
+FAEST-128S (disabled)
+FAEST-128F (disabled)
+FAEST-EM-128S (disabled)
+FAEST-EM-128F (disabled)
+FAEST-192S (disabled)
+FAEST-192F (disabled)
+FAEST-EM-192S (disabled)
+FAEST-EM-192F (disabled)
+FAEST-256S (disabled)
+FAEST-256F (disabled)
+FAEST-EM-256S (disabled)
+FAEST-EM-256F (disabled)
+SLH_DSA_PURE_SHA2_128S (disabled)
+SLH_DSA_PURE_SHA2_128F (disabled)
+SLH_DSA_PURE_SHA2_192S (disabled)
+SLH_DSA_PURE_SHA2_192F (disabled)
+SLH_DSA_PURE_SHA2_256S (disabled)
+SLH_DSA_PURE_SHA2_256F (disabled)
+SLH_DSA_PURE_SHAKE_128S (disabled)
+SLH_DSA_PURE_SHAKE_128F (disabled)
+SLH_DSA_PURE_SHAKE_192S (disabled)
+SLH_DSA_PURE_SHAKE_192F (disabled)
+SLH_DSA_PURE_SHAKE_256S (disabled)
+SLH_DSA_PURE_SHAKE_256F (disabled)
+SLH_DSA_SHA2_224_PREHASH_SHA2_128S (disabled)
+SLH_DSA_SHA2_224_PREHASH_SHA2_128F (disabled)
+SLH_DSA_SHA2_224_PREHASH_SHA2_192S (disabled)
+SLH_DSA_SHA2_224_PREHASH_SHA2_192F (disabled)
+SLH_DSA_SHA2_224_PREHASH_SHA2_256S (disabled)
+SLH_DSA_SHA2_224_PREHASH_SHA2_256F (disabled)
+SLH_DSA_SHA2_224_PREHASH_SHAKE_128S (disabled)
+SLH_DSA_SHA2_224_PREHASH_SHAKE_128F (disabled)
+SLH_DSA_SHA2_224_PREHASH_SHAKE_192S (disabled)
+SLH_DSA_SHA2_224_PREHASH_SHAKE_192F (disabled)
+SLH_DSA_SHA2_224_PREHASH_SHAKE_256S (disabled)
+SLH_DSA_SHA2_224_PREHASH_SHAKE_256F (disabled)
+SLH_DSA_SHA2_256_PREHASH_SHA2_128S (disabled)
+SLH_DSA_SHA2_256_PREHASH_SHA2_128F (disabled)
+SLH_DSA_SHA2_256_PREHASH_SHA2_192S (disabled)
+SLH_DSA_SHA2_256_PREHASH_SHA2_192F (disabled)
+SLH_DSA_SHA2_256_PREHASH_SHA2_256S (disabled)
+SLH_DSA_SHA2_256_PREHASH_SHA2_256F (disabled)
+SLH_DSA_SHA2_256_PREHASH_SHAKE_128S (disabled)
+SLH_DSA_SHA2_256_PREHASH_SHAKE_128F (disabled)
+SLH_DSA_SHA2_256_PREHASH_SHAKE_192S (disabled)
+SLH_DSA_SHA2_256_PREHASH_SHAKE_192F (disabled)
+SLH_DSA_SHA2_256_PREHASH_SHAKE_256S (disabled)
+SLH_DSA_SHA2_256_PREHASH_SHAKE_256F (disabled)
+SLH_DSA_SHA2_384_PREHASH_SHA2_128S (disabled)
+SLH_DSA_SHA2_384_PREHASH_SHA2_128F (disabled)
+SLH_DSA_SHA2_384_PREHASH_SHA2_192S (disabled)
+SLH_DSA_SHA2_384_PREHASH_SHA2_192F (disabled)
+SLH_DSA_SHA2_384_PREHASH_SHA2_256S (disabled)
+SLH_DSA_SHA2_384_PREHASH_SHA2_256F (disabled)
+SLH_DSA_SHA2_384_PREHASH_SHAKE_128S (disabled)
+SLH_DSA_SHA2_384_PREHASH_SHAKE_128F (disabled)
+SLH_DSA_SHA2_384_PREHASH_SHAKE_192S (disabled)
+SLH_DSA_SHA2_384_PREHASH_SHAKE_192F (disabled)
+SLH_DSA_SHA2_384_PREHASH_SHAKE_256S (disabled)
+SLH_DSA_SHA2_384_PREHASH_SHAKE_256F (disabled)
+SLH_DSA_SHA2_512_PREHASH_SHA2_128S (disabled)
+SLH_DSA_SHA2_512_PREHASH_SHA2_128F (disabled)
+SLH_DSA_SHA2_512_PREHASH_SHA2_192S (disabled)
+SLH_DSA_SHA2_512_PREHASH_SHA2_192F (disabled)
+SLH_DSA_SHA2_512_PREHASH_SHA2_256S (disabled)
+SLH_DSA_SHA2_512_PREHASH_SHA2_256F (disabled)
+SLH_DSA_SHA2_512_PREHASH_SHAKE_128S (disabled)
+SLH_DSA_SHA2_512_PREHASH_SHAKE_128F (disabled)
+SLH_DSA_SHA2_512_PREHASH_SHAKE_192S (disabled)
+SLH_DSA_SHA2_512_PREHASH_SHAKE_192F (disabled)
+SLH_DSA_SHA2_512_PREHASH_SHAKE_256S (disabled)
+SLH_DSA_SHA2_512_PREHASH_SHAKE_256F (disabled)
+SLH_DSA_SHA2_512_224_PREHASH_SHA2_128S (disabled)
+SLH_DSA_SHA2_512_224_PREHASH_SHA2_128F (disabled)
+SLH_DSA_SHA2_512_224_PREHASH_SHA2_192S (disabled)
+SLH_DSA_SHA2_512_224_PREHASH_SHA2_192F (disabled)
+SLH_DSA_SHA2_512_224_PREHASH_SHA2_256S (disabled)
+SLH_DSA_SHA2_512_224_PREHASH_SHA2_256F (disabled)
+SLH_DSA_SHA2_512_224_PREHASH_SHAKE_128S (disabled)
+SLH_DSA_SHA2_512_224_PREHASH_SHAKE_128F (disabled)
+SLH_DSA_SHA2_512_224_PREHASH_SHAKE_192S (disabled)
+SLH_DSA_SHA2_512_224_PREHASH_SHAKE_192F (disabled)
+SLH_DSA_SHA2_512_224_PREHASH_SHAKE_256S (disabled)
+SLH_DSA_SHA2_512_224_PREHASH_SHAKE_256F (disabled)
+SLH_DSA_SHA2_512_256_PREHASH_SHA2_128S (disabled)
+SLH_DSA_SHA2_512_256_PREHASH_SHA2_128F (disabled)
+SLH_DSA_SHA2_512_256_PREHASH_SHA2_192S (disabled)
+SLH_DSA_SHA2_512_256_PREHASH_SHA2_192F (disabled)
+SLH_DSA_SHA2_512_256_PREHASH_SHA2_256S (disabled)
+SLH_DSA_SHA2_512_256_PREHASH_SHA2_256F (disabled)
+SLH_DSA_SHA2_512_256_PREHASH_SHAKE_128S (disabled)
+SLH_DSA_SHA2_512_256_PREHASH_SHAKE_128F (disabled)
+SLH_DSA_SHA2_512_256_PREHASH_SHAKE_192S (disabled)
+SLH_DSA_SHA2_512_256_PREHASH_SHAKE_192F (disabled)
+SLH_DSA_SHA2_512_256_PREHASH_SHAKE_256S (disabled)
+SLH_DSA_SHA2_512_256_PREHASH_SHAKE_256F (disabled)
+SLH_DSA_SHA3_224_PREHASH_SHA2_128S (disabled)
+SLH_DSA_SHA3_224_PREHASH_SHA2_128F (disabled)
+SLH_DSA_SHA3_224_PREHASH_SHA2_192S (disabled)
+SLH_DSA_SHA3_224_PREHASH_SHA2_192F (disabled)
+SLH_DSA_SHA3_224_PREHASH_SHA2_256S (disabled)
+SLH_DSA_SHA3_224_PREHASH_SHA2_256F (disabled)
+SLH_DSA_SHA3_224_PREHASH_SHAKE_128S (disabled)
+SLH_DSA_SHA3_224_PREHASH_SHAKE_128F (disabled)
+SLH_DSA_SHA3_224_PREHASH_SHAKE_192S (disabled)
+SLH_DSA_SHA3_224_PREHASH_SHAKE_192F (disabled)
+SLH_DSA_SHA3_224_PREHASH_SHAKE_256S (disabled)
+SLH_DSA_SHA3_224_PREHASH_SHAKE_256F (disabled)
+SLH_DSA_SHA3_256_PREHASH_SHA2_128S (disabled)
+SLH_DSA_SHA3_256_PREHASH_SHA2_128F (disabled)
+SLH_DSA_SHA3_256_PREHASH_SHA2_192S (disabled)
+SLH_DSA_SHA3_256_PREHASH_SHA2_192F (disabled)
+SLH_DSA_SHA3_256_PREHASH_SHA2_256S (disabled)
+SLH_DSA_SHA3_256_PREHASH_SHA2_256F (disabled)
+SLH_DSA_SHA3_256_PREHASH_SHAKE_128S (disabled)
+SLH_DSA_SHA3_256_PREHASH_SHAKE_128F (disabled)
+SLH_DSA_SHA3_256_PREHASH_SHAKE_192S (disabled)
+SLH_DSA_SHA3_256_PREHASH_SHAKE_192F (disabled)
+SLH_DSA_SHA3_256_PREHASH_SHAKE_256S (disabled)
+SLH_DSA_SHA3_256_PREHASH_SHAKE_256F (disabled)
+SLH_DSA_SHA3_384_PREHASH_SHA2_128S (disabled)
+SLH_DSA_SHA3_384_PREHASH_SHA2_128F (disabled)
+SLH_DSA_SHA3_384_PREHASH_SHA2_192S (disabled)
+SLH_DSA_SHA3_384_PREHASH_SHA2_192F (disabled)
+SLH_DSA_SHA3_384_PREHASH_SHA2_256S (disabled)
+SLH_DSA_SHA3_384_PREHASH_SHA2_256F (disabled)
+SLH_DSA_SHA3_384_PREHASH_SHAKE_128S (disabled)
+SLH_DSA_SHA3_384_PREHASH_SHAKE_128F (disabled)
+SLH_DSA_SHA3_384_PREHASH_SHAKE_192S (disabled)
+SLH_DSA_SHA3_384_PREHASH_SHAKE_192F (disabled)
+SLH_DSA_SHA3_384_PREHASH_SHAKE_256S (disabled)
+SLH_DSA_SHA3_384_PREHASH_SHAKE_256F (disabled)
+SLH_DSA_SHA3_512_PREHASH_SHA2_128S (disabled)
+SLH_DSA_SHA3_512_PREHASH_SHA2_128F (disabled)
+SLH_DSA_SHA3_512_PREHASH_SHA2_192S (disabled)
+SLH_DSA_SHA3_512_PREHASH_SHA2_192F (disabled)
+SLH_DSA_SHA3_512_PREHASH_SHA2_256S (disabled)
+SLH_DSA_SHA3_512_PREHASH_SHA2_256F (disabled)
+SLH_DSA_SHA3_512_PREHASH_SHAKE_128S (disabled)
+SLH_DSA_SHA3_512_PREHASH_SHAKE_128F (disabled)
+SLH_DSA_SHA3_512_PREHASH_SHAKE_192S (disabled)
+SLH_DSA_SHA3_512_PREHASH_SHAKE_192F (disabled)
+SLH_DSA_SHA3_512_PREHASH_SHAKE_256S (disabled)
+SLH_DSA_SHA3_512_PREHASH_SHAKE_256F (disabled)
+SLH_DSA_SHAKE_128_PREHASH_SHA2_128S (disabled)
+SLH_DSA_SHAKE_128_PREHASH_SHA2_128F (disabled)
+SLH_DSA_SHAKE_128_PREHASH_SHA2_192S (disabled)
+SLH_DSA_SHAKE_128_PREHASH_SHA2_192F (disabled)
+SLH_DSA_SHAKE_128_PREHASH_SHA2_256S (disabled)
+SLH_DSA_SHAKE_128_PREHASH_SHA2_256F (disabled)
+SLH_DSA_SHAKE_128_PREHASH_SHAKE_128S (disabled)
+SLH_DSA_SHAKE_128_PREHASH_SHAKE_128F (disabled)
+SLH_DSA_SHAKE_128_PREHASH_SHAKE_192S (disabled)
+SLH_DSA_SHAKE_128_PREHASH_SHAKE_192F (disabled)
+SLH_DSA_SHAKE_128_PREHASH_SHAKE_256S (disabled)
+SLH_DSA_SHAKE_128_PREHASH_SHAKE_256F (disabled)
+SLH_DSA_SHAKE_256_PREHASH_SHA2_128S (disabled)
+SLH_DSA_SHAKE_256_PREHASH_SHA2_128F (disabled)
+SLH_DSA_SHAKE_256_PREHASH_SHA2_192S (disabled)
+SLH_DSA_SHAKE_256_PREHASH_SHA2_192F (disabled)
+SLH_DSA_SHAKE_256_PREHASH_SHA2_256S (disabled)
+SLH_DSA_SHAKE_256_PREHASH_SHA2_256F (disabled)
+SLH_DSA_SHAKE_256_PREHASH_SHAKE_128S (disabled)
+SLH_DSA_SHAKE_256_PREHASH_SHAKE_128F (disabled)
+SLH_DSA_SHAKE_256_PREHASH_SHAKE_192S (disabled)
+SLH_DSA_SHAKE_256_PREHASH_SHAKE_192F (disabled)
+SLH_DSA_SHAKE_256_PREHASH_SHAKE_256S (disabled)
+SLH_DSA_SHAKE_256_PREHASH_SHAKE_256F (disabled)
+
+
+===== 02-basic-retry.txt =====
++ python -m pip install --require-hashes -r requirements-linter.txt
+Collecting rumdl==0.2.18 (from -r requirements-linter.txt (line 1))
+  Downloading rumdl-0.2.18-py3-none-macosx_11_0_arm64.whl (5.6 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.6/5.6 MB 372.7 kB/s eta 0:00:00
+Collecting clang-format==23.1.3 (from -r requirements-linter.txt (line 9))
+  Downloading clang_format-23.1.3-py2.py3-none-macosx_11_0_arm64.whl (1.6 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 253.4 kB/s eta 0:00:00
+Installing collected packages: clang-format, rumdl
+Successfully installed clang-format-23.1.3 rumdl-0.2.18
+
+[notice] A new release of pip is available: 23.2.1 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
++ python -m pip install tabulate==0.9.0
+Collecting tabulate==0.9.0
+  Obtaining dependency information for tabulate==0.9.0 from https://files.pythonhosted.org/packages/40/44/4a5f08c96eb108af5cb50b41f76142f0afa346dfa99d5296fe7202a11854/tabulate-0.9.0-py3-none-any.whl.metadata
+  Downloading tabulate-0.9.0-py3-none-any.whl.metadata (34 kB)
+Downloading tabulate-0.9.0-py3-none-any.whl (35 kB)
+Installing collected packages: tabulate
+Successfully installed tabulate-0.9.0
+
+[notice] A new release of pip is available: 23.2.1 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
++ clang-format --version
+clang-format version 23.1.3
++ python -m pytest tests/test_code_conventions.py::test_style tests/test_faest_integration.py::test_faest_integration_artifacts_current tests/test_alg_support_generators.py::test_render_alg_support_tbl_includes_new_columns -v -ra --suite basic
+============================= test session starts ==============================
+platform darwin -- Python 3.12.1, pytest-9.1.1, pluggy-1.6.0 -- <WORKSPACE>/work/cupqc-mac-20261218-BrsnNd/test-venv/bin/python
+cachedir: .pytest_cache
+rootdir: <WORKSPACE>/work/cupqc-mac-20261218-BrsnNd/liboqs
+plugins: xdist-3.8.0
+collecting ... collected 3 items
+
+tests/test_code_conventions.py::test_style PASSED                        [ 33%]
+tests/test_faest_integration.py::test_faest_integration_artifacts_current PASSED [ 66%]
+tests/test_alg_support_generators.py::test_render_alg_support_tbl_includes_new_columns PASSED [100%]
+
+============================== 3 passed in 7.08s ===============================
+M2 maintenance retry exit=0
+
+
+===== 02-cache-vectors.txt =====
+HTTP 200 ['ML-KEM-keyGen-FIPS203', 'internalProjection.json'] 558841 bytes
+HTTP 200 mlkem_512_keygen_seed_test.json 519888 bytes
+HTTP 200 ['ML-DSA-keyGen-FIPS204', 'internalProjection.json'] 882437 bytes
+HTTP 200 ['ML-KEM-encapDecap-FIPS203', 'internalProjection.json'] 1478114 bytes
+HTTP 200 ['ML-DSA-sigVer-FIPS204', 'internalProjection.json'] 4523114 bytes
+HTTP 200 ['ML-DSA-sigGen-FIPS204', 'internalProjection.json'] 9016557 bytes
+HTTP 200 mlkem_512_encaps_test.json 697109 bytes
+HTTP 200 mlkem_512_semi_expanded_decaps_test.json 36108 bytes
+HTTP 200 mlkem_512_test.json 641816 bytes
+HTTP 200 mlkem_768_keygen_seed_test.json 750288 bytes
+HTTP 200 mlkem_768_encaps_test.json 988233 bytes
+HTTP 200 mlkem_768_test.json 894532 bytes
+HTTP 200 mlkem_768_semi_expanded_decaps_test.json 51344 bytes
+HTTP 200 mldsa_44_verify_test.json 899458 bytes
+HTTP 200 mldsa_44_sign_noseed_test.json 528686 bytes
+HTTP 200 mldsa_44_sign_seed_test.json 496459 bytes
+Cached 16 pinned-source vector files with SHA-256.
+Vector cache exit=0
+
+
+===== 02-first-run-summary.txt =====
+SKIPPED [1] tests/test_acvp_vectors.py:511: Not supported
+SKIPPED [1] tests/test_acvp_vectors.py:555: Not supported
+SKIPPED [1] tests/test_acvp_vectors.py:610: Not supported
+SKIPPED [1] tests/test_alg_support_generators.py:36: could not import 'tabulate': No module named 'tabulate'
+SKIPPED [1] tests/test_binary.py:56: Only supported on builds with a shared library
+SKIPPED [1] tests/test_binary.py:75: Only supported on Windows
+SKIPPED [1] tests/test_cmdline.py:61: Test requires missing build options OQS_ALLOW_LMS_KEY_AND_SIG_GEN, OQS_ENABLE_SIG_STFL_lms_sha256_h5_w1, OQS_ENABLE_SIG_STFL_lms_sha256_h5_w8
+FAILED tests/test_code_conventions.py::test_style - AssertionError: Got unexp...
+FAILED tests/test_faest_integration.py::test_faest_integration_artifacts_current
+========== 2 failed, 65 passed, 7 skipped, 4410 deselected in 19.54s ===========
+
+
+===== 02-pytest-final.txt =====
++ python <WORKSPACE>/work/cupqc-mac-20261218-BrsnNd/run-cached-pytest-final.py
+============================= test session starts ==============================
+platform darwin -- Python 3.12.1, pytest-9.1.1, pluggy-1.6.0 -- <WORKSPACE>/work/cupqc-mac-20261218-BrsnNd/test-venv/bin/python
+cachedir: .pytest_cache
+rootdir: <WORKSPACE>/work/cupqc-mac-20261218-BrsnNd/liboqs
+plugins: xdist-3.8.0
+collecting ... collected 4484 items / 4410 deselected / 74 selected
+
+tests/test_acvp_vectors.py::test_acvp_vec_kem_keygen[ML-KEM-512] PASSED  [  1%]
+tests/test_acvp_vectors.py::test_acvp_vec_kem_keygen[ML-KEM-768] PASSED  [  2%]
+tests/test_acvp_vectors.py::test_acvp_vec_kem_encdec_aft[ML-KEM-512] PASSED [  4%]
+tests/test_acvp_vectors.py::test_acvp_vec_kem_encdec_aft[ML-KEM-768] PASSED [  5%]
+tests/test_acvp_vectors.py::test_acvp_vec_kem_encdec_val[ML-KEM-512] PASSED [  6%]
+tests/test_acvp_vectors.py::test_acvp_vec_kem_encdec_val[ML-KEM-768] PASSED [  8%]
+tests/test_acvp_vectors.py::test_acvp_vec_kem_key_check[ML-KEM-512] PASSED [  9%]
+tests/test_acvp_vectors.py::test_acvp_vec_kem_key_check[ML-KEM-768] PASSED [ 10%]
+tests/test_acvp_vectors.py::test_acvp_vec_ml_dsa_sig_keygen[ML-DSA-44] PASSED [ 12%]
+tests/test_acvp_vectors.py::test_acvp_vec_ml_dsa_sig_gen[ML-DSA-44] PASSED [ 13%]
+tests/test_acvp_vectors.py::test_acvp_vec_ml_dsa_sig_ver[ML-DSA-44] PASSED [ 14%]
+tests/test_acvp_vectors.py::test_acvp_vec_slh_dsa_sig_keygen[ML-DSA-44] SKIPPED [ 16%]
+tests/test_acvp_vectors.py::test_acvp_vec_slh_dsa_sig_gen[ML-DSA-44] SKIPPED [ 17%]
+tests/test_acvp_vectors.py::test_acvp_vec_slh_dsa_sig_ver[ML-DSA-44] SKIPPED [ 18%]
+tests/test_alg_info.py::test_alg_info_kem[ML-KEM-512] PASSED             [ 20%]
+tests/test_alg_info.py::test_alg_info_kem[ML-KEM-768] PASSED             [ 21%]
+tests/test_alg_info.py::test_alg_info_sig[ML-DSA-44] PASSED              [ 22%]
+tests/test_alg_support_generators.py::test_format_upstream_source_with_commit PASSED [ 24%]
+tests/test_alg_support_generators.py::test_render_alg_support_tbl_includes_new_columns PASSED [ 25%]
+tests/test_alg_support_generators.py::test_algorithms_md_has_vocabulary_glossary PASSED [ 27%]
+tests/test_alg_support_generators.py::test_algorithms_md_family_row PASSED [ 28%]
+tests/test_binary.py::test_namespace PASSED                              [ 29%]
+tests/test_binary.py::test_non_executable_stack SKIPPED (Only suppor...) [ 31%]
+tests/test_binary.py::test_static_lib_does_not_export_api SKIPPED (O...) [ 32%]
+tests/test_cmake_option_coverage.py::test_a_line_comment_hides_a_declaration PASSED [ 33%]
+tests/test_cmake_option_coverage.py::test_a_bracket_comment_hides_a_declaration PASSED [ 35%]
+tests/test_cmake_option_coverage.py::test_a_bracket_argument_does_not_hide_live_code PASSED [ 36%]
+tests/test_cmake_option_coverage.py::test_a_quoted_hash_does_not_hide_live_code PASSED [ 37%]
+tests/test_cmake_option_coverage.py::test_comment_stripping_preserves_line_count PASSED [ 39%]
+tests/test_cmake_option_coverage.py::test_option_parsing_finds_known_options PASSED [ 40%]
+tests/test_cmake_option_coverage.py::test_reference_parsing_finds_known_options PASSED [ 41%]
+tests/test_cmake_option_coverage.py::test_every_withheld_implementation_has_a_recorded_reason PASSED [ 43%]
+tests/test_cmake_option_coverage.py::test_every_referenced_option_can_be_enabled PASSED [ 44%]
+tests/test_cmake_option_coverage.py::test_every_configured_define_can_be_enabled PASSED [ 45%]
+tests/test_cmdline.py::test_examples[example_kem] PASSED                 [ 47%]
+tests/test_cmdline.py::test_examples[example_sig] PASSED                 [ 48%]
+tests/test_cmdline.py::test_examples[example_sig_stfl] PASSED            [ 50%]
+tests/test_cmdline.py::test_kem[ML-KEM-512] PASSED                       [ 51%]
+tests/test_cmdline.py::test_kem[ML-KEM-768] PASSED                       [ 52%]
+tests/test_cmdline.py::test_sig[ML-DSA-44] PASSED                        [ 54%]
+tests/test_cmdline.py::test_sig_stfl_lms_regressions SKIPPED (Test r...) [ 55%]
+tests/test_code_conventions.py::test_datasheet_kem[ML-KEM-512] PASSED    [ 56%]
+tests/test_code_conventions.py::test_datasheet_kem[ML-KEM-768] PASSED    [ 58%]
+tests/test_code_conventions.py::test_datasheet_sig[ML-DSA-44] PASSED     [ 59%]
+tests/test_code_conventions.py::test_style PASSED                        [ 60%]
+tests/test_code_conventions.py::test_line_endings PASSED                 [ 62%]
+tests/test_code_conventions.py::test_spdx PASSED                         [ 63%]
+tests/test_code_conventions.py::test_memory_functions PASSED             [ 64%]
+tests/test_faest_integration.py::test_faest_integration_artifacts_current PASSED [ 66%]
+tests/test_hash.py::test_aes PASSED                                      [ 67%]
+tests/test_hash.py::test_sha3 PASSED                                     [ 68%]
+tests/test_kat.py::test_kem[ML-KEM-512] PASSED                           [ 70%]
+tests/test_kat.py::test_kem[ML-KEM-768] PASSED                           [ 71%]
+tests/test_kat.py::test_sig[ML-DSA-44] PASSED                            [ 72%]
+tests/test_kat_all.py::test_kem[ML-KEM-512] PASSED                       [ 74%]
+tests/test_kat_all.py::test_kem[ML-KEM-768] PASSED                       [ 75%]
+tests/test_kat_all.py::test_sig[ML-DSA-44] PASSED                        [ 77%]
+tests/test_kats_json.py::test_kats_file_is_not_empty[kem] PASSED         [ 78%]
+tests/test_kats_json.py::test_kats_file_is_not_empty[sig] PASSED         [ 79%]
+tests/test_kats_json.py::test_every_algorithm_carries_every_digest[kem] PASSED [ 81%]
+tests/test_kats_json.py::test_every_algorithm_carries_every_digest[sig] PASSED [ 82%]
+tests/test_kats_json.py::test_every_algorithm_with_kats_has_an_entry[kem] PASSED [ 83%]
+tests/test_kats_json.py::test_every_algorithm_with_kats_has_an_entry[sig] PASSED [ 85%]
+tests/test_kats_json.py::test_every_digest_is_a_sha256_hex_string[kem] PASSED [ 86%]
+tests/test_kats_json.py::test_every_digest_is_a_sha256_hex_string[sig] PASSED [ 87%]
+tests/test_suites.py::test_build_targets_match_suites PASSED             [ 89%]
+tests/test_wycheproof_vectors.py::test_wycheproof_vec_kem_keygen[ML-KEM-512] PASSED [ 90%]
+tests/test_wycheproof_vectors.py::test_wycheproof_vec_kem_keygen[ML-KEM-768] PASSED [ 91%]
+tests/test_wycheproof_vectors.py::test_wycheproof_vec_kem_encaps[ML-KEM-512] PASSED [ 93%]
+tests/test_wycheproof_vectors.py::test_wycheproof_vec_kem_encaps[ML-KEM-768] PASSED [ 94%]
+tests/test_wycheproof_vectors.py::test_wycheproof_vec_kem_decaps[ML-KEM-512] PASSED [ 95%]
+tests/test_wycheproof_vectors.py::test_wycheproof_vec_kem_decaps[ML-KEM-768] PASSED [ 97%]
+tests/test_wycheproof_vectors.py::test_wycheproof_vec_sig_verify[ML-DSA-44] PASSED [ 98%]
+tests/test_wycheproof_vectors.py::test_wycheproof_vec_sig_sign[ML-DSA-44] PASSED [100%]
+
+- generated xml file: <WORKSPACE>/work/cupqc-mac-20261218-BrsnNd/evidence/02-test-results-final.xml -
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_acvp_vectors.py:511: Not supported
+SKIPPED [1] tests/test_acvp_vectors.py:555: Not supported
+SKIPPED [1] tests/test_acvp_vectors.py:610: Not supported
+SKIPPED [1] tests/test_binary.py:56: Only supported on builds with a shared library
+SKIPPED [1] tests/test_binary.py:75: Only supported on Windows
+SKIPPED [1] tests/test_cmdline.py:61: Test requires missing build options OQS_ALLOW_LMS_KEY_AND_SIG_GEN, OQS_ENABLE_SIG_STFL_lms_sha256_h5_w1, OQS_ENABLE_SIG_STFL_lms_sha256_h5_w8
+=============== 68 passed, 6 skipped, 4410 deselected in 18.40s ================
+M2 final suites exit=0
+
+
+===== 02-smoke.txt =====
++ ./build/tests/test_kem ML-KEM-512
+Testing KEM algorithms using liboqs version 0.17.0
+Configuration info
+==================
+Target platform:  arm64-Darwin-25.3.0
+Compiler:         clang (17.0.0 (clang-1700.6.4.2))
+Compile options:  [-march=armv8-a+crypto;-Wa,--noexecstack;-fomit-frame-pointer;-Wbad-function-cast;-Wcast-qual;-Wnarrowing;-Wconversion]
+OQS version:      0.17.0 (major: 0, minor: 17, patch: 0)
+Git commit:       53cad902c0e2b9104de2497c0cf2c86d1f6a2b83
+OpenSSL enabled:  No
+AES:              C and ARM CRYPTO extensions
+SHA-2:            C and ARM CRYPTO extensions
+SHA-3:            C
+OQS build flags:  OQS_DIST_BUILD OQS_OPT_TARGET=generic CMAKE_BUILD_TYPE=Release 
+CPU exts active:  AES SHA2 SHA3
+================================================================================
+sample computation for KEM ML-KEM-512
+Version source: FIPS203
+================================================================================
+shared secrets are equal
+shared secrets are equal
++ ./build/tests/test_kem ML-KEM-768
+Testing KEM algorithms using liboqs version 0.17.0
+Configuration info
+==================
+Target platform:  arm64-Darwin-25.3.0
+Compiler:         clang (17.0.0 (clang-1700.6.4.2))
+Compile options:  [-march=armv8-a+crypto;-Wa,--noexecstack;-fomit-frame-pointer;-Wbad-function-cast;-Wcast-qual;-Wnarrowing;-Wconversion]
+OQS version:      0.17.0 (major: 0, minor: 17, patch: 0)
+Git commit:       53cad902c0e2b9104de2497c0cf2c86d1f6a2b83
+OpenSSL enabled:  No
+AES:              C and ARM CRYPTO extensions
+SHA-2:            C and ARM CRYPTO extensions
+SHA-3:            C
+OQS build flags:  OQS_DIST_BUILD OQS_OPT_TARGET=generic CMAKE_BUILD_TYPE=Release 
+CPU exts active:  AES SHA2 SHA3
+================================================================================
+sample computation for KEM ML-KEM-768
+Version source: FIPS203
+================================================================================
+shared secrets are equal
+shared secrets are equal
++ ./build/tests/test_sig ML-DSA-44
+Testing signature algorithms using liboqs version 0.17.0
+Configuration info
+==================
+Target platform:  arm64-Darwin-25.3.0
+Compiler:         clang (17.0.0 (clang-1700.6.4.2))
+Compile options:  [-march=armv8-a+crypto;-Wa,--noexecstack;-fomit-frame-pointer;-Wbad-function-cast;-Wcast-qual;-Wnarrowing;-Wconversion]
+OQS version:      0.17.0 (major: 0, minor: 17, patch: 0)
+Git commit:       53cad902c0e2b9104de2497c0cf2c86d1f6a2b83
+OpenSSL enabled:  No
+AES:              C and ARM CRYPTO extensions
+SHA-2:            C and ARM CRYPTO extensions
+SHA-3:            C
+OQS build flags:  OQS_DIST_BUILD OQS_OPT_TARGET=generic CMAKE_BUILD_TYPE=Release 
+CPU exts active:  AES SHA2 SHA3
+Extended tests enabled
+================================================================================
+Sample computation for signature ML-DSA-44
+Testing EUF-CMA by flipping 50 random bits of the message
+Testing SUF-CMA by flipping 50 random bits of the signature
+Version source: FIPS204
+================================================================================
+verification passes as expected
+M2 smoke exit=0
+
+
+===== 03-benchmark-all.txt =====
+=== ML-KEM-512 warmup (1s per operation) ===
+Command: ./build/tests/speed_kem --duration 1 ML-KEM-512
+Configuration info
+==================
+Target platform:  arm64-Darwin-25.3.0
+Compiler:         clang (17.0.0 (clang-1700.6.4.2))
+Compile options:  [-march=armv8-a+crypto;-Wa,--noexecstack;-fomit-frame-pointer;-Wbad-function-cast;-Wcast-qual;-Wnarrowing;-Wconversion]
+OQS version:      0.17.0 (major: 0, minor: 17, patch: 0)
+Git commit:       53cad902c0e2b9104de2497c0cf2c86d1f6a2b83
+OpenSSL enabled:  No
+AES:              C and ARM CRYPTO extensions
+SHA-2:            C and ARM CRYPTO extensions
+SHA-3:            C
+OQS build flags:  OQS_DIST_BUILD OQS_OPT_TARGET=generic CMAKE_BUILD_TYPE=Release 
+CPU exts active:  AES SHA2 SHA3
+Speed test
+==========
+Started at 2026-12-18 14:49:17
+Operation                            | Iterations | Total time (s) | Time (us): mean | pop. stdev | High-prec time (ns): mean | pop. stdev
+------------------------------------ | ----------:| --------------:| ---------------:| ----------:| -------------------------:| ----------:
+ML-KEM-512                           |            |                |                 |            |                           |           
+keygen                               |      95368 |          1.000 |          10.486 |      2.812 |                     10458 |       2805
+encaps                               |      96271 |          1.000 |          10.387 |      2.084 |                     10359 |       2080
+decaps                               |      83368 |          1.000 |          11.995 |      2.175 |                     11966 |       2175
+Ended at 2026-12-18 14:49:20
+exit=0
+=== ML-KEM-512 formal run 1 (3s per operation) ===
+Command: ./build/tests/speed_kem --duration 3 ML-KEM-512
+Configuration info
+==================
+Target platform:  arm64-Darwin-25.3.0
+Compiler:         clang (17.0.0 (clang-1700.6.4.2))
+Compile options:  [-march=armv8-a+crypto;-Wa,--noexecstack;-fomit-frame-pointer;-Wbad-function-cast;-Wcast-qual;-Wnarrowing;-Wconversion]
+OQS version:      0.17.0 (major: 0, minor: 17, patch: 0)
+Git commit:       53cad902c0e2b9104de2497c0cf2c86d1f6a2b83
+OpenSSL enabled:  No
+AES:              C and ARM CRYPTO extensions
+SHA-2:            C and ARM CRYPTO extensions
+SHA-3:            C
+OQS build flags:  OQS_DIST_BUILD OQS_OPT_TARGET=generic CMAKE_BUILD_TYPE=Release 
+CPU exts active:  AES SHA2 SHA3
+Speed test
+==========
+Started at 2026-12-18 14:49:20
+Operation                            | Iterations | Total time (s) | Time (us): mean | pop. stdev | High-prec time (ns): mean | pop. stdev
+------------------------------------ | ----------:| --------------:| ---------------:| ----------:| -------------------------:| ----------:
+ML-KEM-512                           |            |                |                 |            |                           |           
+keygen                               |     290576 |          3.000 |          10.324 |      1.911 |                     10296 |       1911
+encaps                               |     287999 |          3.000 |          10.417 |      2.230 |                     10388 |       2230
+decaps                               |     248699 |          3.000 |          12.063 |      1.865 |                     12035 |       1867
+Ended at 2026-12-18 14:49:29
+exit=0
+=== ML-KEM-512 formal run 2 (3s per operation) ===
+Command: ./build/tests/speed_kem --duration 3 ML-KEM-512
+Configuration info
+==================
+Target platform:  arm64-Darwin-25.3.0
+Compiler:         clang (17.0.0 (clang-1700.6.4.2))
+Compile options:  [-march=armv8-a+crypto;-Wa,--noexecstack;-fomit-frame-pointer;-Wbad-function-cast;-Wcast-qual;-Wnarrowing;-Wconversion]
+OQS version:      0.17.0 (major: 0, minor: 17, patch: 0)
+Git commit:       53cad902c0e2b9104de2497c0cf2c86d1f6a2b83
+OpenSSL enabled:  No
+AES:              C and ARM CRYPTO extensions
+SHA-2:            C and ARM CRYPTO extensions
+SHA-3:            C
+OQS build flags:  OQS_DIST_BUILD OQS_OPT_TARGET=generic CMAKE_BUILD_TYPE=Release 
+CPU exts active:  AES SHA2 SHA3
+Speed test
+==========
+Started at 2026-12-18 14:49:29
+Operation                            | Iterations | Total time (s) | Time (us): mean | pop. stdev | High-prec time (ns): mean | pop. stdev
+------------------------------------ | ----------:| --------------:| ---------------:| ----------:| -------------------------:| ----------:
+ML-KEM-512                           |            |                |                 |            |                           |           
+keygen                               |     290571 |          3.000 |          10.325 |      1.644 |                     10296 |       1641
+encaps                               |     287961 |          3.000 |          10.418 |      1.688 |                     10389 |       1687
+decaps                               |     246278 |          3.000 |          12.181 |      2.279 |                     12152 |       2279
+Ended at 2026-12-18 14:49:38
+exit=0
+=== ML-KEM-512 formal run 3 (3s per operation) ===
+Command: ./build/tests/speed_kem --duration 3 ML-KEM-512
+Configuration info
+==================
+Target platform:  arm64-Darwin-25.3.0
+Compiler:         clang (17.0.0 (clang-1700.6.4.2))
+Compile options:  [-march=armv8-a+crypto;-Wa,--noexecstack;-fomit-frame-pointer;-Wbad-function-cast;-Wcast-qual;-Wnarrowing;-Wconversion]
+OQS version:      0.17.0 (major: 0, minor: 17, patch: 0)
+Git commit:       53cad902c0e2b9104de2497c0cf2c86d1f6a2b83
+OpenSSL enabled:  No
+AES:              C and ARM CRYPTO extensions
+SHA-2:            C and ARM CRYPTO extensions
+SHA-3:            C
+OQS build flags:  OQS_DIST_BUILD OQS_OPT_TARGET=generic CMAKE_BUILD_TYPE=Release 
+CPU exts active:  AES SHA2 SHA3
+Speed test
+==========
+Started at 2026-12-18 14:49:38
+Operation                            | Iterations | Total time (s) | Time (us): mean | pop. stdev | High-prec time (ns): mean | pop. stdev
+------------------------------------ | ----------:| --------------:| ---------------:| ----------:| -------------------------:| ----------:
+ML-KEM-512                           |            |                |                 |            |                           |           
+keygen                               |     289131 |          3.000 |          10.376 |      1.705 |                     10348 |       1703
+encaps                               |     287117 |          3.000 |          10.449 |      1.632 |                     10420 |       1630
+decaps                               |     245475 |          3.000 |          12.221 |      2.093 |                     12193 |       2095
+Ended at 2026-12-18 14:49:47
+exit=0
+=== ML-KEM-768 warmup (1s per operation) ===
+Command: ./build/tests/speed_kem --duration 1 ML-KEM-768
+Configuration info
+==================
+Target platform:  arm64-Darwin-25.3.0
+Compiler:         clang (17.0.0 (clang-1700.6.4.2))
+Compile options:  [-march=armv8-a+crypto;-Wa,--noexecstack;-fomit-frame-pointer;-Wbad-function-cast;-Wcast-qual;-Wnarrowing;-Wconversion]
+OQS version:      0.17.0 (major: 0, minor: 17, patch: 0)
+Git commit:       53cad902c0e2b9104de2497c0cf2c86d1f6a2b83
+OpenSSL enabled:  No
+AES:              C and ARM CRYPTO extensions
+SHA-2:            C and ARM CRYPTO extensions
+SHA-3:            C
+OQS build flags:  OQS_DIST_BUILD OQS_OPT_TARGET=generic CMAKE_BUILD_TYPE=Release 
+CPU exts active:  AES SHA2 SHA3
+Speed test
+==========
+Started at 2026-12-18 14:49:47
+Operation                            | Iterations | Total time (s) | Time (us): mean | pop. stdev | High-prec time (ns): mean | pop. stdev
+------------------------------------ | ----------:| --------------:| ---------------:| ----------:| -------------------------:| ----------:
+ML-KEM-768                           |            |                |                 |            |                           |           
+keygen                               |      51959 |          1.000 |          19.246 |     45.384 |                     19218 |      45384
+encaps                               |      60585 |          1.000 |          16.506 |      3.728 |                     16476 |       3728
+decaps                               |      53152 |          1.000 |          18.814 |      2.101 |                     18786 |       2103
+Ended at 2026-12-18 14:49:50
+exit=0
+=== ML-KEM-768 formal run 1 (3s per operation) ===
+Command: ./build/tests/speed_kem --duration 3 ML-KEM-768
+Configuration info
+==================
+Target platform:  arm64-Darwin-25.3.0
+Compiler:         clang (17.0.0 (clang-1700.6.4.2))
+Compile options:  [-march=armv8-a+crypto;-Wa,--noexecstack;-fomit-frame-pointer;-Wbad-function-cast;-Wcast-qual;-Wnarrowing;-Wconversion]
+OQS version:      0.17.0 (major: 0, minor: 17, patch: 0)
+Git commit:       53cad902c0e2b9104de2497c0cf2c86d1f6a2b83
+OpenSSL enabled:  No
+AES:              C and ARM CRYPTO extensions
+SHA-2:            C and ARM CRYPTO extensions
+SHA-3:            C
+OQS build flags:  OQS_DIST_BUILD OQS_OPT_TARGET=generic CMAKE_BUILD_TYPE=Release 
+CPU exts active:  AES SHA2 SHA3
+Speed test
+==========
+Started at 2026-12-18 14:49:50
+Operation                            | Iterations | Total time (s) | Time (us): mean | pop. stdev | High-prec time (ns): mean | pop. stdev
+------------------------------------ | ----------:| --------------:| ---------------:| ----------:| -------------------------:| ----------:
+ML-KEM-768                           |            |                |                 |            |                           |           
+keygen                               |     160069 |          3.000 |          18.742 |      7.335 |                     18713 |       7331
+encaps                               |     180004 |          3.000 |          16.666 |      3.355 |                     16638 |       3354
+decaps                               |     157520 |          3.000 |          19.045 |      3.784 |                     19016 |       3784
+Ended at 2026-12-18 14:49:59
+exit=0
+=== ML-KEM-768 formal run 2 (3s per operation) ===
+Command: ./build/tests/speed_kem --duration 3 ML-KEM-768
+Configuration info
+==================
+Target platform:  arm64-Darwin-25.3.0
+Compiler:         clang (17.0.0 (clang-1700.6.4.2))
+Compile options:  [-march=armv8-a+crypto;-Wa,--noexecstack;-fomit-frame-pointer;-Wbad-function-cast;-Wcast-qual;-Wnarrowing;-Wconversion]
+OQS version:      0.17.0 (major: 0, minor: 17, patch: 0)
+Git commit:       53cad902c0e2b9104de2497c0cf2c86d1f6a2b83
+OpenSSL enabled:  No
+AES:              C and ARM CRYPTO extensions
+SHA-2:            C and ARM CRYPTO extensions
+SHA-3:            C
+OQS build flags:  OQS_DIST_BUILD OQS_OPT_TARGET=generic CMAKE_BUILD_TYPE=Release 
+CPU exts active:  AES SHA2 SHA3
+Speed test
+==========
+Started at 2026-12-18 14:49:59
+Operation                            | Iterations | Total time (s) | Time (us): mean | pop. stdev | High-prec time (ns): mean | pop. stdev
+------------------------------------ | ----------:| --------------:| ---------------:| ----------:| -------------------------:| ----------:
+ML-KEM-768                           |            |                |                 |            |                           |           
+keygen                               |     163853 |          3.000 |          18.309 |      3.218 |                     18282 |       3219
+encaps                               |     178767 |          3.000 |          16.782 |      8.501 |                     16753 |       8500
+decaps                               |     158449 |          3.000 |          18.934 |      2.669 |                     18904 |       2667
+Ended at 2026-12-18 14:50:08
+exit=0
+=== ML-KEM-768 formal run 3 (3s per operation) ===
+Command: ./build/tests/speed_kem --duration 3 ML-KEM-768
+Configuration info
+==================
+Target platform:  arm64-Darwin-25.3.0
+Compiler:         clang (17.0.0 (clang-1700.6.4.2))
+Compile options:  [-march=armv8-a+crypto;-Wa,--noexecstack;-fomit-frame-pointer;-Wbad-function-cast;-Wcast-qual;-Wnarrowing;-Wconversion]
+OQS version:      0.17.0 (major: 0, minor: 17, patch: 0)
+Git commit:       53cad902c0e2b9104de2497c0cf2c86d1f6a2b83
+OpenSSL enabled:  No
+AES:              C and ARM CRYPTO extensions
+SHA-2:            C and ARM CRYPTO extensions
+SHA-3:            C
+OQS build flags:  OQS_DIST_BUILD OQS_OPT_TARGET=generic CMAKE_BUILD_TYPE=Release 
+CPU exts active:  AES SHA2 SHA3
+Speed test
+==========
+Started at 2026-12-18 14:50:08
+Operation                            | Iterations | Total time (s) | Time (us): mean | pop. stdev | High-prec time (ns): mean | pop. stdev
+------------------------------------ | ----------:| --------------:| ---------------:| ----------:| -------------------------:| ----------:
+ML-KEM-768                           |            |                |                 |            |                           |           
+keygen                               |     164552 |          3.000 |          18.231 |      2.478 |                     18203 |       2480
+encaps                               |     180997 |          3.000 |          16.575 |      3.101 |                     16546 |       3099
+decaps                               |     158161 |          3.000 |          18.968 |      2.895 |                     18939 |       2893
+Ended at 2026-12-18 14:50:17
+exit=0
+=== ML-DSA-44 warmup (1s per operation) ===
+Command: ./build/tests/speed_sig --duration 1 ML-DSA-44
+Configuration info
+==================
+Target platform:  arm64-Darwin-25.3.0
+Compiler:         clang (17.0.0 (clang-1700.6.4.2))
+Compile options:  [-march=armv8-a+crypto;-Wa,--noexecstack;-fomit-frame-pointer;-Wbad-function-cast;-Wcast-qual;-Wnarrowing;-Wconversion]
+OQS version:      0.17.0 (major: 0, minor: 17, patch: 0)
+Git commit:       53cad902c0e2b9104de2497c0cf2c86d1f6a2b83
+OpenSSL enabled:  No
+AES:              C and ARM CRYPTO extensions
+SHA-2:            C and ARM CRYPTO extensions
+SHA-3:            C
+OQS build flags:  OQS_DIST_BUILD OQS_OPT_TARGET=generic CMAKE_BUILD_TYPE=Release 
+CPU exts active:  AES SHA2 SHA3
+Speed test
+==========
+Started at 2026-12-18 14:50:17
+Operation                            | Iterations | Total time (s) | Time (us): mean | pop. stdev | High-prec time (ns): mean | pop. stdev
+------------------------------------ | ----------:| --------------:| ---------------:| ----------:| -------------------------:| ----------:
+ML-DSA-44                            |            |                |                 |            |                           |           
+keypair                              |      26945 |          1.000 |          37.113 |     48.796 |                     37083 |      48797
+sign                                 |       7808 |          1.000 |         128.097 |     79.198 |                    128068 |      79200
+verify                               |      26789 |          1.000 |          37.329 |      4.653 |                     37301 |       4653
+Ended at 2026-12-18 14:50:20
+exit=0
+=== ML-DSA-44 formal run 1 (3s per operation) ===
+Command: ./build/tests/speed_sig --duration 3 ML-DSA-44
+Configuration info
+==================
+Target platform:  arm64-Darwin-25.3.0
+Compiler:         clang (17.0.0 (clang-1700.6.4.2))
+Compile options:  [-march=armv8-a+crypto;-Wa,--noexecstack;-fomit-frame-pointer;-Wbad-function-cast;-Wcast-qual;-Wnarrowing;-Wconversion]
+OQS version:      0.17.0 (major: 0, minor: 17, patch: 0)
+Git commit:       53cad902c0e2b9104de2497c0cf2c86d1f6a2b83
+OpenSSL enabled:  No
+AES:              C and ARM CRYPTO extensions
+SHA-2:            C and ARM CRYPTO extensions
+SHA-3:            C
+OQS build flags:  OQS_DIST_BUILD OQS_OPT_TARGET=generic CMAKE_BUILD_TYPE=Release 
+CPU exts active:  AES SHA2 SHA3
+Speed test
+==========
+Started at 2026-12-18 14:50:20
+Operation                            | Iterations | Total time (s) | Time (us): mean | pop. stdev | High-prec time (ns): mean | pop. stdev
+------------------------------------ | ----------:| --------------:| ---------------:| ----------:| -------------------------:| ----------:
+ML-DSA-44                            |            |                |                 |            |                           |           
+keypair                              |      81969 |          3.000 |          36.599 |      3.995 |                     36572 |       3994
+sign                                 |      22865 |          3.000 |         131.205 |    102.118 |                    131178 |     102119
+verify                               |      80368 |          3.000 |          37.328 |      3.212 |                     37299 |       3214
+Ended at 2026-12-18 14:50:29
+exit=0
+=== ML-DSA-44 formal run 2 (3s per operation) ===
+Command: ./build/tests/speed_sig --duration 3 ML-DSA-44
+Configuration info
+==================
+Target platform:  arm64-Darwin-25.3.0
+Compiler:         clang (17.0.0 (clang-1700.6.4.2))
+Compile options:  [-march=armv8-a+crypto;-Wa,--noexecstack;-fomit-frame-pointer;-Wbad-function-cast;-Wcast-qual;-Wnarrowing;-Wconversion]
+OQS version:      0.17.0 (major: 0, minor: 17, patch: 0)
+Git commit:       53cad902c0e2b9104de2497c0cf2c86d1f6a2b83
+OpenSSL enabled:  No
+AES:              C and ARM CRYPTO extensions
+SHA-2:            C and ARM CRYPTO extensions
+SHA-3:            C
+OQS build flags:  OQS_DIST_BUILD OQS_OPT_TARGET=generic CMAKE_BUILD_TYPE=Release 
+CPU exts active:  AES SHA2 SHA3
+Speed test
+==========
+Started at 2026-12-18 14:50:29
+Operation                            | Iterations | Total time (s) | Time (us): mean | pop. stdev | High-prec time (ns): mean | pop. stdev
+------------------------------------ | ----------:| --------------:| ---------------:| ----------:| -------------------------:| ----------:
+ML-DSA-44                            |            |                |                 |            |                           |           
+keypair                              |      81730 |          3.000 |          36.706 |      4.260 |                     36677 |       4258
+sign                                 |      22994 |          3.000 |         130.473 |     81.183 |                    130447 |      81180
+verify                               |      79368 |          3.000 |          37.799 |      4.747 |                     37770 |       4748
+Ended at 2026-12-18 14:50:38
+exit=0
+=== ML-DSA-44 formal run 3 (3s per operation) ===
+Command: ./build/tests/speed_sig --duration 3 ML-DSA-44
+Configuration info
+==================
+Target platform:  arm64-Darwin-25.3.0
+Compiler:         clang (17.0.0 (clang-1700.6.4.2))
+Compile options:  [-march=armv8-a+crypto;-Wa,--noexecstack;-fomit-frame-pointer;-Wbad-function-cast;-Wcast-qual;-Wnarrowing;-Wconversion]
+OQS version:      0.17.0 (major: 0, minor: 17, patch: 0)
+Git commit:       53cad902c0e2b9104de2497c0cf2c86d1f6a2b83
+OpenSSL enabled:  No
+AES:              C and ARM CRYPTO extensions
+SHA-2:            C and ARM CRYPTO extensions
+SHA-3:            C
+OQS build flags:  OQS_DIST_BUILD OQS_OPT_TARGET=generic CMAKE_BUILD_TYPE=Release 
+CPU exts active:  AES SHA2 SHA3
+Speed test
+==========
+Started at 2026-12-18 14:50:38
+Operation                            | Iterations | Total time (s) | Time (us): mean | pop. stdev | High-prec time (ns): mean | pop. stdev
+------------------------------------ | ----------:| --------------:| ---------------:| ----------:| -------------------------:| ----------:
+ML-DSA-44                            |            |                |                 |            |                           |           
+keypair                              |      81655 |          3.000 |          36.740 |      4.349 |                     36710 |       4348
+sign                                 |      23088 |          3.000 |         129.957 |     80.806 |                    129929 |      80802
+verify                               |      79254 |          3.000 |          37.853 |      4.588 |                     37825 |       4589
+Ended at 2026-12-18 14:50:47
+exit=0
+M3 benchmark exit=0
+M3 exit=0

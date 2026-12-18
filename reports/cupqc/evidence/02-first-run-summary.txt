@@ -1,0 +1,10 @@
+SKIPPED [1] tests/test_acvp_vectors.py:511: Not supported
+SKIPPED [1] tests/test_acvp_vectors.py:555: Not supported
+SKIPPED [1] tests/test_acvp_vectors.py:610: Not supported
+SKIPPED [1] tests/test_alg_support_generators.py:36: could not import 'tabulate': No module named 'tabulate'
+SKIPPED [1] tests/test_binary.py:56: Only supported on builds with a shared library
+SKIPPED [1] tests/test_binary.py:75: Only supported on Windows
+SKIPPED [1] tests/test_cmdline.py:61: Test requires missing build options OQS_ALLOW_LMS_KEY_AND_SIG_GEN, OQS_ENABLE_SIG_STFL_lms_sha256_h5_w1, OQS_ENABLE_SIG_STFL_lms_sha256_h5_w8
+FAILED tests/test_code_conventions.py::test_style - AssertionError: Got unexp...
+FAILED tests/test_faest_integration.py::test_faest_integration_artifacts_current
+========== 2 failed, 65 passed, 7 skipped, 4410 deselected in 19.54s ===========

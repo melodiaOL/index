@@ -1,0 +1,130 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/refs/tags/v1.1.0.42/gen-val/json-files/ML-KEM-keyGen-FIPS203/internalProjection.json",
+    "file": "d8d1d9271224444c03f48fea11096928550d6569bec160cb8cd6bfe52eba04a6.json",
+    "sha256": "d7a62a2c3476957f56dd8d24f9004ea6776ccfe995ffe71a65bb9506dc9c7b1b",
+    "bytes": 558841,
+    "exit": 0,
+    "groups": 3
+  },
+  {
+    "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/refs/tags/v1.1.0.42/gen-val/json-files/ML-KEM-encapDecap-FIPS203/internalProjection.json",
+    "file": "1c1e8e5e55b2946212fc4e61bb78178eb8c756168345208df8b0f80c6e50319d.json",
+    "sha256": "f1e22b7d399dde7bf61b838770c658a380e4b1cfc4bd395dbed9ec6c1d977d9d",
+    "bytes": 1478114,
+    "exit": 0,
+    "groups": 12
+  },
+  {
+    "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/refs/tags/v1.1.0.42/gen-val/json-files/ML-DSA-keyGen-FIPS204/internalProjection.json",
+    "file": "e23d2bf203fe0f91053cda0fc8ff540a154391e60aef65096ae24a028e0e229e.json",
+    "sha256": "6027a0ad263de2fa4a96a6bc086b17daa494dcadeb4a51e31b1258225c1d382f",
+    "bytes": 882437,
+    "exit": 0,
+    "groups": 3
+  },
+  {
+    "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/refs/tags/v1.1.0.42/gen-val/json-files/ML-DSA-sigGen-FIPS204/internalProjection.json",
+    "file": "d666242967f137bc6347532ba0cf08857ead7fdbb765cdd5a0d1088266262c7a.json",
+    "sha256": "9217e65242588b63fb8169cd64d1d92f6611cf41380802d7e043fffc07b0562a",
+    "bytes": 9016557,
+    "exit": 0,
+    "groups": 24
+  },
+  {
+    "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/refs/tags/v1.1.0.42/gen-val/json-files/ML-DSA-sigVer-FIPS204/internalProjection.json",
+    "file": "abada2fa964c130e8ae83e72ea65b72e9119bd2e94d7f076ad1e3ca11a97af91.json",
+    "sha256": "85827fd9f058d617b956301d342f2792d66ff188987ccce87f014f0bdb282457",
+    "bytes": 4523114,
+    "exit": 0,
+    "groups": 12
+  },
+  {
+    "url": "https://raw.githubusercontent.com/C2SP/wycheproof/45d916899992c5e42dba75106104ca8ce7ff8370/testvectors_v1/mlkem_512_keygen_seed_test.json",
+    "file": "1150cff37509adc27b1b83409b0a8912ebbbaf0c835d5203af5423f38ab83ad2.json",
+    "sha256": "877ae6f5550d0e802086e5812bdbd23c16afa31cd3bff9669cd9661d3fbf2d85",
+    "bytes": 519888,
+    "exit": 0,
+    "groups": 1
+  },
+  {
+    "url": "https://raw.githubusercontent.com/C2SP/wycheproof/45d916899992c5e42dba75106104ca8ce7ff8370/testvectors_v1/mlkem_512_encaps_test.json",
+    "file": "cd6cffdbd97504ae9ab0f12d0a05f1997e314738876795cee7937bfc5399c6e8.json",
+    "sha256": "52f4f9c84bd7fb597950cbb9a420a73bb6b96d527514de8378f053090ab06831",
+    "bytes": 697109,
+    "exit": 0,
+    "groups": 2
+  },
+  {
+    "url": "https://raw.githubusercontent.com/C2SP/wycheproof/45d916899992c5e42dba75106104ca8ce7ff8370/testvectors_v1/mlkem_512_test.json",
+    "file": "22bbcfe04932b419647534a1a30865d08561c159f20ac1a3f03f560185b2a01e.json",
+    "sha256": "2f72b5f6db7410d8b7be7030e26f0980fca542c674e4902558f74af8236353b9",
+    "bytes": 641816,
+    "exit": 0,
+    "groups": 2
+  },
+  {
+    "url": "https://raw.githubusercontent.com/C2SP/wycheproof/45d916899992c5e42dba75106104ca8ce7ff8370/testvectors_v1/mlkem_512_semi_expanded_decaps_test.json",
+    "file": "4a0670e707e238ad0f3ce154a34f26d90010ed4326b471d5f1a44bb1c2846a66.json",
+    "sha256": "6156ec62c0edbf67d3e505e04379916549a91ab257a6987342aab45e9312f197",
+    "bytes": 36108,
+    "exit": 0,
+    "groups": 1
+  },
+  {
+    "url": "https://raw.githubusercontent.com/C2SP/wycheproof/45d916899992c5e42dba75106104ca8ce7ff8370/testvectors_v1/mlkem_768_keygen_seed_test.json",
+    "file": "dad1071044c0078346443cd30acbac9a8489969b62a75cf7f9cd2470d1ccd70c.json",
+    "sha256": "fde5abe284396f4cb3c4610b90d680f0b57782e94c3365c97aee59e24881ebe4",
+    "bytes": 750288,
+    "exit": 0,
+    "groups": 1
+  },
+  {
+    "url": "https://raw.githubusercontent.com/C2SP/wycheproof/45d916899992c5e42dba75106104ca8ce7ff8370/testvectors_v1/mlkem_768_encaps_test.json",
+    "file": "b397fc1643e22b6a3de9daa98fc80588fe335861d33e4d9a281a6e31db4a33e1.json",
+    "sha256": "861c1b8710081c07013802733dce84859cc1d84a8ec7cadcedae176f2e1a04eb",
+    "bytes": 988233,
+    "exit": 0,
+    "groups": 2
+  },
+  {
+    "url": "https://raw.githubusercontent.com/C2SP/wycheproof/45d916899992c5e42dba75106104ca8ce7ff8370/testvectors_v1/mlkem_768_test.json",
+    "file": "61c2f3c78aa948d76de5c7ab30377a70394cd8cbfff6c2103c2ffe19c19f22c5.json",
+    "sha256": "c2bc0264a150c3a4399da72701d154672e9f708420cff8f01340ef0b1f17f4f7",
+    "bytes": 894532,
+    "exit": 0,
+    "groups": 2
+  },
+  {
+    "url": "https://raw.githubusercontent.com/C2SP/wycheproof/45d916899992c5e42dba75106104ca8ce7ff8370/testvectors_v1/mlkem_768_semi_expanded_decaps_test.json",
+    "file": "5751c810e5d1ff0e3e13e11f25e4a70075a42ab0fcb2968fe5e6e20b48e33849.json",
+    "sha256": "ae39e5a218de97933e3398e5092a0167f3114b022865b5f0ac4ed8ad7fce7f04",
+    "bytes": 51344,
+    "exit": 0,
+    "groups": 1
+  },
+  {
+    "url": "https://raw.githubusercontent.com/C2SP/wycheproof/45d916899992c5e42dba75106104ca8ce7ff8370/testvectors_v1/mldsa_44_verify_test.json",
+    "file": "96df16456b66e9be8c72ff55d5306dad458d926ac2a3d024b4a6b84011454984.json",
+    "sha256": "7789c50520e8e461c63984d5ef3dedcc6871c9765f0ce8e4462735246d9622c0",
+    "bytes": 899458,
+    "exit": 0,
+    "groups": 26
+  },
+  {
+    "url": "https://raw.githubusercontent.com/C2SP/wycheproof/45d916899992c5e42dba75106104ca8ce7ff8370/testvectors_v1/mldsa_44_sign_noseed_test.json",
+    "file": "a1838fc00b91198752d9ed478524fa67ee635f2ec0cb6d7558a2d5dc330baa50.json",
+    "sha256": "dbb10d9537059e3364c66383aaf8baff5b2a1353f24f68ce4845c2e53811ef89",
+    "bytes": 528686,
+    "exit": 0,
+    "groups": 22
+  },
+  {
+    "url": "https://raw.githubusercontent.com/C2SP/wycheproof/45d916899992c5e42dba75106104ca8ce7ff8370/testvectors_v1/mldsa_44_sign_seed_test.json",
+    "file": "2267a3d48d8a37be26b2435ab53a113cbef0a2dec00b17314283eff93b9ec0ed.json",
+    "sha256": "79da858056b205b192e2a930e5cfbb6c2f65a59fded69003d23c8e85f4134f28",
+    "bytes": 496459,
+    "exit": 0,
+    "groups": 26
+  }
+]

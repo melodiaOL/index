@@ -3,6 +3,29 @@
     "date": "2026-12-18",
     "topic": "後量子密碼學",
     "platform": "Apple M2 Pro",
+    "title": "cuPQC 前置實驗｜MacBook CPU 基準",
+    "href": "reports/cupqc/index.html",
+    "summary": "68 項測試通過，ML-KEM-768 解封裝 18.968 μs，建立 NVIDIA GPU 實測的 CPU 基準。",
+    "description": "以 liboqs 驗證 ML-KEM 與 ML-DSA，建立 CPU 效能基準。NVIDIA GPU 待實測。",
+    "metrics": [
+      {
+        "value": "68／68",
+        "label": "已執行測項通過（6 項跳過）"
+      },
+      {
+        "value": "18.968 μs",
+        "label": "ML-KEM-768 解封裝"
+      }
+    ],
+    "related": {
+      "title": "PQC 基礎知識與通訊協定",
+      "href": "reports/pqc-basics/index.html"
+    }
+  },
+  {
+    "date": "2026-12-18",
+    "topic": "後量子密碼學",
+    "platform": "Apple M2 Pro",
     "title": "PQC-AMX 在 Apple M2 Pro 的實測",
     "href": "reports/pqc-amx/index.html",
     "summary": "1,065 項專案正確性測試全數通過，FrodoKEM 四筆批次封裝與解封裝約加速 1.61 倍。",

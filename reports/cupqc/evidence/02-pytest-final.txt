@@ -1,0 +1,93 @@
++ python <WORKSPACE>/work/cupqc-mac-20261218-BrsnNd/run-cached-pytest-final.py
+============================= test session starts ==============================
+platform darwin -- Python 3.12.1, pytest-9.1.1, pluggy-1.6.0 -- <WORKSPACE>/work/cupqc-mac-20261218-BrsnNd/test-venv/bin/python
+cachedir: .pytest_cache
+rootdir: <WORKSPACE>/work/cupqc-mac-20261218-BrsnNd/liboqs
+plugins: xdist-3.8.0
+collecting ... collected 4484 items / 4410 deselected / 74 selected
+
+tests/test_acvp_vectors.py::test_acvp_vec_kem_keygen[ML-KEM-512] PASSED  [  1%]
+tests/test_acvp_vectors.py::test_acvp_vec_kem_keygen[ML-KEM-768] PASSED  [  2%]
+tests/test_acvp_vectors.py::test_acvp_vec_kem_encdec_aft[ML-KEM-512] PASSED [  4%]
+tests/test_acvp_vectors.py::test_acvp_vec_kem_encdec_aft[ML-KEM-768] PASSED [  5%]
+tests/test_acvp_vectors.py::test_acvp_vec_kem_encdec_val[ML-KEM-512] PASSED [  6%]
+tests/test_acvp_vectors.py::test_acvp_vec_kem_encdec_val[ML-KEM-768] PASSED [  8%]
+tests/test_acvp_vectors.py::test_acvp_vec_kem_key_check[ML-KEM-512] PASSED [  9%]
+tests/test_acvp_vectors.py::test_acvp_vec_kem_key_check[ML-KEM-768] PASSED [ 10%]
+tests/test_acvp_vectors.py::test_acvp_vec_ml_dsa_sig_keygen[ML-DSA-44] PASSED [ 12%]
+tests/test_acvp_vectors.py::test_acvp_vec_ml_dsa_sig_gen[ML-DSA-44] PASSED [ 13%]
+tests/test_acvp_vectors.py::test_acvp_vec_ml_dsa_sig_ver[ML-DSA-44] PASSED [ 14%]
+tests/test_acvp_vectors.py::test_acvp_vec_slh_dsa_sig_keygen[ML-DSA-44] SKIPPED [ 16%]
+tests/test_acvp_vectors.py::test_acvp_vec_slh_dsa_sig_gen[ML-DSA-44] SKIPPED [ 17%]
+tests/test_acvp_vectors.py::test_acvp_vec_slh_dsa_sig_ver[ML-DSA-44] SKIPPED [ 18%]
+tests/test_alg_info.py::test_alg_info_kem[ML-KEM-512] PASSED             [ 20%]
+tests/test_alg_info.py::test_alg_info_kem[ML-KEM-768] PASSED             [ 21%]
+tests/test_alg_info.py::test_alg_info_sig[ML-DSA-44] PASSED              [ 22%]
+tests/test_alg_support_generators.py::test_format_upstream_source_with_commit PASSED [ 24%]
+tests/test_alg_support_generators.py::test_render_alg_support_tbl_includes_new_columns PASSED [ 25%]
+tests/test_alg_support_generators.py::test_algorithms_md_has_vocabulary_glossary PASSED [ 27%]
+tests/test_alg_support_generators.py::test_algorithms_md_family_row PASSED [ 28%]
+tests/test_binary.py::test_namespace PASSED                              [ 29%]
+tests/test_binary.py::test_non_executable_stack SKIPPED (Only suppor...) [ 31%]
+tests/test_binary.py::test_static_lib_does_not_export_api SKIPPED (O...) [ 32%]
+tests/test_cmake_option_coverage.py::test_a_line_comment_hides_a_declaration PASSED [ 33%]
+tests/test_cmake_option_coverage.py::test_a_bracket_comment_hides_a_declaration PASSED [ 35%]
+tests/test_cmake_option_coverage.py::test_a_bracket_argument_does_not_hide_live_code PASSED [ 36%]
+tests/test_cmake_option_coverage.py::test_a_quoted_hash_does_not_hide_live_code PASSED [ 37%]
+tests/test_cmake_option_coverage.py::test_comment_stripping_preserves_line_count PASSED [ 39%]
+tests/test_cmake_option_coverage.py::test_option_parsing_finds_known_options PASSED [ 40%]
+tests/test_cmake_option_coverage.py::test_reference_parsing_finds_known_options PASSED [ 41%]
+tests/test_cmake_option_coverage.py::test_every_withheld_implementation_has_a_recorded_reason PASSED [ 43%]
+tests/test_cmake_option_coverage.py::test_every_referenced_option_can_be_enabled PASSED [ 44%]
+tests/test_cmake_option_coverage.py::test_every_configured_define_can_be_enabled PASSED [ 45%]
+tests/test_cmdline.py::test_examples[example_kem] PASSED                 [ 47%]
+tests/test_cmdline.py::test_examples[example_sig] PASSED                 [ 48%]
+tests/test_cmdline.py::test_examples[example_sig_stfl] PASSED            [ 50%]
+tests/test_cmdline.py::test_kem[ML-KEM-512] PASSED                       [ 51%]
+tests/test_cmdline.py::test_kem[ML-KEM-768] PASSED                       [ 52%]
+tests/test_cmdline.py::test_sig[ML-DSA-44] PASSED                        [ 54%]
+tests/test_cmdline.py::test_sig_stfl_lms_regressions SKIPPED (Test r...) [ 55%]
+tests/test_code_conventions.py::test_datasheet_kem[ML-KEM-512] PASSED    [ 56%]
+tests/test_code_conventions.py::test_datasheet_kem[ML-KEM-768] PASSED    [ 58%]
+tests/test_code_conventions.py::test_datasheet_sig[ML-DSA-44] PASSED     [ 59%]
+tests/test_code_conventions.py::test_style PASSED                        [ 60%]
+tests/test_code_conventions.py::test_line_endings PASSED                 [ 62%]
+tests/test_code_conventions.py::test_spdx PASSED                         [ 63%]
+tests/test_code_conventions.py::test_memory_functions PASSED             [ 64%]
+tests/test_faest_integration.py::test_faest_integration_artifacts_current PASSED [ 66%]
+tests/test_hash.py::test_aes PASSED                                      [ 67%]
+tests/test_hash.py::test_sha3 PASSED                                     [ 68%]
+tests/test_kat.py::test_kem[ML-KEM-512] PASSED                           [ 70%]
+tests/test_kat.py::test_kem[ML-KEM-768] PASSED                           [ 71%]
+tests/test_kat.py::test_sig[ML-DSA-44] PASSED                            [ 72%]
+tests/test_kat_all.py::test_kem[ML-KEM-512] PASSED                       [ 74%]
+tests/test_kat_all.py::test_kem[ML-KEM-768] PASSED                       [ 75%]
+tests/test_kat_all.py::test_sig[ML-DSA-44] PASSED                        [ 77%]
+tests/test_kats_json.py::test_kats_file_is_not_empty[kem] PASSED         [ 78%]
+tests/test_kats_json.py::test_kats_file_is_not_empty[sig] PASSED         [ 79%]
+tests/test_kats_json.py::test_every_algorithm_carries_every_digest[kem] PASSED [ 81%]
+tests/test_kats_json.py::test_every_algorithm_carries_every_digest[sig] PASSED [ 82%]
+tests/test_kats_json.py::test_every_algorithm_with_kats_has_an_entry[kem] PASSED [ 83%]
+tests/test_kats_json.py::test_every_algorithm_with_kats_has_an_entry[sig] PASSED [ 85%]
+tests/test_kats_json.py::test_every_digest_is_a_sha256_hex_string[kem] PASSED [ 86%]
+tests/test_kats_json.py::test_every_digest_is_a_sha256_hex_string[sig] PASSED [ 87%]
+tests/test_suites.py::test_build_targets_match_suites PASSED             [ 89%]
+tests/test_wycheproof_vectors.py::test_wycheproof_vec_kem_keygen[ML-KEM-512] PASSED [ 90%]
+tests/test_wycheproof_vectors.py::test_wycheproof_vec_kem_keygen[ML-KEM-768] PASSED [ 91%]
+tests/test_wycheproof_vectors.py::test_wycheproof_vec_kem_encaps[ML-KEM-512] PASSED [ 93%]
+tests/test_wycheproof_vectors.py::test_wycheproof_vec_kem_encaps[ML-KEM-768] PASSED [ 94%]
+tests/test_wycheproof_vectors.py::test_wycheproof_vec_kem_decaps[ML-KEM-512] PASSED [ 95%]
+tests/test_wycheproof_vectors.py::test_wycheproof_vec_kem_decaps[ML-KEM-768] PASSED [ 97%]
+tests/test_wycheproof_vectors.py::test_wycheproof_vec_sig_verify[ML-DSA-44] PASSED [ 98%]
+tests/test_wycheproof_vectors.py::test_wycheproof_vec_sig_sign[ML-DSA-44] PASSED [100%]
+
+- generated xml file: <WORKSPACE>/work/cupqc-mac-20261218-BrsnNd/evidence/02-test-results-final.xml -
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_acvp_vectors.py:511: Not supported
+SKIPPED [1] tests/test_acvp_vectors.py:555: Not supported
+SKIPPED [1] tests/test_acvp_vectors.py:610: Not supported
+SKIPPED [1] tests/test_binary.py:56: Only supported on builds with a shared library
+SKIPPED [1] tests/test_binary.py:75: Only supported on Windows
+SKIPPED [1] tests/test_cmdline.py:61: Test requires missing build options OQS_ALLOW_LMS_KEY_AND_SIG_GEN, OQS_ENABLE_SIG_STFL_lms_sha256_h5_w1, OQS_ENABLE_SIG_STFL_lms_sha256_h5_w8
+=============== 68 passed, 6 skipped, 4410 deselected in 18.40s ================
+M2 final suites exit=0

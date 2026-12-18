@@ -1,0 +1,66 @@
++ ./build/tests/test_kem ML-KEM-512
+Testing KEM algorithms using liboqs version 0.17.0
+Configuration info
+==================
+Target platform:  arm64-Darwin-25.3.0
+Compiler:         clang (17.0.0 (clang-1700.6.4.2))
+Compile options:  [-march=armv8-a+crypto;-Wa,--noexecstack;-fomit-frame-pointer;-Wbad-function-cast;-Wcast-qual;-Wnarrowing;-Wconversion]
+OQS version:      0.17.0 (major: 0, minor: 17, patch: 0)
+Git commit:       53cad902c0e2b9104de2497c0cf2c86d1f6a2b83
+OpenSSL enabled:  No
+AES:              C and ARM CRYPTO extensions
+SHA-2:            C and ARM CRYPTO extensions
+SHA-3:            C
+OQS build flags:  OQS_DIST_BUILD OQS_OPT_TARGET=generic CMAKE_BUILD_TYPE=Release 
+CPU exts active:  AES SHA2 SHA3
+================================================================================
+sample computation for KEM ML-KEM-512
+Version source: FIPS203
+================================================================================
+shared secrets are equal
+shared secrets are equal
++ ./build/tests/test_kem ML-KEM-768
+Testing KEM algorithms using liboqs version 0.17.0
+Configuration info
+==================
+Target platform:  arm64-Darwin-25.3.0
+Compiler:         clang (17.0.0 (clang-1700.6.4.2))
+Compile options:  [-march=armv8-a+crypto;-Wa,--noexecstack;-fomit-frame-pointer;-Wbad-function-cast;-Wcast-qual;-Wnarrowing;-Wconversion]
+OQS version:      0.17.0 (major: 0, minor: 17, patch: 0)
+Git commit:       53cad902c0e2b9104de2497c0cf2c86d1f6a2b83
+OpenSSL enabled:  No
+AES:              C and ARM CRYPTO extensions
+SHA-2:            C and ARM CRYPTO extensions
+SHA-3:            C
+OQS build flags:  OQS_DIST_BUILD OQS_OPT_TARGET=generic CMAKE_BUILD_TYPE=Release 
+CPU exts active:  AES SHA2 SHA3
+================================================================================
+sample computation for KEM ML-KEM-768
+Version source: FIPS203
+================================================================================
+shared secrets are equal
+shared secrets are equal
++ ./build/tests/test_sig ML-DSA-44
+Testing signature algorithms using liboqs version 0.17.0
+Configuration info
+==================
+Target platform:  arm64-Darwin-25.3.0
+Compiler:         clang (17.0.0 (clang-1700.6.4.2))
+Compile options:  [-march=armv8-a+crypto;-Wa,--noexecstack;-fomit-frame-pointer;-Wbad-function-cast;-Wcast-qual;-Wnarrowing;-Wconversion]
+OQS version:      0.17.0 (major: 0, minor: 17, patch: 0)
+Git commit:       53cad902c0e2b9104de2497c0cf2c86d1f6a2b83
+OpenSSL enabled:  No
+AES:              C and ARM CRYPTO extensions
+SHA-2:            C and ARM CRYPTO extensions
+SHA-3:            C
+OQS build flags:  OQS_DIST_BUILD OQS_OPT_TARGET=generic CMAKE_BUILD_TYPE=Release 
+CPU exts active:  AES SHA2 SHA3
+Extended tests enabled
+================================================================================
+Sample computation for signature ML-DSA-44
+Testing EUF-CMA by flipping 50 random bits of the message
+Testing SUF-CMA by flipping 50 random bits of the signature
+Version source: FIPS204
+================================================================================
+verification passes as expected
+M2 smoke exit=0

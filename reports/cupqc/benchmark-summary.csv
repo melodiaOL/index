@@ -1,0 +1,10 @@
+algorithm,operation,median_mean_us,min_mean_us,max_mean_us,estimated_ops_per_s,repetitions
+ML-KEM-512,keygen,10.325,10.324,10.376,96852,3
+ML-KEM-512,encaps,10.418,10.417,10.449,95988,3
+ML-KEM-512,decaps,12.181,12.063,12.221,82095,3
+ML-KEM-768,keygen,18.309,18.231,18.742,54618,3
+ML-KEM-768,encaps,16.666,16.575,16.782,60002,3
+ML-KEM-768,decaps,18.968,18.934,19.045,52720,3
+ML-DSA-44,keygen,36.706,36.599,36.74,27244,3
+ML-DSA-44,sign,130.473,129.957,131.205,7664,3
+ML-DSA-44,verify,37.799,37.328,37.853,26456,3

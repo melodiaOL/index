@@ -1,0 +1,314 @@
+=== ML-KEM-512 warmup (1s per operation) ===
+Command: ./build/tests/speed_kem --duration 1 ML-KEM-512
+Configuration info
+==================
+Target platform:  arm64-Darwin-25.3.0
+Compiler:         clang (17.0.0 (clang-1700.6.4.2))
+Compile options:  [-march=armv8-a+crypto;-Wa,--noexecstack;-fomit-frame-pointer;-Wbad-function-cast;-Wcast-qual;-Wnarrowing;-Wconversion]
+OQS version:      0.17.0 (major: 0, minor: 17, patch: 0)
+Git commit:       53cad902c0e2b9104de2497c0cf2c86d1f6a2b83
+OpenSSL enabled:  No
+AES:              C and ARM CRYPTO extensions
+SHA-2:            C and ARM CRYPTO extensions
+SHA-3:            C
+OQS build flags:  OQS_DIST_BUILD OQS_OPT_TARGET=generic CMAKE_BUILD_TYPE=Release 
+CPU exts active:  AES SHA2 SHA3
+Speed test
+==========
+Started at 2026-12-18 14:49:17
+Operation                            | Iterations | Total time (s) | Time (us): mean | pop. stdev | High-prec time (ns): mean | pop. stdev
+------------------------------------ | ----------:| --------------:| ---------------:| ----------:| -------------------------:| ----------:
+ML-KEM-512                           |            |                |                 |            |                           |           
+keygen                               |      95368 |          1.000 |          10.486 |      2.812 |                     10458 |       2805
+encaps                               |      96271 |          1.000 |          10.387 |      2.084 |                     10359 |       2080
+decaps                               |      83368 |          1.000 |          11.995 |      2.175 |                     11966 |       2175
+Ended at 2026-12-18 14:49:20
+exit=0
+=== ML-KEM-512 formal run 1 (3s per operation) ===
+Command: ./build/tests/speed_kem --duration 3 ML-KEM-512
+Configuration info
+==================
+Target platform:  arm64-Darwin-25.3.0
+Compiler:         clang (17.0.0 (clang-1700.6.4.2))
+Compile options:  [-march=armv8-a+crypto;-Wa,--noexecstack;-fomit-frame-pointer;-Wbad-function-cast;-Wcast-qual;-Wnarrowing;-Wconversion]
+OQS version:      0.17.0 (major: 0, minor: 17, patch: 0)
+Git commit:       53cad902c0e2b9104de2497c0cf2c86d1f6a2b83
+OpenSSL enabled:  No
+AES:              C and ARM CRYPTO extensions
+SHA-2:            C and ARM CRYPTO extensions
+SHA-3:            C
+OQS build flags:  OQS_DIST_BUILD OQS_OPT_TARGET=generic CMAKE_BUILD_TYPE=Release 
+CPU exts active:  AES SHA2 SHA3
+Speed test
+==========
+Started at 2026-12-18 14:49:20
+Operation                            | Iterations | Total time (s) | Time (us): mean | pop. stdev | High-prec time (ns): mean | pop. stdev
+------------------------------------ | ----------:| --------------:| ---------------:| ----------:| -------------------------:| ----------:
+ML-KEM-512                           |            |                |                 |            |                           |           
+keygen                               |     290576 |          3.000 |          10.324 |      1.911 |                     10296 |       1911
+encaps                               |     287999 |          3.000 |          10.417 |      2.230 |                     10388 |       2230
+decaps                               |     248699 |          3.000 |          12.063 |      1.865 |                     12035 |       1867
+Ended at 2026-12-18 14:49:29
+exit=0
+=== ML-KEM-512 formal run 2 (3s per operation) ===
+Command: ./build/tests/speed_kem --duration 3 ML-KEM-512
+Configuration info
+==================
+Target platform:  arm64-Darwin-25.3.0
+Compiler:         clang (17.0.0 (clang-1700.6.4.2))
+Compile options:  [-march=armv8-a+crypto;-Wa,--noexecstack;-fomit-frame-pointer;-Wbad-function-cast;-Wcast-qual;-Wnarrowing;-Wconversion]
+OQS version:      0.17.0 (major: 0, minor: 17, patch: 0)
+Git commit:       53cad902c0e2b9104de2497c0cf2c86d1f6a2b83
+OpenSSL enabled:  No
+AES:              C and ARM CRYPTO extensions
+SHA-2:            C and ARM CRYPTO extensions
+SHA-3:            C
+OQS build flags:  OQS_DIST_BUILD OQS_OPT_TARGET=generic CMAKE_BUILD_TYPE=Release 
+CPU exts active:  AES SHA2 SHA3
+Speed test
+==========
+Started at 2026-12-18 14:49:29
+Operation                            | Iterations | Total time (s) | Time (us): mean | pop. stdev | High-prec time (ns): mean | pop. stdev
+------------------------------------ | ----------:| --------------:| ---------------:| ----------:| -------------------------:| ----------:
+ML-KEM-512                           |            |                |                 |            |                           |           
+keygen                               |     290571 |          3.000 |          10.325 |      1.644 |                     10296 |       1641
+encaps                               |     287961 |          3.000 |          10.418 |      1.688 |                     10389 |       1687
+decaps                               |     246278 |          3.000 |          12.181 |      2.279 |                     12152 |       2279
+Ended at 2026-12-18 14:49:38
+exit=0
+=== ML-KEM-512 formal run 3 (3s per operation) ===
+Command: ./build/tests/speed_kem --duration 3 ML-KEM-512
+Configuration info
+==================
+Target platform:  arm64-Darwin-25.3.0
+Compiler:         clang (17.0.0 (clang-1700.6.4.2))
+Compile options:  [-march=armv8-a+crypto;-Wa,--noexecstack;-fomit-frame-pointer;-Wbad-function-cast;-Wcast-qual;-Wnarrowing;-Wconversion]
+OQS version:      0.17.0 (major: 0, minor: 17, patch: 0)
+Git commit:       53cad902c0e2b9104de2497c0cf2c86d1f6a2b83
+OpenSSL enabled:  No
+AES:              C and ARM CRYPTO extensions
+SHA-2:            C and ARM CRYPTO extensions
+SHA-3:            C
+OQS build flags:  OQS_DIST_BUILD OQS_OPT_TARGET=generic CMAKE_BUILD_TYPE=Release 
+CPU exts active:  AES SHA2 SHA3
+Speed test
+==========
+Started at 2026-12-18 14:49:38
+Operation                            | Iterations | Total time (s) | Time (us): mean | pop. stdev | High-prec time (ns): mean | pop. stdev
+------------------------------------ | ----------:| --------------:| ---------------:| ----------:| -------------------------:| ----------:
+ML-KEM-512                           |            |                |                 |            |                           |           
+keygen                               |     289131 |          3.000 |          10.376 |      1.705 |                     10348 |       1703
+encaps                               |     287117 |          3.000 |          10.449 |      1.632 |                     10420 |       1630
+decaps                               |     245475 |          3.000 |          12.221 |      2.093 |                     12193 |       2095
+Ended at 2026-12-18 14:49:47
+exit=0
+=== ML-KEM-768 warmup (1s per operation) ===
+Command: ./build/tests/speed_kem --duration 1 ML-KEM-768
+Configuration info
+==================
+Target platform:  arm64-Darwin-25.3.0
+Compiler:         clang (17.0.0 (clang-1700.6.4.2))
+Compile options:  [-march=armv8-a+crypto;-Wa,--noexecstack;-fomit-frame-pointer;-Wbad-function-cast;-Wcast-qual;-Wnarrowing;-Wconversion]
+OQS version:      0.17.0 (major: 0, minor: 17, patch: 0)
+Git commit:       53cad902c0e2b9104de2497c0cf2c86d1f6a2b83
+OpenSSL enabled:  No
+AES:              C and ARM CRYPTO extensions
+SHA-2:            C and ARM CRYPTO extensions
+SHA-3:            C
+OQS build flags:  OQS_DIST_BUILD OQS_OPT_TARGET=generic CMAKE_BUILD_TYPE=Release 
+CPU exts active:  AES SHA2 SHA3
+Speed test
+==========
+Started at 2026-12-18 14:49:47
+Operation                            | Iterations | Total time (s) | Time (us): mean | pop. stdev | High-prec time (ns): mean | pop. stdev
+------------------------------------ | ----------:| --------------:| ---------------:| ----------:| -------------------------:| ----------:
+ML-KEM-768                           |            |                |                 |            |                           |           
+keygen                               |      51959 |          1.000 |          19.246 |     45.384 |                     19218 |      45384
+encaps                               |      60585 |          1.000 |          16.506 |      3.728 |                     16476 |       3728
+decaps                               |      53152 |          1.000 |          18.814 |      2.101 |                     18786 |       2103
+Ended at 2026-12-18 14:49:50
+exit=0
+=== ML-KEM-768 formal run 1 (3s per operation) ===
+Command: ./build/tests/speed_kem --duration 3 ML-KEM-768
+Configuration info
+==================
+Target platform:  arm64-Darwin-25.3.0
+Compiler:         clang (17.0.0 (clang-1700.6.4.2))
+Compile options:  [-march=armv8-a+crypto;-Wa,--noexecstack;-fomit-frame-pointer;-Wbad-function-cast;-Wcast-qual;-Wnarrowing;-Wconversion]
+OQS version:      0.17.0 (major: 0, minor: 17, patch: 0)
+Git commit:       53cad902c0e2b9104de2497c0cf2c86d1f6a2b83
+OpenSSL enabled:  No
+AES:              C and ARM CRYPTO extensions
+SHA-2:            C and ARM CRYPTO extensions
+SHA-3:            C
+OQS build flags:  OQS_DIST_BUILD OQS_OPT_TARGET=generic CMAKE_BUILD_TYPE=Release 
+CPU exts active:  AES SHA2 SHA3
+Speed test
+==========
+Started at 2026-12-18 14:49:50
+Operation                            | Iterations | Total time (s) | Time (us): mean | pop. stdev | High-prec time (ns): mean | pop. stdev
+------------------------------------ | ----------:| --------------:| ---------------:| ----------:| -------------------------:| ----------:
+ML-KEM-768                           |            |                |                 |            |                           |           
+keygen                               |     160069 |          3.000 |          18.742 |      7.335 |                     18713 |       7331
+encaps                               |     180004 |          3.000 |          16.666 |      3.355 |                     16638 |       3354
+decaps                               |     157520 |          3.000 |          19.045 |      3.784 |                     19016 |       3784
+Ended at 2026-12-18 14:49:59
+exit=0
+=== ML-KEM-768 formal run 2 (3s per operation) ===
+Command: ./build/tests/speed_kem --duration 3 ML-KEM-768
+Configuration info
+==================
+Target platform:  arm64-Darwin-25.3.0
+Compiler:         clang (17.0.0 (clang-1700.6.4.2))
+Compile options:  [-march=armv8-a+crypto;-Wa,--noexecstack;-fomit-frame-pointer;-Wbad-function-cast;-Wcast-qual;-Wnarrowing;-Wconversion]
+OQS version:      0.17.0 (major: 0, minor: 17, patch: 0)
+Git commit:       53cad902c0e2b9104de2497c0cf2c86d1f6a2b83
+OpenSSL enabled:  No
+AES:              C and ARM CRYPTO extensions
+SHA-2:            C and ARM CRYPTO extensions
+SHA-3:            C
+OQS build flags:  OQS_DIST_BUILD OQS_OPT_TARGET=generic CMAKE_BUILD_TYPE=Release 
+CPU exts active:  AES SHA2 SHA3
+Speed test
+==========
+Started at 2026-12-18 14:49:59
+Operation                            | Iterations | Total time (s) | Time (us): mean | pop. stdev | High-prec time (ns): mean | pop. stdev
+------------------------------------ | ----------:| --------------:| ---------------:| ----------:| -------------------------:| ----------:
+ML-KEM-768                           |            |                |                 |            |                           |           
+keygen                               |     163853 |          3.000 |          18.309 |      3.218 |                     18282 |       3219
+encaps                               |     178767 |          3.000 |          16.782 |      8.501 |                     16753 |       8500
+decaps                               |     158449 |          3.000 |          18.934 |      2.669 |                     18904 |       2667
+Ended at 2026-12-18 14:50:08
+exit=0
+=== ML-KEM-768 formal run 3 (3s per operation) ===
+Command: ./build/tests/speed_kem --duration 3 ML-KEM-768
+Configuration info
+==================
+Target platform:  arm64-Darwin-25.3.0
+Compiler:         clang (17.0.0 (clang-1700.6.4.2))
+Compile options:  [-march=armv8-a+crypto;-Wa,--noexecstack;-fomit-frame-pointer;-Wbad-function-cast;-Wcast-qual;-Wnarrowing;-Wconversion]
+OQS version:      0.17.0 (major: 0, minor: 17, patch: 0)
+Git commit:       53cad902c0e2b9104de2497c0cf2c86d1f6a2b83
+OpenSSL enabled:  No
+AES:              C and ARM CRYPTO extensions
+SHA-2:            C and ARM CRYPTO extensions
+SHA-3:            C
+OQS build flags:  OQS_DIST_BUILD OQS_OPT_TARGET=generic CMAKE_BUILD_TYPE=Release 
+CPU exts active:  AES SHA2 SHA3
+Speed test
+==========
+Started at 2026-12-18 14:50:08
+Operation                            | Iterations | Total time (s) | Time (us): mean | pop. stdev | High-prec time (ns): mean | pop. stdev
+------------------------------------ | ----------:| --------------:| ---------------:| ----------:| -------------------------:| ----------:
+ML-KEM-768                           |            |                |                 |            |                           |           
+keygen                               |     164552 |          3.000 |          18.231 |      2.478 |                     18203 |       2480
+encaps                               |     180997 |          3.000 |          16.575 |      3.101 |                     16546 |       3099
+decaps                               |     158161 |          3.000 |          18.968 |      2.895 |                     18939 |       2893
+Ended at 2026-12-18 14:50:17
+exit=0
+=== ML-DSA-44 warmup (1s per operation) ===
+Command: ./build/tests/speed_sig --duration 1 ML-DSA-44
+Configuration info
+==================
+Target platform:  arm64-Darwin-25.3.0
+Compiler:         clang (17.0.0 (clang-1700.6.4.2))
+Compile options:  [-march=armv8-a+crypto;-Wa,--noexecstack;-fomit-frame-pointer;-Wbad-function-cast;-Wcast-qual;-Wnarrowing;-Wconversion]
+OQS version:      0.17.0 (major: 0, minor: 17, patch: 0)
+Git commit:       53cad902c0e2b9104de2497c0cf2c86d1f6a2b83
+OpenSSL enabled:  No
+AES:              C and ARM CRYPTO extensions
+SHA-2:            C and ARM CRYPTO extensions
+SHA-3:            C
+OQS build flags:  OQS_DIST_BUILD OQS_OPT_TARGET=generic CMAKE_BUILD_TYPE=Release 
+CPU exts active:  AES SHA2 SHA3
+Speed test
+==========
+Started at 2026-12-18 14:50:17
+Operation                            | Iterations | Total time (s) | Time (us): mean | pop. stdev | High-prec time (ns): mean | pop. stdev
+------------------------------------ | ----------:| --------------:| ---------------:| ----------:| -------------------------:| ----------:
+ML-DSA-44                            |            |                |                 |            |                           |           
+keypair                              |      26945 |          1.000 |          37.113 |     48.796 |                     37083 |      48797
+sign                                 |       7808 |          1.000 |         128.097 |     79.198 |                    128068 |      79200
+verify                               |      26789 |          1.000 |          37.329 |      4.653 |                     37301 |       4653
+Ended at 2026-12-18 14:50:20
+exit=0
+=== ML-DSA-44 formal run 1 (3s per operation) ===
+Command: ./build/tests/speed_sig --duration 3 ML-DSA-44
+Configuration info
+==================
+Target platform:  arm64-Darwin-25.3.0
+Compiler:         clang (17.0.0 (clang-1700.6.4.2))
+Compile options:  [-march=armv8-a+crypto;-Wa,--noexecstack;-fomit-frame-pointer;-Wbad-function-cast;-Wcast-qual;-Wnarrowing;-Wconversion]
+OQS version:      0.17.0 (major: 0, minor: 17, patch: 0)
+Git commit:       53cad902c0e2b9104de2497c0cf2c86d1f6a2b83
+OpenSSL enabled:  No
+AES:              C and ARM CRYPTO extensions
+SHA-2:            C and ARM CRYPTO extensions
+SHA-3:            C
+OQS build flags:  OQS_DIST_BUILD OQS_OPT_TARGET=generic CMAKE_BUILD_TYPE=Release 
+CPU exts active:  AES SHA2 SHA3
+Speed test
+==========
+Started at 2026-12-18 14:50:20
+Operation                            | Iterations | Total time (s) | Time (us): mean | pop. stdev | High-prec time (ns): mean | pop. stdev
+------------------------------------ | ----------:| --------------:| ---------------:| ----------:| -------------------------:| ----------:
+ML-DSA-44                            |            |                |                 |            |                           |           
+keypair                              |      81969 |          3.000 |          36.599 |      3.995 |                     36572 |       3994
+sign                                 |      22865 |          3.000 |         131.205 |    102.118 |                    131178 |     102119
+verify                               |      80368 |          3.000 |          37.328 |      3.212 |                     37299 |       3214
+Ended at 2026-12-18 14:50:29
+exit=0
+=== ML-DSA-44 formal run 2 (3s per operation) ===
+Command: ./build/tests/speed_sig --duration 3 ML-DSA-44
+Configuration info
+==================
+Target platform:  arm64-Darwin-25.3.0
+Compiler:         clang (17.0.0 (clang-1700.6.4.2))
+Compile options:  [-march=armv8-a+crypto;-Wa,--noexecstack;-fomit-frame-pointer;-Wbad-function-cast;-Wcast-qual;-Wnarrowing;-Wconversion]
+OQS version:      0.17.0 (major: 0, minor: 17, patch: 0)
+Git commit:       53cad902c0e2b9104de2497c0cf2c86d1f6a2b83
+OpenSSL enabled:  No
+AES:              C and ARM CRYPTO extensions
+SHA-2:            C and ARM CRYPTO extensions
+SHA-3:            C
+OQS build flags:  OQS_DIST_BUILD OQS_OPT_TARGET=generic CMAKE_BUILD_TYPE=Release 
+CPU exts active:  AES SHA2 SHA3
+Speed test
+==========
+Started at 2026-12-18 14:50:29
+Operation                            | Iterations | Total time (s) | Time (us): mean | pop. stdev | High-prec time (ns): mean | pop. stdev
+------------------------------------ | ----------:| --------------:| ---------------:| ----------:| -------------------------:| ----------:
+ML-DSA-44                            |            |                |                 |            |                           |           
+keypair                              |      81730 |          3.000 |          36.706 |      4.260 |                     36677 |       4258
+sign                                 |      22994 |          3.000 |         130.473 |     81.183 |                    130447 |      81180
+verify                               |      79368 |          3.000 |          37.799 |      4.747 |                     37770 |       4748
+Ended at 2026-12-18 14:50:38
+exit=0
+=== ML-DSA-44 formal run 3 (3s per operation) ===
+Command: ./build/tests/speed_sig --duration 3 ML-DSA-44
+Configuration info
+==================
+Target platform:  arm64-Darwin-25.3.0
+Compiler:         clang (17.0.0 (clang-1700.6.4.2))
+Compile options:  [-march=armv8-a+crypto;-Wa,--noexecstack;-fomit-frame-pointer;-Wbad-function-cast;-Wcast-qual;-Wnarrowing;-Wconversion]
+OQS version:      0.17.0 (major: 0, minor: 17, patch: 0)
+Git commit:       53cad902c0e2b9104de2497c0cf2c86d1f6a2b83
+OpenSSL enabled:  No
+AES:              C and ARM CRYPTO extensions
+SHA-2:            C and ARM CRYPTO extensions
+SHA-3:            C
+OQS build flags:  OQS_DIST_BUILD OQS_OPT_TARGET=generic CMAKE_BUILD_TYPE=Release 
+CPU exts active:  AES SHA2 SHA3
+Speed test
+==========
+Started at 2026-12-18 14:50:38
+Operation                            | Iterations | Total time (s) | Time (us): mean | pop. stdev | High-prec time (ns): mean | pop. stdev
+------------------------------------ | ----------:| --------------:| ---------------:| ----------:| -------------------------:| ----------:
+ML-DSA-44                            |            |                |                 |            |                           |           
+keypair                              |      81655 |          3.000 |          36.740 |      4.349 |                     36710 |       4348
+sign                                 |      23088 |          3.000 |         129.957 |     80.806 |                    129929 |      80802
+verify                               |      79254 |          3.000 |          37.853 |      4.588 |                     37825 |       4589
+Ended at 2026-12-18 14:50:47
+exit=0
+M3 benchmark exit=0
+M3 exit=0
