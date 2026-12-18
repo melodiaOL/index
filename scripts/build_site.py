@@ -159,9 +159,12 @@ def projects_section(items):
 </article>'''
     cards = []
     for item in items:
-        cover = image_tag(item, 'project-cover') if item.get('image') else f'<div class="mission-emblem">{emblem}</div>'
+        if item.get('icon'):
+            cover = f'<img class="project-app-icon" src="{esc(item["icon"])}" alt="" width="112" height="112" loading="lazy" decoding="async">'
+        else:
+            cover = image_tag(item, 'project-cover') if item.get('image') else f'<div class="mission-emblem">{emblem}</div>'
         tags = ''.join(f'<li>{esc(tag)}</li>' for tag in item.get('tags', []))
-        link = f'<a class="mission-action" href="{esc(item["href"])}">查看專案 {ARROW}</a>' if item.get('href') else ''
+        link = f'<a class="mission-action" href="{esc(item["href"])}" data-preview-link>查看專案 {ARROW}</a>' if item.get('href') else ''
         result = f'<p class="project-result">{esc(item["result"])}</p>' if item.get('result') else ''
         status = f'<span class="mission-status">{esc(item["status"])}</span>' if item.get('status') else ''
         cards.append(f'''<article class="card project-card mission-card" data-enter>{cover}
@@ -182,7 +185,7 @@ def canonical(page):
         name = name.removesuffix('index.html')
     return SITE + quote(name, safe='/')
 
-def metadata(page, text, journals, reports):
+def metadata(page, text, journals, reports, projects):
     title_match = re.search(r'<title>(.*?)</title>', text, re.S)
     title = title_match[1] if title_match else 'Melodia.L'
     from html import unescape
@@ -204,6 +207,10 @@ def metadata(page, text, journals, reports):
         if item['href'] == path:
             description = item['summary']
             image = 'assets/img/site/research-city-2280.jpg'
+    for item in projects:
+        if item.get('href') == path:
+            description = item['description']
+            image = item.get('icon') or item.get('image') or image
     url = canonical(page)
     favicon = relative('assets/img/favicon.svg',page)
     return '\n'.join([
@@ -229,11 +236,11 @@ def research_layout(page, text, reports):
     if 'assets/css/research.css?' not in text:
         text = text.replace('</head>', f'<link rel="stylesheet" href="{research_style}?v=2">\n</head>', 1)
     text = text.replace('research.css?v=1', 'research.css?v=2')
-    text = text.replace('catalog.js?v=4', 'catalog.js?v=5')
+    text = text.replace('catalog.js?v=4', 'catalog.js?v=6')
     if 'class="research-document"' not in text:
         text = text.replace('<body ', '<body class="research-document" ', 1)
     text = text.replace('Noto+Sans+TC:wght@300;500;700', 'Noto+Sans+TC:wght@300;400;500;600;700')
-    text = text.replace('catalog.js?v=3', 'catalog.js?v=5')
+    text = text.replace('catalog.js?v=3', 'catalog.js?v=6')
     text = text.replace('pages.css?v=2', 'pages.css?v=3')
     banner = re.search(r'<header class="page-banner"[^>]*>(.*?)</header>', text, re.S)
     if banner:
@@ -302,7 +309,7 @@ def main():
         if '<!-- BEGIN META -->' not in text and '</head>' in text:
             text = text.replace('</head>', '<!-- BEGIN META -->\n<!-- END META -->\n</head>',1)
         if '<!-- BEGIN META -->' in text:
-            text = replace_region(text, 'META', metadata(page,text,journals,reports))
+            text = replace_region(text, 'META', metadata(page,text,journals,reports,projects))
         if page == ROOT / 'index.html':
             for name,content in (
                 ('HOME_REPORT_COUNT', home_report_count(reports)), ('HOME_REPORTS', home_reports(reports)),

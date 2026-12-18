@@ -1,1 +1,17 @@
-[]
+[
+  {
+    "date": "2026-02-28",
+    "title": "Lumina",
+    "description": "一款結合情緒自我覺察、正念練習與個人紀錄的 iOS App。",
+    "status": "2026 Swift Student Challenge 投稿作品",
+    "tags": [
+      "SwiftUI",
+      "SwiftData",
+      "NaturalLanguage",
+      "Charts",
+      "AVFoundation"
+    ],
+    "href": "projects/lumina/index.html",
+    "icon": "assets/img/projects/lumina/icon.png"
+  }
+]

@@ -64,7 +64,7 @@
   }
 
   if (!sections.length) {
-    const section = document.body.classList.contains('research-document') || location.pathname.includes('/reports/') ? '#testing' : '#digital-garden';
+    const section = location.pathname.includes('/projects/') ? '#featured-projects' : document.body.classList.contains('research-document') || location.pathname.includes('/reports/') ? '#testing' : '#digital-garden';
     mark(links.find(link => new URL(link.href).hash === section));
     return;
   }

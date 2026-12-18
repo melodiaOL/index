@@ -958,3 +958,32 @@ body{font-family:'Noto Sans TC',sans-serif}
   .research-tile.entering .research-tile-copy { animation: none; }
   #testing .research-tile, #testing .research-tile::before, .research-tile-open { transition: none; }
 }
+
+/* App artwork retains its square shape in a compact project card. */
+#featured-projects .project-grid:has(> .project-card:only-child) {
+  grid-template-columns: 1fr;
+}
+#featured-projects .project-card:only-child {
+  width: min(100%, 860px);
+  margin-inline: auto;
+}
+.project-card .project-app-icon {
+  display: block;
+  width: clamp(76px,10vw,112px);
+  aspect-ratio: 1;
+  height: auto;
+  border-radius: 23%;
+  object-fit: cover;
+  box-shadow: 0 8px 18px #1d163b29;
+}
+#featured-projects .mission-card:has(.project-app-icon) {
+  grid-template-columns: auto minmax(0,1fr);
+}
+#featured-projects .mission-card:has(.project-app-icon) .mission-content h3 {
+  font-size: clamp(21px,2.5vw,28px);
+}
+#featured-projects .mission-card:has(.project-app-icon) .mission-action { margin-top: 9px; }
+@media(max-width:480px) {
+  #featured-projects .mission-card:has(.project-app-icon) { grid-template-columns: minmax(0,1fr); }
+  #featured-projects .mission-card:has(.project-app-icon) .project-app-icon { width: 80px; }
+}
