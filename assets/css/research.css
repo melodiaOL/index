@@ -272,3 +272,26 @@
   .research-document tr { break-inside: avoid; }
   .research-document thead { display: table-header-group; }
 }
+
+/* The SDK guide keeps its relevant, natural-colour cover at editorial scale. */
+.research-guide-heading {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(180px,29%);
+  grid-template-areas: "heading photo";
+  align-items: center;
+  gap: 22px;
+}
+.research-guide-heading > div { grid-area: heading; min-width: 0; }
+.research-guide-image {
+  grid-area: photo;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  border-radius: 12px;
+}
+@media(max-width:680px) {
+  .research-guide-heading { grid-template-columns: minmax(0,1fr); grid-template-areas: "heading" "photo"; gap: 14px; }
+  .research-guide-image { max-height: 160px; object-fit: cover; }
+}

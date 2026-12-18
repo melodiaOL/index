@@ -5,8 +5,8 @@
 ## 新增內容
 
 - `content/thoughts.json`：隨筆日期、標題、文字、標籤、卡片色調。自動排序，首頁顯示最新兩篇。
-- `content/journal.json`：筆記與生活紀錄。日期、分類、連結及圖片，自動產生並排序首頁卡片。圖片可附縮圖 `srcset` 與小尺寸預覽圖 `preview`。
-- `content/reports.json`：研究報告日期、主題、平台、標題、摘要與連結。研讀類報告可提供 highlights 閱讀重點。首頁以精簡橫向卡片依日期由新到舊顯示最新七份報告，支援左右瀏覽，完整索引支援關鍵字搜尋與篩選。詳細報告與附件存於 `reports/`。
+- `content/journal.json`：筆記與生活紀錄。日期、分類、連結及圖片，自動產生並排序首頁卡片。圖片可附縮圖 `srcset` 與小尺寸預覽圖 `preview`。收錄的 HTML 筆記內頁自動套用 `assets/css/journal.css` 閱讀版型。
+- `content/reports.json`：研究報告日期、主題、平台、標題、摘要與連結。研讀類報告可提供 highlights 閱讀重點。首頁以精簡橫向卡片依日期由新到舊顯示最新八份報告，支援左右瀏覽，完整索引支援關鍵字搜尋與篩選。詳細報告與附件存於 `reports/`。
 - `content/projects.json`：個人專案的日期、標題、說明、技術標籤、封面、成果（result）與連結。沒有專案時顯示籌備提示。
 
 日期統一使用 `YYYY-MM-DD`，所有照片放在 `assets/img/`。

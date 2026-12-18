@@ -163,5 +163,32 @@
         "description": "原生通訊研究方向"
       }
     ]
+  },
+  {
+    "date": "2026-07-22",
+    "topic": "智慧眼鏡",
+    "platform": "iOS / DAT 0.8.0",
+    "title": "Meta Wearables DAT iOS 開發指南",
+    "href": "note-meta-dat-ios.html",
+    "summary": "整理官方 SDK 模組、註冊與相機權限、Session 生命週期，以及 MockDeviceKit 的開發與測試流程。",
+    "label": "SDK 研讀",
+    "highlights": [
+      {
+        "label": "SDK 模組",
+        "description": "Core、Camera、Display 與 MockDevice"
+      },
+      {
+        "label": "Session 生命週期",
+        "description": "依裝置狀態管理相機串流"
+      },
+      {
+        "label": "MockDeviceKit",
+        "description": "使用模擬裝置進行開發測試"
+      }
+    ],
+    "related": {
+      "title": "Meta Glasses DAT 實機驗證與台灣地區限制",
+      "href": "reports/meta-dat-taiwan/index.html"
+    }
   }
 ]

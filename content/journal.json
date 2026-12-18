@@ -52,14 +52,5 @@
     "image": "assets/img/journal/note-6.jpg",
     "preview": "assets/img/journal/note-6-preview.jpg",
     "srcset": "assets/img/journal/note-6-480.jpg 480w, assets/img/journal/note-6-960.jpg 960w"
-  },
-  {
-    "date": "2026-07-22",
-    "title": "Meta Wearables DAT iOS 開發指南",
-    "category": "技術筆記",
-    "href": "note-meta-dat-ios.html",
-    "image": "assets/img/journal/meta-dat-natural-960.jpg",
-    "preview": "assets/img/journal/meta-dat-natural-preview.jpg",
-    "srcset": "assets/img/journal/meta-dat-natural-480.jpg 480w, assets/img/journal/meta-dat-natural-960.jpg 960w"
   }
 ]

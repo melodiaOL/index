@@ -10,7 +10,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = 'https://melodiaol.github.io/'
-HOME_REPORT_LIMIT = 7
+HOME_REPORT_LIMIT = 8
 NAVIGATION = [
     ('about', '生存 Buff'), ('skills', '技術專長'), ('testing', '研究與實測'),
     ('featured-projects', 'Personal Projects'), ('digital-garden', 'Digital Journal'),
@@ -221,17 +221,19 @@ def metadata(page, text, journals, reports):
     ])
 
 
-def research_layout(page, text):
+def research_layout(page, text, reports):
     """Apply the readable research template to index and study pages."""
-    if page.relative_to(ROOT).parts[0] != 'reports':
+    if page.relative_to(ROOT).parts[0] != 'reports' and not any(item['href'] == page.relative_to(ROOT).as_posix() for item in reports):
         return text
     research_style = relative('assets/css/research.css', page)
     if 'assets/css/research.css?' not in text:
-        text = text.replace('</head>', f'<link rel="stylesheet" href="{research_style}?v=1">\n</head>', 1)
+        text = text.replace('</head>', f'<link rel="stylesheet" href="{research_style}?v=2">\n</head>', 1)
+    text = text.replace('research.css?v=1', 'research.css?v=2')
+    text = text.replace('catalog.js?v=4', 'catalog.js?v=5')
     if 'class="research-document"' not in text:
         text = text.replace('<body ', '<body class="research-document" ', 1)
     text = text.replace('Noto+Sans+TC:wght@300;500;700', 'Noto+Sans+TC:wght@300;400;500;600;700')
-    text = text.replace('catalog.js?v=3', 'catalog.js?v=4')
+    text = text.replace('catalog.js?v=3', 'catalog.js?v=5')
     text = text.replace('pages.css?v=2', 'pages.css?v=3')
     banner = re.search(r'<header class="page-banner"[^>]*>(.*?)</header>', text, re.S)
     if banner:
@@ -262,8 +264,27 @@ def research_layout(page, text):
         if metrics:
             text = text[:metrics.end()] + '\n' + nav + text[metrics.end():]
         else:
-            text = text.replace('</header>\n<section', '</header>\n' + nav + '\n<section', 1)
+            summary = re.search(r'<section class="summary"[^>]*>.*?</section>', text, re.S)
+            if summary:
+                text = text[:summary.end()] + '\n' + nav + text[summary.end():]
     return text
+
+
+def journal_layout(page, text, journals):
+    """Use the reading layout for every article listed in Digital Journal."""
+    if not any(item['href'] == page.relative_to(ROOT).as_posix() for item in journals):
+        return text
+    style = relative('assets/css/journal.css', page)
+    if 'assets/css/journal.css?' not in text:
+        text = text.replace('</head>', f'<link rel="stylesheet" href="{style}?v=2">\n</head>', 1)
+    if 'class="journal-document"' not in text:
+        text = text.replace('<body ', '<body class="journal-document" ', 1)
+    text = text.replace('Noto+Sans+TC:wght@300;500;700', 'Noto+Sans+TC:wght@300;400;500;600;700')
+    return re.sub(
+        r'(<img\b[^>]*class="page-banner-image"[^>]*\bsizes=")[^"]*(")',
+        r'\g<1>(max-width: 680px) calc(100vw - 36px), 420px\2',
+        text,
+    )
 
 def main():
     thoughts, journals, reports, projects = map(collection, ('thoughts','journal','reports','projects'))
@@ -292,7 +313,8 @@ def main():
                 text = replace_region(text,name,content)
         elif page == ROOT / 'reports/index.html':
             text = replace_region(text,'REPORT_INDEX',reports_index(reports,page))
-        text = research_layout(page, text)
+        text = research_layout(page, text, reports)
+        text = journal_layout(page, text, journals)
         page.write_text(text)
     urls = '\n'.join(f'  <url><loc>{esc(canonical(p))}</loc></url>' for p in pages if '.git' not in p.parts)
     (ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls+'\n</urlset>\n')
