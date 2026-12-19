@@ -14,6 +14,19 @@
 
 中文以字元錯誤率（CER）評分，英文以詞錯誤率（WER）評分。評分時統一等價的數字寫法，例如「二號」與「2 號」。耗時採 App 記錄的模型轉錄時間，從既有音檔進行轉錄，錄音本身的時間不計入。
 
+### 模型容量與離線支援
+
+| App 使用的模型 | 估計下載容量 |
+|---|---:|
+| Transcribe 2 Nano（FluidAudio 0.18.6，Core ML INT8／FP16） | 約 505 MB |
+| WhisperKit 0.18.0（large-v3-v20240930_626MB） | 約 630 MB |
+
+Nano 約少 125 MB（20%）。上述容量為 App 設定頁的下載估計值。Argmax 現行文件將本次使用的 Whisper 626 MB 壓縮版本稱為 Large v3 Turbo（compressed）。
+
+Cohere 的發布說明確認 Nano 支援裝置端部署，OpenAI Whisper 提供本機推論，Argmax WhisperKit 提供 Apple 裝置端推論。模型與 tokenizer 等資產預先下載完成後，兩者皆可離線轉錄。本次飛航測試驗證了實際 iPhone 上的離線可用性及輸出一致性。
+
+參考來源：[Cohere 發布說明](https://cohere.com/blog/transcribe-2)、[OpenAI Whisper](https://github.com/openai/whisper)、[Argmax WhisperKit](https://github.com/argmaxinc/argmax-oss-swift)。
+
 ## 三、連網測試結果
 
 兩款模型均完成 **20／20 段**轉錄。中文音檔長 **15.2～23.9 秒**（中位數 **19.8 秒**），英文音檔長 **14.5～39.7 秒**（中位數 **31.0 秒**）。下表的耗時中位數反映這批短錄音的等待時間。
