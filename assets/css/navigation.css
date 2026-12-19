@@ -111,3 +111,32 @@
   height: 1em;
   vertical-align: -0.125em;
 }
+
+/* A gentle light pulse keeps the footer motto readable in either theme. */
+.site-credit p:last-child {
+  color: var(--purple);
+  text-shadow: 0 0 5px color-mix(in srgb, currentColor 35%, transparent);
+  animation: footer-motto-glow 3.8s ease-in-out infinite;
+}
+
+@keyframes footer-motto-glow {
+  0%, 100% {
+    text-shadow: 0 0 3px color-mix(in srgb, currentColor 24%, transparent),
+                 0 0 8px color-mix(in srgb, currentColor 13%, transparent);
+  }
+  45% {
+    text-shadow: 0 0 6px color-mix(in srgb, currentColor 55%, transparent),
+                 0 0 15px color-mix(in srgb, currentColor 38%, transparent);
+  }
+  58% {
+    text-shadow: 0 0 4px color-mix(in srgb, currentColor 32%, transparent),
+                 0 0 10px color-mix(in srgb, currentColor 22%, transparent);
+  }
+  72% {
+    text-shadow: 0 0 7px color-mix(in srgb, currentColor 50%, transparent),
+                 0 0 16px color-mix(in srgb, currentColor 35%, transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce), print {
+  .site-credit p:last-child { animation: none; text-shadow: none; }
+}
